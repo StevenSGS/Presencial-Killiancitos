@@ -56,6 +56,7 @@
     <Compile Include="Personas\ConsultaPersona\ConsultaPersonaAD.cs" />
     <Compile Include="Personas\EditarPersona\EditarPersonaAD.cs" />
     <Compile Include="Personas\ObtenerLaListaDePersonas\ObtenerLaListaDePersonasAD.cs" />
+    <Compile Include="Personas\ObtenerPersonaPorId\ObtenerPersonaPorIdAD.cs" />
     <Compile Include="Personas\RegistrarPersona\RegistrarPersonaAD.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

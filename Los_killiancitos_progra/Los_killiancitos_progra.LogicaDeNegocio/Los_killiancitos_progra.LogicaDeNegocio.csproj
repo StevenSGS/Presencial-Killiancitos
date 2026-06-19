@@ -45,6 +45,7 @@
     <Compile Include="General\ObtenerFecha\ObtenerFechaLN.cs" />
     <Compile Include="Personas\EditarPersona\EditarPersonaLN.cs" />
     <Compile Include="Personas\ObtenerLaListaDePersonas\ObtenerLaListaDePersonasLN.cs" />
+    <Compile Include="Personas\ObtenerPersonaPorId\ObtenerPersonaPorIdLN.cs" />
     <Compile Include="Personas\RegistrarPersona\RegistrarPersonaLN.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

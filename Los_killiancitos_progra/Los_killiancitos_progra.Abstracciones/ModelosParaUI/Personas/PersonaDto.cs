@@ -39,9 +39,11 @@ namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas
         [DisplayName("Estado de riesgo")]
         public int estadoDeRiesgo{ get; set; }
         [Required]
+        [DisplayName("Fecha de Registro")]
         public DateTime fechaDeRegistro { get; set; }
+        [DisplayName("Fecha de Modificacion")]
         public DateTime? fechaDeModificacion { get; set; }
-
+        [DisplayName("Estado")]
         public bool estado { get; set; }
     }
 }
