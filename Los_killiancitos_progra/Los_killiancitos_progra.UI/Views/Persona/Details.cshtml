@@ -1,0 +1,114 @@
+﻿@model Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas.PersonaDto
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>PersonaDto</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.identificacionPersona)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.identificacionPersona)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.tipoIdentificacion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.tipoIdentificacion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.nombrePersona)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.nombrePersona)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.primerApellido)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.primerApellido)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.segundoApellido)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.segundoApellido)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.telefono)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.telefono)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.correElectronico)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.correElectronico)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.direccion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.direccion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.estadoDeRiesgo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.estadoDeRiesgo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.fechaDeRegistro)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.fechaDeRegistro)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.fechaDeModificacion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.fechaDeModificacion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.estado)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.estado)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,6 +1,6 @@
 <Solution>
-  <Project Path="Los_killiancitos_progra.Abstracciones/Los_killiancitos_progra.Abstracciones.csproj" />
-  <Project Path="Los_killiancitos_progra.AccesoADatos/Los_killiancitos_progra.AccesoADatos.csproj" />
-  <Project Path="Los_killiancitos_progra.LogicaDeNegocio/Los_killiancitos_progra.LogicaDeNegocio.csproj" />
-  <Project Path="Los_killiancitos_progra.UI/Los_killiancitos_progra.UI.csproj" />
+  <Project Path="Los_killiancitos_progra.Abstracciones/Los_killiancitos_progra.Abstracciones.csproj" Id="1066dff0-4b0f-44bc-b6f4-afedec689170" />
+  <Project Path="Los_killiancitos_progra.AccesoADatos/Los_killiancitos_progra.AccesoADatos.csproj" Id="876938de-2a7b-4f79-85d4-de04df395ed4" />
+  <Project Path="Los_killiancitos_progra.LogicaDeNegocio/Los_killiancitos_progra.LogicaDeNegocio.csproj" Id="bdf96236-af04-40bd-aa61-7b891a63837f" />
+  <Project Path="Los_killiancitos_progra.UI/Los_killiancitos_progra.UI.csproj" Id="db881f37-4ffc-4c85-a322-d58097d24559" />
 </Solution>
