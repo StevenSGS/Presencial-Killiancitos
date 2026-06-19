@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Los_killiancitos_progra.Abstracciones.AccesoADatos.Personas.ObtenerLaListaDePersonasAD;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.ObtenerLaListaDePersonas;
+using Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas;
+using Los_killiancitos_progra.AccesoADatos.Personas.ObtenerLaListaDePersonas;
+using Los_killiancitos_progra.LogicaDeNegocio.Personas.ObtenerLaListaDePersonas;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -8,10 +13,19 @@ namespace Los_killiancitos_progra.UI.Controllers
 {
     public class PersonaController : Controller
     {
+        
+   
+        private readonly IObtenerLaListaDePersonasLN _obtenerLaListaDePersonasLN;
+
+        public PersonaController()
+        {
+            _obtenerLaListaDePersonasLN = new ObtenerLaListaDePersonasLN();
+        }
         // GET: Persona
         public ActionResult Index()
         {
-            return View();
+            List<PersonaDto> laListaDePersonas= _obtenerLaListaDePersonasLN.Obtener();
+            return View(laListaDePersonas);
         }
 
         // GET: Persona/Details/5

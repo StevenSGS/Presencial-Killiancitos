@@ -240,6 +240,14 @@
       <Project>{1066dff0-4b0f-44bc-b6f4-afedec689170}</Project>
       <Name>Los_killiancitos_progra.Abstracciones</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Los_killiancitos_progra.AccesoADatos\Los_killiancitos_progra.AccesoADatos.csproj">
+      <Project>{876938DE-2A7B-4F79-85D4-DE04DF395ED4}</Project>
+      <Name>Los_killiancitos_progra.AccesoADatos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Los_killiancitos_progra.LogicaDeNegocio\Los_killiancitos_progra.LogicaDeNegocio.csproj">
+      <Project>{BDF96236-AF04-40BD-AA61-7B891A63837F}</Project>
+      <Name>Los_killiancitos_progra.LogicaDeNegocio</Name>
+    </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

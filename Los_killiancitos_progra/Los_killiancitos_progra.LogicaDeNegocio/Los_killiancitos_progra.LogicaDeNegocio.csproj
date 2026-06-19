@@ -41,7 +41,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Personas\ObtenerLaListaDePersonas\ObtenerLaListaDePersonasLN.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Los_killiancitos_progra.Abstracciones\Los_killiancitos_progra.Abstracciones.csproj">
+      <Project>{1066DFF0-4B0F-44BC-B6F4-AFEDEC689170}</Project>
+      <Name>Los_killiancitos_progra.Abstracciones</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Los_killiancitos_progra.AccesoADatos\Los_killiancitos_progra.AccesoADatos.csproj">
+      <Project>{876938DE-2A7B-4F79-85D4-DE04DF395ED4}</Project>
+      <Name>Los_killiancitos_progra.AccesoADatos</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
