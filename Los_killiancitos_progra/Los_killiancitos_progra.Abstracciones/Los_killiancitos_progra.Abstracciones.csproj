@@ -42,8 +42,14 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccesoADatos\Personas\EditarPersona\IEditarPersonaAD.cs" />
+    <Compile Include="AccesoADatos\Personas\IConsultaPersonaAD.cs" />
     <Compile Include="AccesoADatos\Personas\ObtenerLaListaDePersonasAD\IObtenerLaListaDePersonasAD.cs" />
+    <Compile Include="AccesoADatos\Personas\RegistrarPersona\IRegistrarPersonaAD.cs" />
+    <Compile Include="LogicaDeNegocio\General\ObtenerFecha\IObtenerFechaLN.cs" />
+    <Compile Include="LogicaDeNegocio\Personas\EditarPersona\IEditarPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\ObtenerLaListaDePersonas\IObtenerLaListaDePersonasLN.cs" />
+    <Compile Include="LogicaDeNegocio\Personas\RegistrarPersona\IRegistrarPersonaLN.cs" />
     <Compile Include="ModelosParaUI\Personas\PersonaDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

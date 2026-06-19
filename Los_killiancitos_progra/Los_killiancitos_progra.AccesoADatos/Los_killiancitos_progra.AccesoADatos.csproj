@@ -53,7 +53,10 @@
   <ItemGroup>
     <Compile Include="Entidades\Contexto.cs" />
     <Compile Include="Entidades\PersonaEntidad.cs" />
+    <Compile Include="Personas\ConsultaPersona\ConsultaPersonaAD.cs" />
+    <Compile Include="Personas\EditarPersona\EditarPersonaAD.cs" />
     <Compile Include="Personas\ObtenerLaListaDePersonas\ObtenerLaListaDePersonasAD.cs" />
+    <Compile Include="Personas\RegistrarPersona\RegistrarPersonaAD.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

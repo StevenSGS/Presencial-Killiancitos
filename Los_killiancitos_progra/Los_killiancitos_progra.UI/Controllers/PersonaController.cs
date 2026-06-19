@@ -1,8 +1,12 @@
 ﻿using Los_killiancitos_progra.Abstracciones.AccesoADatos.Personas.ObtenerLaListaDePersonasAD;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.EditarPersona;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.ObtenerLaListaDePersonas;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.RegistrarPersona;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas;
 using Los_killiancitos_progra.AccesoADatos.Personas.ObtenerLaListaDePersonas;
+using Los_killiancitos_progra.LogicaDeNegocio.Personas.EditarPersona;
 using Los_killiancitos_progra.LogicaDeNegocio.Personas.ObtenerLaListaDePersonas;
+using Los_killiancitos_progra.LogicaDeNegocio.Personas.RegistrarPersona;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,10 +20,14 @@ namespace Los_killiancitos_progra.UI.Controllers
         
    
         private readonly IObtenerLaListaDePersonasLN _obtenerLaListaDePersonasLN;
+        private readonly IRegistrarPersonaLN _registrarPersona;
+        private readonly IEditarPersonaLN _editarPersonaLN;
 
         public PersonaController()
         {
             _obtenerLaListaDePersonasLN = new ObtenerLaListaDePersonasLN();
+            _registrarPersona = new RegistrarPersonaLN();
+            _editarPersonaLN = new EditarPersonaLN();
         }
         // GET: Persona
         public ActionResult Index()
@@ -31,7 +39,8 @@ namespace Los_killiancitos_progra.UI.Controllers
         // GET: Persona/Details/5
         public ActionResult Details(int id)
         {
-            return View();
+            List<PersonaDto> laListaDePersonas = _obtenerLaListaDePersonasLN.Obtener();
+            return View(laListaDePersonas);
         }
 
         // GET: Persona/Create
@@ -42,11 +51,11 @@ namespace Los_killiancitos_progra.UI.Controllers
 
         // POST: Persona/Create
         [HttpPost]
-        public ActionResult Create(FormCollection collection)
+        public ActionResult Create(PersonaDto laPersonaAGuardar)
         {
             try
             {
-                // TODO: Add insert logic here
+                _registrarPersona.Registrar(laPersonaAGuardar);
 
                 return RedirectToAction("Index");
             }
@@ -60,15 +69,16 @@ namespace Los_killiancitos_progra.UI.Controllers
         public ActionResult Edit(int id)
         {
             return View();
+            
         }
 
         // POST: Persona/Edit/5
         [HttpPost]
-        public ActionResult Edit(int id, FormCollection collection)
+        public ActionResult Edit(int id, PersonaDto laPersonaAEditar)
         {
             try
             {
-                // TODO: Add update logic here
+                _editarPersonaLN.Editar(laPersonaAEditar);
 
                 return RedirectToAction("Index");
             }
