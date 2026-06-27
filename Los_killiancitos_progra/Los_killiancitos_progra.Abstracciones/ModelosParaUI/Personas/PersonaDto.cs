@@ -1,0 +1,50 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Security.Principal;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas
+{
+    public class PersonaDto
+    {
+        public int id { get; set; }
+        [Required]
+        [DisplayName("Identificacion")]
+        public string identificacionPersona { get; set; }
+        [Required]
+        [DisplayName("Tipo de Identificacion")]
+        public int tipoIdentificacion { get; set; }
+        [Required]
+        [DisplayName("Nombre")]
+        public string nombrePersona { get; set; }
+        [DisplayName("Primer Apellido")]
+
+        public string primerApellido { get; set; }
+        [DisplayName("Segundo Apellido")]
+        public string segundoApellido{ get; set; }
+        [Required]
+        [DisplayName("Telefono")]
+        public string telefono { get; set; }
+        [Required]
+        [DisplayName("Correo Electronico")]
+        public string correElectronico { get; set; }
+        [Required]
+        [DisplayName("Direccion")]
+        public string direccion { get; set; }
+        [Required]
+        [DisplayName("Estado de riesgo")]
+        public int estadoDeRiesgo{ get; set; }
+        [Required]
+        [DisplayName("Fecha de Registro")]
+        public DateTime fechaDeRegistro { get; set; }
+        [DisplayName("Fecha de Modificacion")]
+        public DateTime? fechaDeModificacion { get; set; }
+        [DisplayName("Estado")]
+        public bool estado { get; set; }
+    }
+}
+
