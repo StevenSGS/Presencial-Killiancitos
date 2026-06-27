@@ -53,6 +53,7 @@
     <Compile Include="LogicaDeNegocio\Personas\ObtenerLaListaDePersonas\IObtenerLaListaDePersonasLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\ObtenerPersonaPorId\IObtenerPersonaPorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\RegistrarPersona\IRegistrarPersonaLN.cs" />
+    <Compile Include="ModelosParaUI\ActividadesFinancieras\ActividadesFinancierasDto.cs" />
     <Compile Include="ModelosParaUI\Personas\PersonaDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
