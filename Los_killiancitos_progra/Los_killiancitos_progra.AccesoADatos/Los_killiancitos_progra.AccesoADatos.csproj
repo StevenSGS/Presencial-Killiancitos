@@ -52,6 +52,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\ObtenerLaListaDeActividadFinancieraAD.cs" />
+    <Compile Include="Entidades\ActividadFinancieraEntidad.cs" />
     <Compile Include="Entidades\Contexto.cs" />
     <Compile Include="Entidades\PersonaEntidad.cs" />
     <Compile Include="Personas\ConsultaPersona\ConsultaPersonaAD.cs" />

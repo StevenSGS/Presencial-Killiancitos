@@ -43,6 +43,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\ObtenerLaListaDeActividadFinancieraLN.cs" />
     <Compile Include="General\ObtenerFecha\ObtenerFechaLN.cs" />
     <Compile Include="Personas\EditarPersona\EditarPersonaLN.cs" />
     <Compile Include="Personas\ObtenerLaListaDePersonas\ObtenerLaListaDePersonasLN.cs" />

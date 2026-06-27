@@ -43,11 +43,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccesoADatos\ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\IObtenerLaListaDeActividadFinancieraAD.cs" />
     <Compile Include="AccesoADatos\Personas\EditarPersona\IEditarPersonaAD.cs" />
     <Compile Include="AccesoADatos\Personas\IConsultaPersonaAD.cs" />
     <Compile Include="AccesoADatos\Personas\ObtenerLaListaDePersonasAD\IObtenerLaListaDePersonasAD.cs" />
     <Compile Include="AccesoADatos\Personas\ObtenerPersonaPorId\IObtenerPersonaPorIdAD.cs" />
     <Compile Include="AccesoADatos\Personas\RegistrarPersona\IRegistrarPersonaAD.cs" />
+    <Compile Include="LogicaDeNegocio\ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\IObtenerLaListaDeActividadFinancieraLN.cs" />
     <Compile Include="LogicaDeNegocio\General\ObtenerFecha\IObtenerFechaLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\EditarPersona\IEditarPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\ObtenerLaListaDePersonas\IObtenerLaListaDePersonasLN.cs" />
