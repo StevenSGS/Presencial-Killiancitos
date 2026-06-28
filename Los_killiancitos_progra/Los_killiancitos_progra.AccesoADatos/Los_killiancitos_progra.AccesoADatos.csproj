@@ -10,11 +10,12 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Los_killiancitos_progra.AccesoADatos</RootNamespace>
     <AssemblyName>Los_killiancitos_progra.AccesoADatos</AssemblyName>
-    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -51,6 +52,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ActividadFinanciera\EditarEntidadFinanciera\EditarEntidadFinancieraAD.cs" />
+    <Compile Include="ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\ObtenerLaListaDeActividadFinancieraAD.cs" />
+    <Compile Include="ActividadFinanciera\RegistrarActividadFinanciera\RegistrarActividadFinancieraAD.cs" />
+    <Compile Include="Entidades\ActividadFinancieraEntidad.cs" />
     <Compile Include="Entidades\Contexto.cs" />
     <Compile Include="Entidades\PersonaEntidad.cs" />
     <Compile Include="Personas\ConsultaPersona\ConsultaPersonaAD.cs" />

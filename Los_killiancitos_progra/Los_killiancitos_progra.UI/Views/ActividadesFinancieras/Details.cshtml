@@ -1,0 +1,74 @@
+﻿@model Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesFinancieras.ActividadesFinancierasDto
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>ActividadesFinancierasDto</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.IdActividadFinanciera)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IdActividadFinanciera)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NombreActividadFinanciera)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NombreActividadFinanciera)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DescripcionActividadFinanciera)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DescripcionActividadFinanciera)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NivelDeRiesgo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NivelDeRiesgo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FechaDeRegistro)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FechaDeModificacion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FechaDeModificacion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Estado)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>
