@@ -139,6 +139,7 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\ActividadesPersonaController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\PersonaController.cs" />
     <Compile Include="Controllers\ActividadesFinancierasController.cs" />
@@ -208,6 +209,8 @@
     <Content Include="Views\ActividadesFinancieras\Create.cshtml" />
     <Content Include="Views\ActividadesFinancieras\Edit.cshtml" />
     <Content Include="Views\ActividadesFinancieras\Delete.cshtml" />
+    <Content Include="Views\ActividadesPersona\Index.cshtml" />
+    <Content Include="Views\ActividadesPersona\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

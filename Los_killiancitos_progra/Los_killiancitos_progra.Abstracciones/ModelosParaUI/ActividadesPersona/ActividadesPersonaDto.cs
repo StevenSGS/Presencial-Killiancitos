@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,6 +10,7 @@ namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesPersona
 {
     public class ActividadesPersonaDto
     {
+        [Key]
         [DisplayName("Id")]
         public int IdActividadPersona { get; set; }
 

@@ -29,7 +29,8 @@ namespace Los_killiancitos_progra.UI.Controllers
         // GET: ActividadesFinancieras
         public ActionResult Index()
         {
-            return View();
+            List<ActividadesFinancierasDto> laListaDeActividades = _obtenerLaListaDeActividadFinancieraLN.Obtener();
+            return View(laListaDeActividades);
         }
 
         // GET: ActividadesFinancieras/Details/5
