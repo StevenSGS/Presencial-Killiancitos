@@ -49,6 +49,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ActividadFinanciera\EditarActividadFinanciera\EditarActividadFinancieraLN.cs" />
+    <Compile Include="ActividadesPersona\EliminarActividadPersona\EliminarActividadPersonaLN.cs" />
+    <Compile Include="ActividadesPersona\ObtenerActividadesPorPersona\ObtenerActividadesPorPersonaLN.cs" />
+    <Compile Include="ActividadesPersona\RegistrarActividadPersona\RegistrarActividadPersonaLN.cs" />
     <Compile Include="ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\ObtenerLaListaDeActividadFinancieraLN.cs" />
     <Compile Include="ActividadFinanciera\RegistrarActividadFinanciera\RegistrarActividadFinancieraLN.cs" />
     <Compile Include="General\ObtenerFecha\ObtenerFechaLN.cs" />
