@@ -29,7 +29,9 @@ namespace Los_killiancitos_progra.AccesoADatos.ActividadFinanciera.ObtenerLaList
                                                                      NivelDeRiesgo = laActividad.NivelDeRiesgo,
                                                                      DescripcionActividadFinanciera = laActividad.DescripcionActividadFinanciera,
                                                                      FechaDeRegistro = laActividad.FechaDeRegistro,
+                                                                     FechaDeModificacion = laActividad.FechaDeModificacion,
                                                                      Estado = laActividad.Estado
+
                                                                  }).ToList();
             return laListaConvertida;
         }

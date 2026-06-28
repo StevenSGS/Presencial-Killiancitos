@@ -47,38 +47,53 @@ namespace Los_killiancitos_progra.UI.Controllers
 
         // POST: ActividadesFinancieras/Create
         [HttpPost]
-        public ActionResult Create(FormCollection collection)
+        [ValidateAntiForgeryToken]
+        public ActionResult Create(ActividadesFinancierasDto nuevaActividad)
         {
-            try
+            if (ModelState.IsValid)
             {
-                // TODO: Add insert logic here
+                _registrarActividadFinancieraLN.Registrar(nuevaActividad);
                 return RedirectToAction("Index");
             }
-            catch
-            {
-                return View();
-            }
-        }
 
+            return View(nuevaActividad);
+        }
         // GET: ActividadesFinancieras/Edit/5
         public ActionResult Edit(int id)
         {
-            return View();
+            var actividad = _obtenerLaListaDeActividadFinancieraLN.Obtener()
+                                .FirstOrDefault(a => a.IdActividadFinanciera == id);
+
+            if (actividad == null)
+            {
+                return HttpNotFound();
+            }
+
+            return View(actividad);
         }
 
         // POST: ActividadesFinancieras/Edit/5
         [HttpPost]
-        public ActionResult Edit(int id, FormCollection collection)
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(ActividadesFinancierasDto laActividadAEditar)
         {
             try
             {
-                return RedirectToAction("Index");
+                if (ModelState.IsValid)
+                {
+                    laActividadAEditar.FechaDeModificacion = DateTime.Now;
+                    _editarActividadFinancieraLN.Editar(laActividadAEditar);
+
+                    return RedirectToAction("Index");
+                }
+                return View(laActividadAEditar);
             }
             catch
             {
-                return View();
+                return View(laActividadAEditar);
             }
         }
+
 
         // GET: ActividadesFinancieras/Delete/5
         public ActionResult Delete(int id)
