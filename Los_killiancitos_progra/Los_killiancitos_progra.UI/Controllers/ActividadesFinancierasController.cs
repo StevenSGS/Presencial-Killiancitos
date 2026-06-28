@@ -29,8 +29,6 @@ namespace Los_killiancitos_progra.UI.Controllers
         // GET: ActividadesFinancieras
         public ActionResult Index()
         {
-            List<ActividadesFinancierasDto> listaDeActividadFinanciera = _obtenerLaListaDeActividadFinancieraLN.Obtener();
-            return View(listaDeActividadFinanciera);
         }
 
         // GET: ActividadesFinancieras/Details/5
@@ -47,12 +45,10 @@ namespace Los_killiancitos_progra.UI.Controllers
 
         // POST: ActividadesFinancieras/Create
         [HttpPost]
-        public ActionResult Create(ActividadesFinancierasDto elServicioAGuardar)
         {
             try
             {
                 // TODO: Add insert logic here
-                int id = _registrarActividadFinancieraLN.Registrar(elServicioAGuardar);
                 return RedirectToAction("Index");
             }
             catch
@@ -64,29 +60,17 @@ namespace Los_killiancitos_progra.UI.Controllers
         // GET: ActividadesFinancieras/Edit/5
         public ActionResult Edit(int id)
         {
-            var actividad = _obtenerLaListaDeActividadFinancieraLN.Obtener()
-                                .FirstOrDefault(a => a.IdActividadFinanciera == id);
-
-            if (actividad == null)
-            {
-                return HttpNotFound();
-            }
-
-            return View(actividad);
         }
 
         // POST: ActividadesFinancieras/Edit/5
         [HttpPost]
-        public ActionResult Edit(ActividadesFinancierasDto laActividadAEditar)
         {
             try
             {
-                _editarActividadFinancieraLN.Editar(laActividadAEditar);
                 return RedirectToAction("Index");
             }
             catch
             {
-                return View(laActividadAEditar);
             }
         }
 
