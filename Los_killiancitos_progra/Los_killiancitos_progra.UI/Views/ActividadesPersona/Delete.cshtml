@@ -1,0 +1,38 @@
+﻿@model Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesPersona.ActividadesPersonaDto
+
+@{
+    ViewBag.Title = "Eliminar Actividad";
+}
+
+<h2>Eliminar Actividad</h2>
+
+<h3>¿Está seguro que desea eliminar esta actividad?</h3>
+<div>
+    <h4>Actividad de la Persona</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>Actividad Financiera</dt>
+        <dd>@Html.DisplayFor(model => model.NombreActividadFinanciera)</dd>
+
+        <dt>Nivel de Riesgo</dt>
+        <dd>
+            @(Model.NivelDeRiesgo == 1 ? "Bajo" :
+              Model.NivelDeRiesgo == 2 ? "Medio" :
+              Model.NivelDeRiesgo == 3 ? "Alto" : "Desconocido")
+        </dd>
+
+        <dt>Fecha de Registro</dt>
+        <dd>@Html.DisplayFor(model => model.FechaDeRegistro)</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.Hidden("idPersona", (int)ViewBag.IdPersona)
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Eliminar" class="btn btn-default" /> |
+            @Html.ActionLink("Volver", "Index", new { id = ViewBag.IdPersona })
+        </div>
+    }
+</div>
