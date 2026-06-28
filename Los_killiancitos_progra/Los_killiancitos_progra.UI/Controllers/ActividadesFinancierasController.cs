@@ -29,6 +29,7 @@ namespace Los_killiancitos_progra.UI.Controllers
         // GET: ActividadesFinancieras
         public ActionResult Index()
         {
+            return View();
         }
 
         // GET: ActividadesFinancieras/Details/5
@@ -45,6 +46,7 @@ namespace Los_killiancitos_progra.UI.Controllers
 
         // POST: ActividadesFinancieras/Create
         [HttpPost]
+        public ActionResult Create(FormCollection collection)
         {
             try
             {
@@ -60,10 +62,12 @@ namespace Los_killiancitos_progra.UI.Controllers
         // GET: ActividadesFinancieras/Edit/5
         public ActionResult Edit(int id)
         {
+            return View();
         }
 
         // POST: ActividadesFinancieras/Edit/5
         [HttpPost]
+        public ActionResult Edit(int id, FormCollection collection)
         {
             try
             {
@@ -71,10 +75,9 @@ namespace Los_killiancitos_progra.UI.Controllers
             }
             catch
             {
+                return View();
             }
         }
-
-
 
         // GET: ActividadesFinancieras/Delete/5
         public ActionResult Delete(int id)
