@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Los_killiancitos_progra.LogicaDeNegocio</RootNamespace>
     <AssemblyName>Los_killiancitos_progra.LogicaDeNegocio</AssemblyName>
-    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
     <TargetFrameworkProfile />
@@ -43,7 +43,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ActividadFinanciera\EditarActividadFinanciera\EditarActividadFinancieraLN.cs" />
     <Compile Include="ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\ObtenerLaListaDeActividadFinancieraLN.cs" />
+    <Compile Include="ActividadFinanciera\RegistrarActividadFinanciera\RegistrarActividadFinancieraLN.cs" />
     <Compile Include="General\ObtenerFecha\ObtenerFechaLN.cs" />
     <Compile Include="Personas\EditarPersona\EditarPersonaLN.cs" />
     <Compile Include="Personas\ObtenerLaListaDePersonas\ObtenerLaListaDePersonasLN.cs" />

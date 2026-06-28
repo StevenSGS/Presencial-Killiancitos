@@ -25,12 +25,12 @@ namespace Los_killiancitos_progra.AccesoADatos.ActividadFinanciera.ObtenerLaList
                                                                  select new ActividadesFinancierasDto
                                                                  {
                                                                      IdActividadFinanciera = laActividad.IdActividadFinanciera,
+                                                                     NombreActividadFinanciera = laActividad.NombreActividadFinanciera,
                                                                      NivelDeRiesgo = laActividad.NivelDeRiesgo,
                                                                      DescripcionActividadFinanciera = laActividad.DescripcionActividadFinanciera,
                                                                      FechaDeRegistro = laActividad.FechaDeRegistro,
                                                                      Estado = laActividad.Estado
                                                                  }).ToList();
-
             return laListaConvertida;
         }
     }

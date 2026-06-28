@@ -1,4 +1,11 @@
-﻿using System;
+﻿using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadFinanciera.EditarActividadFinanciera;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadFinanciera.ObtenerLaListaDeActividadFinanciera;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadFinanciera.RegistrarActividadFinanciera;
+using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesFinancieras;
+using Los_killiancitos_progra.LogicaDeNegocio.ActividadFinanciera.EditarActividadFinanciera;
+using Los_killiancitos_progra.LogicaDeNegocio.ActividadFinanciera.ObtenerLaListaDeActividadFinanciera;
+using Los_killiancitos_progra.LogicaDeNegocio.ActividadFinanciera.RegistrarActividadFinanciera;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -8,10 +15,22 @@ namespace Los_killiancitos_progra.UI.Controllers
 {
     public class ActividadesFinancierasController : Controller
     {
+        private readonly IObtenerLaListaDeActividadFinancieraLN _obtenerLaListaDeActividadFinancieraLN;
+        private readonly IRegistrarActividadFinancieraLN _registrarActividadFinancieraLN;
+        private readonly IEditarActividadFinancieraLN _editarActividadFinancieraLN;
+
+        public ActividadesFinancierasController()
+        {
+            _obtenerLaListaDeActividadFinancieraLN = new ObtenerLaListaDeActividadFinancieraLN();
+            _registrarActividadFinancieraLN = new RegistrarActividadFinancieraLN();
+            _editarActividadFinancieraLN = new EditarActividadFinancieraLN();
+        }
+
         // GET: ActividadesFinancieras
         public ActionResult Index()
         {
-            return View();
+            List<ActividadesFinancierasDto> listaDeActividadFinanciera = _obtenerLaListaDeActividadFinancieraLN.Obtener();
+            return View(listaDeActividadFinanciera);
         }
 
         // GET: ActividadesFinancieras/Details/5
@@ -28,12 +47,12 @@ namespace Los_killiancitos_progra.UI.Controllers
 
         // POST: ActividadesFinancieras/Create
         [HttpPost]
-        public ActionResult Create(FormCollection collection)
+        public ActionResult Create(ActividadesFinancierasDto elServicioAGuardar)
         {
             try
             {
                 // TODO: Add insert logic here
-
+                int id = _registrarActividadFinancieraLN.Registrar(elServicioAGuardar);
                 return RedirectToAction("Index");
             }
             catch
@@ -45,24 +64,33 @@ namespace Los_killiancitos_progra.UI.Controllers
         // GET: ActividadesFinancieras/Edit/5
         public ActionResult Edit(int id)
         {
-            return View();
+            var actividad = _obtenerLaListaDeActividadFinancieraLN.Obtener()
+                                .FirstOrDefault(a => a.IdActividadFinanciera == id);
+
+            if (actividad == null)
+            {
+                return HttpNotFound();
+            }
+
+            return View(actividad);
         }
 
         // POST: ActividadesFinancieras/Edit/5
         [HttpPost]
-        public ActionResult Edit(int id, FormCollection collection)
+        public ActionResult Edit(ActividadesFinancierasDto laActividadAEditar)
         {
             try
             {
-                // TODO: Add update logic here
-
+                _editarActividadFinancieraLN.Editar(laActividadAEditar);
                 return RedirectToAction("Index");
             }
             catch
             {
-                return View();
+                return View(laActividadAEditar);
             }
         }
+
+
 
         // GET: ActividadesFinancieras/Delete/5
         public ActionResult Delete(int id)
