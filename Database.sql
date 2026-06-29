@@ -1,0 +1,87 @@
+CREATE DATABASE PROYECTO_LOS_KILLIANCITOS;
+GO
+
+USE PROYECTO_LOS_KILLIANCITOS;
+GO
+
+CREATE TABLE PERSONAS(
+    IdPersona int primary key identity(1,1) not null,
+    IdentificacionPersona varchar(30) not null,
+    TipoIdentificacion int not null,
+    NombrePersona varchar (100) not null,
+    PrimerApellidoPersona varchar (100) null,
+    SegundoApellidoPersona varchar (100) null,
+    Telefono varchar (20) not null,
+    CorreoElectronico varchar (200) not null,
+    Direccion varchar (500) not null,
+    EstadoDeRiesgo int not null, 
+    FechaDeRegistro Datetime not null,
+    FechaDeModificacion Datetime null,
+    Estado bit not null);
+GO
+
+CREATE TABLE ActividadFinanciera (
+    IdActividadFinanciera INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+    NombreActividadFinanciera VARCHAR(100) NOT NULL UNIQUE,
+    DescripcionActividadFinanciera VARCHAR(150) NOT NULL,
+    NivelDeRiesgo INT NOT NULL CHECK (NivelDeRiesgo IN (1,2,3)),
+    FechaDeRegistro DATETIME NOT NULL DEFAULT GETDATE(),
+    FechaDeModificacion DATETIME NULL,
+    Estado BIT NOT NULL CHECK (Estado IN (0,1)) 
+);
+GO
+
+CREATE TABLE ActividadesPersona (
+    IdActividadPersona INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+    IdActividadFinanciera INT NOT NULL,
+    IdPersona INT NOT NULL,
+    FechaDeRegistro DATETIME NOT NULL,
+    FechaDeModificacion DATETIME NULL,
+    Estado BIT NOT NULL DEFAULT 1,
+    CONSTRAINT FK_ActividadesPersona_ActividadFinanciera FOREIGN KEY (IdActividadFinanciera) REFERENCES ActividadFinanciera(IdActividadFinanciera),
+    CONSTRAINT FK_ActividadesPersona_Personas FOREIGN KEY (IdPersona) REFERENCES PERSONAS(IdPersona)
+);
+GO
+
+-- Insert 1 - Cédula nacional con ambos apellidos
+INSERT INTO PERSONAS (IdentificacionPersona, TipoIdentificacion, NombrePersona, PrimerApellidoPersona, SegundoApellidoPersona, Telefono, CorreoElectronico, Direccion, EstadoDeRiesgo, FechaDeRegistro, FechaDeModificacion, Estado)
+VALUES ('Banco-U12', 1, 'Carlos', 'Rodríguez', 'García', '+506 8765-4321', 'carlos.rodriguez@email.com', 'Calle Principal 123, San José', 2, GETDATE(), GETDATE(), 1);
+
+-- Insert 2 - Pasaporte sin segundo apellido
+INSERT INTO PERSONAS (IdentificacionPersona, TipoIdentificacion, NombrePersona, PrimerApellidoPersona, SegundoApellidoPersona, Telefono, CorreoElectronico, Direccion, EstadoDeRiesgo, FechaDeRegistro, FechaDeModificacion, Estado)
+VALUES ('Ad-34', 2, 'María', 'López', NULL, '+506 8234-5678', 'maria.lopez@email.com', 'Avenida Central 456, Cartago', 1, GETDATE(), GETDATE(), 1);
+
+-- Insert 3 - Cédula de extranjería con ambos apellidos
+INSERT INTO PERSONAS (IdentificacionPersona, TipoIdentificacion, NombrePersona, PrimerApellidoPersona, SegundoApellidoPersona, Telefono, CorreoElectronico, Direccion, EstadoDeRiesgo, FechaDeRegistro, FechaDeModificacion, Estado)
+VALUES ('Con-2345', 2, 'Juan', 'Mora', 'Salazar', '+506 8901-2345', 'juan.mora@email.com', 'Paseo Colón 789, Heredia', 3, GETDATE(), GETDATE(), 1);
+GO
+
+Select * from Personas;
+
+Select * from ActividadFinanciera;
+
+INSERT INTO ActividadFinanciera 
+(NombreActividadFinanciera, DescripcionActividadFinanciera, NivelDeRiesgo, Estado)
+VALUES
+('Profesionales en derecho', 'Actividades relacionadas con servicios legales', 2, 1),
+('Profesionales en contaduría', 'Actividades relacionadas con servicios contables', 2, 1),
+('Casinos', 'Actividades de juegos de azar y apuestas', 3, 1),
+('Compra y venta de bienes y muebles', 'Comercio de bienes muebles', 2, 1),
+('Comercio de metales y piedras preciosas', 'Actividades de compraventa de metales y piedras preciosas', 3, 1),
+('Administración de dinero', 'Gestión y administración de fondos', 3, 1),
+('Cuentas bancarias de ahorros', 'Servicios relacionados con cuentas de ahorro', 1, 1);
+GO
+
+INSERT INTO ActividadesPersona (IdPersona, IdActividadFinanciera, FechaDeRegistro, Estado)
+VALUES
+(1, 1, GETDATE(), 1),
+(1, 6, GETDATE(), 1),
+(1, 7, GETDATE(), 1),
+(2, 7, GETDATE(), 1),
+(3, 3, GETDATE(), 1),
+(3, 4, GETDATE(), 1),
+(3, 5, GETDATE(), 1);
+GO
+
+Select * from ActividadesPersona;
+

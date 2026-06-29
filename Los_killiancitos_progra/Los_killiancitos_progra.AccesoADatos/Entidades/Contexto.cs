@@ -7,11 +7,15 @@ using System.Threading.Tasks;
 
 namespace Los_killiancitos_progra.AccesoADatos.Entidades
 {
-    public class Contexto :DbContext
+
+    public class Contexto : DbContext
     {
         public Contexto() { }
 
         public DbSet<PersonaEntidad> Personas { get; set; }
+        public DbSet<ActividadFinancieraEntidad> actividadFinanciera { get; set; }
+        public DbSet<ActividadesPersonaEntidad> ActividadesPersona { get; set; }
+        public DbSet<ArchivosAnalisisEntidad> ArchivosAnalisis { get; set; }
 
     }
 }

@@ -1,0 +1,81 @@
+﻿@model IEnumerable<Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesFinancieras.ActividadesFinancierasDto>
+
+@{
+}
+<h2>Actividades Financieras</h2>
+
+<p>
+    @Html.ActionLink("Crear nueva actividad", "Create")
+</p>
+
+<p>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.IdActividadFinanciera)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NombreActividadFinanciera)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DescripcionActividadFinanciera)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NivelDeRiesgo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaDeModificacion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Estado)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdActividadFinanciera)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreActividadFinanciera)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DescripcionActividadFinanciera)
+            </td>
+            <td>
+                @{
+                    string riesgo = item.NivelDeRiesgo == 1 ? "Bajo" :
+                                    item.NivelDeRiesgo == 2 ? "Medio" :
+                                    item.NivelDeRiesgo == 3 ? "Alto" :
+                                    "Desconocido";
+                }
+                @riesgo
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaDeModificacion)
+            </td>
+
+            <td>
+                @(item.Estado ? "Activo" : "Inactivo")
+            </td>
+
+
+            <td>
+                @Html.ActionLink("Editar", "Edit", new { id = item.IdActividadFinanciera })
+            </td>
+
+
+        </tr>
+    }
+
+</table>

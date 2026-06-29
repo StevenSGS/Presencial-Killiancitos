@@ -1,0 +1,48 @@
+﻿@model Los_killiancitos_progra.Abstracciones.ModelosParaUI.ArchivosAnalisis.ArchivosAnalisisDto
+
+@{
+    ViewBag.Title = "Detalles";
+}
+
+<h2>Detalles del Archivo Seleccionado</h2>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TextoDelArchivo)
+        </dt>
+
+        <dd>
+            <textarea class="form-control" rows="4" style="resize:both" readonly>@Model.TextoDelArchivo</textarea>
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Fuente)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Fuente)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FechaDeRegistro)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary", style = "text-decoration:none;" })
+</p>

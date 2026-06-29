@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesPersona.ActividadesPersonaDto>
+
+@{
+    ViewBag.Title = "Actividades Persona";
+}
+
+<h2>Actividades de la Persona</h2>
+
+@using (Html.BeginForm("Registrar", "ActividadesPersona", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.Hidden("idPersona", (int)ViewBag.IdPersona)
+
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.Label("Agregar Actividad Financiera:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-8">
+                @Html.DropDownList("idActividadFinanciera", (List<SelectListItem>)ViewBag.ActividadesFinancieras, "Seleccione una actividad", new { @class = "form-control" })
+            </div>
+            <div class="col-md-2">
+                <input type="submit" value="Agregar" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+}
+
+<table class="table">
+    <tr>
+        <th>Actividad Financiera</th>
+        <th>Nivel de Riesgo</th>
+        <th>Fecha de Registro</th>
+        <th>Acciones</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.NombreActividadFinanciera)</td>
+            <td>
+                @(item.NivelDeRiesgo == 1 ? "Bajo" :
+                  item.NivelDeRiesgo == 2 ? "Medio" :
+                  item.NivelDeRiesgo == 3 ? "Alto" : "Desconocido")
+            </td>
+            <td>@Html.DisplayFor(modelItem => item.FechaDeRegistro)</td>
+            <td>
+                @Html.ActionLink("Eliminar", "Delete", new { id = item.IdActividadPersona, idPersona = ViewBag.IdPersona })
+            </td>
+        </tr>
+    }
+</table>
+
+<div>
+    @Html.ActionLink("Volver a Personas", "Index", "Persona")
+</div>
