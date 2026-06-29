@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -54,6 +55,9 @@
     <Compile Include="ActividadesPersona\RegistrarActividadPersona\RegistrarActividadPersonaLN.cs" />
     <Compile Include="ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\ObtenerLaListaDeActividadFinancieraLN.cs" />
     <Compile Include="ActividadFinanciera\RegistrarActividadFinanciera\RegistrarActividadFinancieraLN.cs" />
+    <Compile Include="ArchivosAnalisis\ObtenerArchivoPorId\ObtenerArchivoPorIdLN.cs" />
+    <Compile Include="ArchivosAnalisis\ObtenerArchivosDeAnalisis\ObtenerArchivosDeAnalisisLN.cs" />
+    <Compile Include="ArchivosAnalisis\RegistrarArchivoDeAnalisis\RegistrarArchivoDeAnalisisLN.cs" />
     <Compile Include="General\ObtenerFecha\ObtenerFechaLN.cs" />
     <Compile Include="Personas\EditarPersona\EditarPersonaLN.cs" />
     <Compile Include="Personas\ObtenerLaListaDePersonas\ObtenerLaListaDePersonasLN.cs" />
@@ -75,7 +79,6 @@
     <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
