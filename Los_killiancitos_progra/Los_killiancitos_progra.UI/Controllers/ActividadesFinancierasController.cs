@@ -1,10 +1,12 @@
 ﻿using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadFinanciera.EditarActividadFinanciera;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadFinanciera.ObtenerLaListaDeActividadFinanciera;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadFinanciera.RegistrarActividadFinanciera;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.BitacoraEventos;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesFinancieras;
 using Los_killiancitos_progra.LogicaDeNegocio.ActividadFinanciera.EditarActividadFinanciera;
 using Los_killiancitos_progra.LogicaDeNegocio.ActividadFinanciera.ObtenerLaListaDeActividadFinanciera;
 using Los_killiancitos_progra.LogicaDeNegocio.ActividadFinanciera.RegistrarActividadFinanciera;
+using Los_killiancitos_progra.LogicaDeNegocio.BitacoraEventos;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,12 +20,14 @@ namespace Los_killiancitos_progra.UI.Controllers
         private readonly IObtenerLaListaDeActividadFinancieraLN _obtenerLaListaDeActividadFinancieraLN;
         private readonly IRegistrarActividadFinancieraLN _registrarActividadFinancieraLN;
         private readonly IEditarActividadFinancieraLN _editarActividadFinancieraLN;
+        private readonly IRegistrarBitacoraLN _bitacoraLN;
 
         public ActividadesFinancierasController()
         {
             _obtenerLaListaDeActividadFinancieraLN = new ObtenerLaListaDeActividadFinancieraLN();
             _registrarActividadFinancieraLN = new RegistrarActividadFinancieraLN();
             _editarActividadFinancieraLN = new EditarActividadFinancieraLN();
+            _bitacoraLN = new RegistrarBitacoraLN();
         }
 
         // GET: ActividadesFinancieras
@@ -50,13 +54,27 @@ namespace Los_killiancitos_progra.UI.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Create(ActividadesFinancierasDto nuevaActividad)
         {
-            if (ModelState.IsValid)
+            try
             {
-                _registrarActividadFinancieraLN.Registrar(nuevaActividad);
-                return RedirectToAction("Index");
-            }
+                if (ModelState.IsValid)
+                {
+                    
+                    _registrarActividadFinancieraLN.Registrar(nuevaActividad);
 
-            return View(nuevaActividad);
+                    
+                    _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Registrar", nuevaActividad, null, null);
+
+                    return RedirectToAction("Index");
+                }
+
+                return View(nuevaActividad);
+            }
+            catch (Exception ex)
+            {
+                
+                _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Error", null, null, ex);
+                return View(nuevaActividad);
+            }
         }
         // GET: ActividadesFinancieras/Edit/5
         public ActionResult Edit(int id)
@@ -73,26 +91,37 @@ namespace Los_killiancitos_progra.UI.Controllers
         }
 
         // POST: ActividadesFinancieras/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(ActividadesFinancierasDto laActividadAEditar)
+        // POST: ActividadesFinancieras/Edit/5
+[HttpPost]
+[ValidateAntiForgeryToken]
+public ActionResult Edit(ActividadesFinancierasDto laActividadAEditar)
+{
+    try
+    {
+        if (ModelState.IsValid)
         {
-            try
-            {
-                if (ModelState.IsValid)
-                {
-                    laActividadAEditar.FechaDeModificacion = DateTime.Now;
-                    _editarActividadFinancieraLN.Editar(laActividadAEditar);
+            
+            var actividadVieja = _obtenerLaListaDeActividadFinancieraLN.Obtener()
+                                    .FirstOrDefault(a => a.IdActividadFinanciera == laActividadAEditar.IdActividadFinanciera);
 
-                    return RedirectToAction("Index");
-                }
-                return View(laActividadAEditar);
-            }
-            catch
-            {
-                return View(laActividadAEditar);
-            }
+            
+            laActividadAEditar.FechaDeModificacion = DateTime.Now;
+            _editarActividadFinancieraLN.Editar(laActividadAEditar);
+
+            
+            _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Editar", actividadVieja, laActividadAEditar, null);
+
+            return RedirectToAction("Index");
         }
+        return View(laActividadAEditar);
+    }
+    catch (Exception ex)
+    {
+        
+        _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Error", null, null, ex);
+        return View(laActividadAEditar);
+    }
+}
 
 
         // GET: ActividadesFinancieras/Delete/5

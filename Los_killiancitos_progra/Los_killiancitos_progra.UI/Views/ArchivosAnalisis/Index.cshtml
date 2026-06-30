@@ -1,0 +1,52 @@
+﻿@model IEnumerable<Los_killiancitos_progra.Abstracciones.ModelosParaUI.ArchivosAnalisis.ArchivosAnalisisDto>
+
+@{
+    ViewBag.Title = "Archivos de Analisis";
+}
+
+<h2>Lista de Archivos de Analisis</h2>
+
+<div class="mt-3">
+    <p>
+        @Html.ActionLink("Registrar Nuevo Archivo", "Create", null, new { @class = "btn btn-primary", style = "text-decoration:none;" })
+    </p>
+</div>
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TextoDelArchivo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Fuente)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+        </th>
+        <th>Acciones</th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Nombre)
+        </td>
+        <td>
+            @(item.TextoDelArchivo.Length >= 10 ? item.TextoDelArchivo.Substring(0, 10) + "..." : item.TextoDelArchivo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Fuente)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+        </td>
+        <td>
+            @Html.ActionLink("Detalles", "Details", new { id=item.IdArchivo }, new { @class = "btn btn-secondary", style = "text-decoration:none;" })
+        </td>
+    </tr>
+}
+
+</table>

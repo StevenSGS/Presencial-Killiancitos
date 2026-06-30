@@ -43,6 +43,22 @@ CREATE TABLE ActividadesPersona (
 );
 GO
 
+CREATE TABLE Archivo
+(
+    IdArchivo INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    Nombre VARCHAR(10) NOT NULL,
+    TextoDelArchivo VARCHAR(MAX) NOT NULL,
+    Fuente VARCHAR(2000) NOT NULL,
+    FechaDeRegistro DATETIME NOT NULL
+);
+GO
+
+INSERT INTO Archivo (Nombre,TextoDelArchivo,Fuente,FechaDeRegistro)
+VALUES
+('Archivo1','Este es el contenido del primer archivo de ejemplo.','https://ejemplo.com/documento1',GETDATE()),
+('Archivo2','Segundo texto almacenado en la base de datos para pruebas.','https://ejemplo.com/documento2',GETDATE());
+GO
+
 -- Insert 1 - Cédula nacional con ambos apellidos
 INSERT INTO PERSONAS (IdentificacionPersona, TipoIdentificacion, NombrePersona, PrimerApellidoPersona, SegundoApellidoPersona, Telefono, CorreoElectronico, Direccion, EstadoDeRiesgo, FechaDeRegistro, FechaDeModificacion, Estado)
 VALUES ('Banco-U12', 1, 'Carlos', 'Rodríguez', 'García', '+506 8765-4321', 'carlos.rodriguez@email.com', 'Calle Principal 123, San José', 2, GETDATE(), GETDATE(), 1);
@@ -84,4 +100,14 @@ VALUES
 GO
 
 Select * from ActividadesPersona;
+
+CREATE TABLE BITACORA_EVENTOS(
+IdEvento int primary key not null,
+TablaDeEvento varchar(20) not null,
+TipoDeEvento varchar(20) not null,
+FechaDeEvento Datetime not null,
+DescripcionDeEvento varchar(max) not null,
+StackTrace varchar(max) not null,
+DatosAnteriores varchar(max) null,
+DatosPosteriores varchar(max) null);
 
