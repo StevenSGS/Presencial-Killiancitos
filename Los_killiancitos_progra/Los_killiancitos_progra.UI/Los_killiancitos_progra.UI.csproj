@@ -133,6 +133,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\ActividadesPersonaController.cs" />
     <Compile Include="Controllers\ArchivosAnalisisController.cs" />
+    <Compile Include="Controllers\BitacoraController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\PersonaController.cs" />
     <Compile Include="Controllers\ActividadesFinancierasController.cs" />
@@ -211,6 +212,7 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
+    <Folder Include="Views\Bitacora\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Los_killiancitos_progra.Abstracciones\Los_killiancitos_progra.Abstracciones.csproj">
