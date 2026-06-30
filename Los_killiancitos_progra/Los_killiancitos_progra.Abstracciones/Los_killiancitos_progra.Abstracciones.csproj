@@ -59,6 +59,7 @@
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerPorId\IObtenerArchivoPorIdAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisAD.cs" />
+    <Compile Include="AccesoADatos\BitacoraEventos\IRegistrarBitacoraAD.cs" />
     <Compile Include="AccesoADatos\Personas\EditarPersona\IEditarPersonaAD.cs" />
     <Compile Include="AccesoADatos\Personas\IConsultaPersonaAD.cs" />
     <Compile Include="AccesoADatos\Personas\ObtenerLaListaDePersonasAD\IObtenerLaListaDePersonasAD.cs" />
@@ -73,6 +74,7 @@
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivoPorId\IObtenerArchivoPorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisLN.cs" />
+    <Compile Include="LogicaDeNegocio\BitacoraEventos\IRegistrarBitacoraLN.cs" />
     <Compile Include="LogicaDeNegocio\General\ObtenerFecha\IObtenerFechaLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\EditarPersona\IEditarPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\ObtenerLaListaDePersonas\IObtenerLaListaDePersonasLN.cs" />
@@ -81,6 +83,7 @@
     <Compile Include="ModelosParaUI\ActividadesFinancieras\ActividadesFinancierasDto.cs" />
     <Compile Include="ModelosParaUI\ActividadesPersona\ActividadesPersonaDto.cs" />
     <Compile Include="ModelosParaUI\ArchivosAnalisis\ArchivosAnalisisDto.cs" />
+    <Compile Include="ModelosParaUI\BitacoraEventos\BitacoraDto.cs" />
     <Compile Include="ModelosParaUI\Personas\PersonaDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

@@ -13,6 +13,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.BitacoraEventos;
+using Los_killiancitos_progra.LogicaDeNegocio.BitacoraEventos;
 
 namespace Los_killiancitos_progra.UI.Controllers
 {
@@ -22,6 +24,7 @@ namespace Los_killiancitos_progra.UI.Controllers
         private readonly IRegistrarActividadPersonaLN _registrarActividadPersonaLN;
         private readonly IEliminarActividadPersonaLN _eliminarActividadPersonaLN;
         private readonly IObtenerLaListaDeActividadFinancieraLN _obtenerListaActividadFinancieraLN;
+        private readonly IRegistrarBitacoraLN _bitacoraLN;
 
         public ActividadesPersonaController()
         {
@@ -29,6 +32,7 @@ namespace Los_killiancitos_progra.UI.Controllers
             _registrarActividadPersonaLN = new RegistrarActividadPersonaLN();
             _eliminarActividadPersonaLN = new EliminarActividadPersonaLN();
             _obtenerListaActividadFinancieraLN = new ObtenerLaListaDeActividadFinancieraLN();
+            _bitacoraLN = new RegistrarBitacoraLN();
         }
 
         public ActionResult Index(int id)
@@ -61,9 +65,21 @@ namespace Los_killiancitos_progra.UI.Controllers
                 IdActividadFinanciera = idActividadFinanciera
             };
 
-            _registrarActividadPersonaLN.Registrar(laActividadARegistrar);
+            try
+            {
+             
+                _registrarActividadPersonaLN.Registrar(laActividadARegistrar);
 
-            return RedirectToAction("Index", new { id = idPersona });
+                
+                _bitacoraLN.RegistrarAccion("ActividadesPersona", "Registrar", laActividadARegistrar, null, null);
+
+                return RedirectToAction("Index", new { id = idPersona });
+            }
+            catch (Exception ex)
+            {
+                _bitacoraLN.RegistrarAccion("ActividadesPersona", "Error", null, null, ex);
+                return RedirectToAction("Index", new { id = idPersona });
+            }
         }
 
         public ActionResult Delete(int id, int? idPersona)
@@ -82,11 +98,29 @@ namespace Los_killiancitos_progra.UI.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, int idPersona)
-        {
-            _eliminarActividadPersonaLN.Eliminar(id);
-            return RedirectToAction("Index", new { id = idPersona });
-        }
+[ValidateAntiForgeryToken]
+public ActionResult Delete(int id, int idPersona)
+{
+    try
+    {
+        
+        List<ActividadesPersonaDto> laListaDeActividades = _obtenerActividadesPorPersonaLN.Obtener(idPersona);
+        ActividadesPersonaDto actividadVieja = laListaDeActividades.FirstOrDefault(actividad => actividad.IdActividadPersona == id);
+
+        
+        _eliminarActividadPersonaLN.Eliminar(id);
+
+        
+        _bitacoraLN.RegistrarAccion("ActividadesPersona", "Eliminar", actividadVieja, null, null);
+
+        return RedirectToAction("Index", new { id = idPersona });
+    }
+    catch (Exception ex)
+    {
+        
+        _bitacoraLN.RegistrarAccion("ActividadesPersona", "Error", null, null, ex);
+        return RedirectToAction("Index", new { id = idPersona });
+    }
+}
     }
 }

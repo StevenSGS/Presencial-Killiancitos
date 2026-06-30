@@ -16,6 +16,8 @@ namespace Los_killiancitos_progra.AccesoADatos.Entidades
         public DbSet<ActividadFinancieraEntidad> actividadFinanciera { get; set; }
         public DbSet<ActividadesPersonaEntidad> ActividadesPersona { get; set; }
         public DbSet<ArchivosAnalisisEntidad> ArchivosAnalisis { get; set; }
+        public DbSet<BitacoraEventosEntidad> BitacoraEventos { get; set;
 
+        }
     }
 }
