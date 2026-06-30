@@ -1,4 +1,8 @@
-﻿using System;
+﻿using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.BitacoraEventos.ObtenerLaListaDeBitacora;
+using Los_killiancitos_progra.Abstracciones.ModelosParaUI.BitacoraEventos;
+using Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas;
+using Los_killiancitos_progra.LogicaDeNegocio.BitacoraEventos.ObtenerLaListaDeBitacora;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -8,10 +12,18 @@ namespace Los_killiancitos_progra.UI.Controllers
 {
     public class BitacoraController : Controller
     {
+        private readonly IObtenerLaListaDeBitacoraLN _obtenerLaListaDeBitacoraLN;
+
+        public BitacoraController()
+        {
+            _obtenerLaListaDeBitacoraLN = new ObtenerLaListaDeBitacoraLN();
+        }
+
         // GET: Bitacora
         public ActionResult Index()
         {
-            return View();
+            List<BitacoraDto> laListaDeBitacora = _obtenerLaListaDeBitacoraLN.Obtener();
+            return View(laListaDeBitacora);
         }
 
         // GET: Bitacora/Details/5
