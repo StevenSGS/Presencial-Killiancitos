@@ -12,6 +12,7 @@ namespace Los_killiancitos_progra.AccesoADatos.Entidades
     [Table("BITACORA_EVENTOS")]
     public class BitacoraEventosEntidad
     {
+        [Key]
         public int IdEvento { get; set; }
 
         [Required]
