@@ -67,7 +67,8 @@
     <Compile Include="ArchivosAnalisis\ObtenerArchivoPorId\ObtenerArchivoPorIdAD.cs" />
     <Compile Include="ArchivosAnalisis\ObtenerArchivosDeAnalisis\ObtenerArchivosDeAnalisisAD.cs" />
     <Compile Include="ArchivosAnalisis\RegistrarArchivoDeAnalisis\RegistrarArchivoDeAnalisisAD.cs" />
-    <Compile Include="BitacoraEventos\RegistrarBitacoraAD.cs" />
+    <Compile Include="BitacoraEventos\ObtenerLaListaDeBitacora\ObtenerLaListaDeBitacoraAD.cs" />
+    <Compile Include="BitacoraEventos\RegistrarBitacora\RegistrarBitacoraAD.cs" />
     <Compile Include="Entidades\ActividadFinancieraEntidad.cs" />
     <Compile Include="Entidades\ActividadesPersonaEntidad.cs" />
     <Compile Include="Entidades\ArchivosAnalisisEntidad.cs" />
