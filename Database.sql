@@ -101,3 +101,13 @@ GO
 
 Select * from ActividadesPersona;
 
+CREATE TABLE BITACORA_EVENTOS(
+IdEvento int primary key not null,
+TablaDeEvento varchar(20) not null,
+TipoDeEvento varchar(20) not null,
+FechaDeEvento Datetime not null,
+DescripcionDeEvento varchar(max) not null,
+StackTrace varchar(max) not null,
+DatosAnteriores varchar(max) null,
+DatosPosteriores varchar(max) null);
+
