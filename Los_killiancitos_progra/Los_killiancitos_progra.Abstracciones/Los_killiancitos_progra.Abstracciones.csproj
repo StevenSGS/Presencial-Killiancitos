@@ -59,7 +59,8 @@
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerPorId\IObtenerArchivoPorIdAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisAD.cs" />
-    <Compile Include="AccesoADatos\BitacoraEventos\IRegistrarBitacoraAD.cs" />
+    <Compile Include="AccesoADatos\BitacoraEventos\RegistrarBitacora\IRegistrarBitacoraAD.cs" />
+    <Compile Include="AccesoADatos\BitacoraEventos\ObtenerLaListaDeBitacora\IObtenerLaListaDeBitacoraAD.cs" />
     <Compile Include="AccesoADatos\Personas\EditarPersona\IEditarPersonaAD.cs" />
     <Compile Include="AccesoADatos\Personas\IConsultaPersonaAD.cs" />
     <Compile Include="AccesoADatos\Personas\ObtenerLaListaDePersonasAD\IObtenerLaListaDePersonasAD.cs" />
@@ -74,7 +75,8 @@
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivoPorId\IObtenerArchivoPorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisLN.cs" />
-    <Compile Include="LogicaDeNegocio\BitacoraEventos\IRegistrarBitacoraLN.cs" />
+    <Compile Include="LogicaDeNegocio\BitacoraEventos\RegistrarBitacora\IRegistrarBitacoraLN.cs" />
+    <Compile Include="LogicaDeNegocio\BitacoraEventos\ObtenerLaListaDeBitacora\IObtenerLaListaDeBitacoraLN.cs" />
     <Compile Include="LogicaDeNegocio\General\ObtenerFecha\IObtenerFechaLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\EditarPersona\IEditarPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\ObtenerLaListaDePersonas\IObtenerLaListaDePersonasLN.cs" />

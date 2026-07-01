@@ -91,37 +91,34 @@ namespace Los_killiancitos_progra.UI.Controllers
         }
 
         // POST: ActividadesFinancieras/Edit/5
-        // POST: ActividadesFinancieras/Edit/5
-[HttpPost]
-[ValidateAntiForgeryToken]
-public ActionResult Edit(ActividadesFinancierasDto laActividadAEditar)
-{
-    try
-    {
-        if (ModelState.IsValid)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(ActividadesFinancierasDto laActividadAEditar)
         {
+            try
+            {
+                if (ModelState.IsValid)
+                {
             
-            var actividadVieja = _obtenerLaListaDeActividadFinancieraLN.Obtener()
-                                    .FirstOrDefault(a => a.IdActividadFinanciera == laActividadAEditar.IdActividadFinanciera);
+                    var actividadVieja = _obtenerLaListaDeActividadFinancieraLN.Obtener()
+                                            .FirstOrDefault(a => a.IdActividadFinanciera == laActividadAEditar.IdActividadFinanciera);
+
+                    _editarActividadFinancieraLN.Editar(laActividadAEditar);
 
             
-            laActividadAEditar.FechaDeModificacion = DateTime.Now;
-            _editarActividadFinancieraLN.Editar(laActividadAEditar);
+                    _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Editar", actividadVieja, laActividadAEditar, null);
 
-            
-            _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Editar", actividadVieja, laActividadAEditar, null);
-
-            return RedirectToAction("Index");
-        }
-        return View(laActividadAEditar);
-    }
-    catch (Exception ex)
-    {
+                    return RedirectToAction("Index");
+                }
+                return View(laActividadAEditar);
+            }
+            catch (Exception ex)
+            {
         
-        _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Error", null, null, ex);
-        return View(laActividadAEditar);
-    }
-}
+                _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Error", null, null, ex);
+                return View(laActividadAEditar);
+            }
+        }
 
 
         // GET: ActividadesFinancieras/Delete/5
