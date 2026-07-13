@@ -12,6 +12,7 @@ namespace Los_killiancitos_progra.AccesoADatos.Entidades
     public class ActividadFinancieraEntidad
     {
         [Key]
+        [Required]
         [Column("IdActividadFinanciera")]
         public int IdActividadFinanciera { get; set; }
 
