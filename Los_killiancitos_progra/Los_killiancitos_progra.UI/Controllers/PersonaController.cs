@@ -73,7 +73,10 @@ namespace Los_killiancitos_progra.UI.Controllers
             {
                 {
                     _bitacoraLN.RegistrarAccion("Personas", "Error", null, null, ex);
-                    return View();
+                    ViewBag.MensajeDeError = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+
+                    
+                    return View(laPersonaAGuardar);
                 }
             }
         }
