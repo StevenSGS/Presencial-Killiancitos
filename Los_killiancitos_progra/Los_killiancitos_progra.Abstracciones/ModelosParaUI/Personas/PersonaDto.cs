@@ -13,35 +13,37 @@ namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas
     {
         public int id { get; set; }
         [Required]
-        [DisplayName("Identificacion")]
+        [DisplayName("Identificación")]
         public string identificacionPersona { get; set; }
         [Required]
-        [DisplayName("Tipo de Identificacion")]
+        [DisplayName("Tipo de identificación")]
         public int tipoIdentificacion { get; set; }
         [Required]
         [DisplayName("Nombre")]
         public string nombrePersona { get; set; }
-        [DisplayName("Primer Apellido")]
+        [Required]
+        [DisplayName("Primer apellido")]
 
         public string primerApellido { get; set; }
-        [DisplayName("Segundo Apellido")]
+        [Required]
+        [DisplayName("Segundo apellido")]
         public string segundoApellido{ get; set; }
         [Required]
-        [DisplayName("Telefono")]
+        [DisplayName("Teléfono")]
         public string telefono { get; set; }
         [Required]
-        [DisplayName("Correo Electronico")]
+        [DisplayName("Correo electrónico")]
         public string correElectronico { get; set; }
         [Required]
-        [DisplayName("Direccion")]
+        [DisplayName("Dirección")]
         public string direccion { get; set; }
         [Required]
         [DisplayName("Estado de riesgo")]
         public int estadoDeRiesgo{ get; set; }
         [Required]
-        [DisplayName("Fecha de Registro")]
+        [DisplayName("Fecha de registro")]
         public DateTime fechaDeRegistro { get; set; }
-        [DisplayName("Fecha de Modificacion")]
+        [DisplayName("Fecha de modificación")]
         public DateTime? fechaDeModificacion { get; set; }
         [DisplayName("Estado")]
         public bool estado { get; set; }

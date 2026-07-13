@@ -21,19 +21,19 @@ namespace Los_killiancitos_progra.AccesoADatos.BitacoraEventos.ObtenerLaListaDeB
 
         public List<BitacoraDto> Obtener()
         {
-            var laListaDeBitacora = elContexto.BitacoraEventos.ToList();
-            var laListaConvertida = (from laBitacora in laListaDeBitacora
-                                     select new BitacoraDto
-                                     {
-                                         IdEvento = laBitacora.IdEvento,
-                                         TablaDeEvento = laBitacora.TablaDeEvento,
-                                         TipoDeEvento = laBitacora.TipoDeEvento,
-                                         FechaDeEvento = laBitacora.FechaDeEvento,
-                                         DescripcionDeEvento = laBitacora.DescripcionDeEvento,
-                                         StackTrace = laBitacora.StackTrace,
-                                         DatosAnteriores = laBitacora.DatosAnteriores,
-                                         DatosPosteriores = laBitacora.DatosPosteriores
-                                     }).ToList();
+            List<BitacoraDto> laListaConvertida = elContexto.BitacoraEventos
+                .Select(laBitacora => new BitacoraDto
+                {
+                    IdEvento = laBitacora.IdEvento,
+                    TablaDeEvento = laBitacora.TablaDeEvento,
+                    TipoDeEvento = laBitacora.TipoDeEvento,
+                    FechaDeEvento = laBitacora.FechaDeEvento,
+                    DescripcionDeEvento = laBitacora.DescripcionDeEvento,
+                    StackTrace = laBitacora.StackTrace,
+                    DatosAnteriores = laBitacora.DatosAnteriores,
+                    DatosPosteriores = laBitacora.DatosPosteriores
+                })
+                .ToList();
 
             return laListaConvertida;
         }

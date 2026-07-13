@@ -20,7 +20,6 @@ namespace Los_killiancitos_progra.AccesoADatos.ActividadFinanciera.ObtenerLaList
 
         public List<ActividadesFinancierasDto> Obtener()
         {
-            List<ActividadFinancieraEntidad> laListaDeActividad = elContexto.actividadFinanciera.ToList();
             List<ActividadesFinancierasDto> laListaConvertida = (from laActividad in elContexto.actividadFinanciera
                                                                  select new ActividadesFinancierasDto
                                                                  {
