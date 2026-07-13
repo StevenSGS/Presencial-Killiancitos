@@ -16,7 +16,7 @@ namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas
         [DisplayName("Identificación")]
         public string identificacionPersona { get; set; }
         [Required]
-        [DisplayName("Tipo de identificación")]
+        [DisplayName("Tipo de Identificación")]
         public int tipoIdentificacion { get; set; }
         [Required]
         [DisplayName("Nombre")]
@@ -32,7 +32,7 @@ namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas
         [DisplayName("Teléfono")]
         public string telefono { get; set; }
         [Required]
-        [DisplayName("Correo electrónico")]
+        [DisplayName("Correo Electrónico")]
         public string correElectronico { get; set; }
         [Required]
         [DisplayName("Dirección")]
@@ -43,7 +43,7 @@ namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas
         [Required]
         [DisplayName("Fecha de registro")]
         public DateTime fechaDeRegistro { get; set; }
-        [DisplayName("Fecha de modificación")]
+        [DisplayName("Fecha de Modificación")]
         public DateTime? fechaDeModificacion { get; set; }
         [DisplayName("Estado")]
         public bool estado { get; set; }
