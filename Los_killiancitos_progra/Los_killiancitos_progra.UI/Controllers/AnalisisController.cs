@@ -1,6 +1,10 @@
 ﻿using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.ObtenerArchivosAnalisis;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.HistoricoAnalisis;
+using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ObtenerArchivosAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ObtenerHistoricoAnalisis;
+using Los_killiancitos_progra.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
 using System;
 using System.Collections.Generic;
 using System.Linq;
