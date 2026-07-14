@@ -132,6 +132,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\ActividadesPersonaController.cs" />
+    <Compile Include="Controllers\AnalisisController.cs" />
     <Compile Include="Controllers\ArchivosAnalisisController.cs" />
     <Compile Include="Controllers\BitacoraController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -209,6 +210,7 @@
     <Content Include="Views\ArchivosAnalisis\Create.cshtml" />
     <Content Include="Views\ArchivosAnalisis\Details.cshtml" />
     <Content Include="Views\Bitacora\Index.cshtml" />
+    <Content Include="Views\Analisis\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

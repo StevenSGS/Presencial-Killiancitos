@@ -64,6 +64,7 @@
     <Compile Include="ActividadesPersona\RegistrarActividadPersona\RegistrarActividadPersonaAD.cs" />
     <Compile Include="ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\ObtenerLaListaDeActividadFinancieraAD.cs" />
     <Compile Include="ActividadFinanciera\RegistrarActividadFinanciera\RegistrarActividadFinancieraAD.cs" />
+    <Compile Include="Analisis\ObtenerHistoricoAnalisis\ObtenerHistoricoAnalisisAD.cs" />
     <Compile Include="ArchivosAnalisis\ObtenerArchivoPorId\ObtenerArchivoPorIdAD.cs" />
     <Compile Include="ArchivosAnalisis\ObtenerArchivosDeAnalisis\ObtenerArchivosDeAnalisisAD.cs" />
     <Compile Include="ArchivosAnalisis\RegistrarArchivoDeAnalisis\RegistrarArchivoDeAnalisisAD.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="BitacoraEventos\RegistrarBitacora\RegistrarBitacoraAD.cs" />
     <Compile Include="Entidades\ActividadFinancieraEntidad.cs" />
     <Compile Include="Entidades\ActividadesPersonaEntidad.cs" />
+    <Compile Include="Entidades\AnalisisPersonaEntidad.cs" />
     <Compile Include="Entidades\ArchivosAnalisisEntidad.cs" />
     <Compile Include="Entidades\BitacoraEventosEntidad.cs" />
     <Compile Include="Entidades\Contexto.cs" />

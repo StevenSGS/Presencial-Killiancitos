@@ -56,6 +56,7 @@
     <Compile Include="AccesoADatos\ActividadesPersona\EditarActividadPersona\IEditarActividadPersonaAD.cs" />
     <Compile Include="AccesoADatos\ActividadesPersona\ObtenerActividadesPorPersona\IObtenerActividadesPorPersonaAD.cs" />
     <Compile Include="AccesoADatos\ActividadesPersona\RegistrarActividadPersona\IRegistrarActividadPersonaAD.cs" />
+    <Compile Include="AccesoADatos\Analisis\ObtenerHistoricoAnalisis\IObtenerHistoricoAnalisisAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerPorId\IObtenerArchivoPorIdAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisAD.cs" />
@@ -72,6 +73,7 @@
     <Compile Include="LogicaDeNegocio\ActividadesPersona\EliminarActividadPersona\IEliminarActividadPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\ActividadesPersona\ObtenerActividadesPorPersona\IObtenerActividadesPorPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\ActividadesPersona\RegistrarActividadPersona\IRegistrarActividadPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\IObtenerHistoricoAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivoPorId\IObtenerArchivoPorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisLN.cs" />
@@ -84,14 +86,17 @@
     <Compile Include="LogicaDeNegocio\Personas\RegistrarPersona\IRegistrarPersonaLN.cs" />
     <Compile Include="ModelosParaUI\ActividadesFinancieras\ActividadesFinancierasDto.cs" />
     <Compile Include="ModelosParaUI\ActividadesPersona\ActividadesPersonaDto.cs" />
+    <Compile Include="ModelosParaUI\AnalisisPersona\AnalisisPersonaDto.cs" />
     <Compile Include="ModelosParaUI\ArchivosAnalisis\ArchivosAnalisisDto.cs" />
     <Compile Include="ModelosParaUI\BitacoraEventos\BitacoraDto.cs" />
+    <Compile Include="ModelosParaUI\HistoricoAnalisis\HistoricoAnalisisDto.cs" />
     <Compile Include="ModelosParaUI\Personas\PersonaDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
