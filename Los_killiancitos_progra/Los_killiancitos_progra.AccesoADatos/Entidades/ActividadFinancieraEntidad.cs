@@ -9,9 +9,10 @@ using System.Threading.Tasks;
 namespace Los_killiancitos_progra.AccesoADatos.Entidades
 {
     [Table("ActividadFinanciera")]
-    public class ActividadFinancieraEntidad
+    public class ActividadFinancieraEntidad 
     {
         [Key]
+        [Required]
         [Column("IdActividadFinanciera")]
         public int IdActividadFinanciera { get; set; }
 

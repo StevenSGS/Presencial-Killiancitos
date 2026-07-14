@@ -33,12 +33,13 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Personas.RegistrarPersona
                 // Verificar duplicado por identificación
                 if (_consultaPersonaAD.ExisteIdentificacion(laPersonaARegistrar.identificacionPersona))
                 {
-                    // Ya existe: devolver 0 o lanzar una excepción según convenga. Aquí devolvemos 0.
-                    return 0;
+                    
+                    throw new Exception("Ya existe una persona registrada con esta misma identificación.");
                 }
 
                 laPersonaARegistrar.fechaDeRegistro = _obtenerFecha.ObtenerFechaActual();
                 laPersonaARegistrar.fechaDeModificacion = null;
+                laPersonaARegistrar.estadoDeRiesgo = 0;
                 laPersonaARegistrar.estado = true;
                 int cantidadDeFilasGuardadas = _registrarPersona.Registrar(laPersonaARegistrar);
                 return cantidadDeFilasGuardadas;

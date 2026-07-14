@@ -20,11 +20,12 @@ namespace Los_killiancitos_progra.AccesoADatos.ActividadFinanciera.EditarEntidad
 
         public int Editar(ActividadesFinancierasDto laActividadAEditar)
         {
-            var entidad = elContexto.actividadFinanciera.Find(laActividadAEditar.IdActividadFinanciera);
+            ActividadFinancieraEntidad entidad = elContexto.actividadFinanciera.Find(laActividadAEditar.IdActividadFinanciera);
             if (entidad != null)
             {
                 entidad.NombreActividadFinanciera = laActividadAEditar.NombreActividadFinanciera;
                 entidad.DescripcionActividadFinanciera = laActividadAEditar.DescripcionActividadFinanciera;
+                entidad.NivelDeRiesgo = laActividadAEditar.NivelDeRiesgo;
                 entidad.Estado = laActividadAEditar.Estado;
                 entidad.FechaDeModificacion = laActividadAEditar.FechaDeModificacion;
                 return elContexto.SaveChanges();

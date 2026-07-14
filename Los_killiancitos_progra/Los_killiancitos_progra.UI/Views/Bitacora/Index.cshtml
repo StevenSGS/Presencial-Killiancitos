@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Los_killiancitos_progra.Abstracciones.ModelosParaUI.BitacoraEventos.BitacoraDto>
+
+@{
+    ViewBag.Title = "Bitácora de Eventos";
+}
+
+<h2 class="text-center mb-4">Lista de Eventos</h2>
+
+<div class="d-flex justify-content-center">
+    <div style="width:110%;">
+        <table class="table table-bordered table-striped text-center">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.IdEvento)</th>
+                    <th>@Html.DisplayNameFor(model => model.TablaDeEvento)</th>
+                    <th>@Html.DisplayNameFor(model => model.TipoDeEvento)</th>
+                    <th>@Html.DisplayNameFor(model => model.FechaDeEvento)</th>
+                    <th>@Html.DisplayNameFor(model => model.DescripcionDeEvento)</th>
+                    <th>@Html.DisplayNameFor(model => model.StackTrace)</th>
+                    <th>@Html.DisplayNameFor(model => model.DatosAnteriores)</th>
+                    <th>@Html.DisplayNameFor(model => model.DatosPosteriores)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderByDescending(e => e.FechaDeEvento))
+                {
+                    <tr>
+                        <td>@item.IdEvento</td>
+                        <td>@item.TablaDeEvento</td>
+                        <td>@item.TipoDeEvento</td>
+                        <td>@item.FechaDeEvento</td>
+                        <td>@item.DescripcionDeEvento</td>
+                        <td>@item.StackTrace</td>
+                        <td>@item.DatosAnteriores</td>
+                        <td>@item.DatosPosteriores</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -37,7 +37,7 @@ namespace Los_killiancitos_progra.AccesoADatos.ActividadFinanciera.RegistrarActi
                 NivelDeRiesgo = laActividadAGuardar.NivelDeRiesgo,
                 FechaDeRegistro = laActividadAGuardar.FechaDeRegistro,
                 FechaDeModificacion = laActividadAGuardar.FechaDeModificacion,
-                Estado = laActividadAGuardar.Estado
+                Estado = true
             };
         }
     }

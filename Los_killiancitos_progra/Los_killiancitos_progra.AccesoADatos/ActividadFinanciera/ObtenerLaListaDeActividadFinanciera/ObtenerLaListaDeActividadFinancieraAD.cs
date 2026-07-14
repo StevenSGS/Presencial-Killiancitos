@@ -20,7 +20,6 @@ namespace Los_killiancitos_progra.AccesoADatos.ActividadFinanciera.ObtenerLaList
 
         public List<ActividadesFinancierasDto> Obtener()
         {
-            List<ActividadFinancieraEntidad> laListaDeActividad = elContexto.actividadFinanciera.ToList();
             List<ActividadesFinancierasDto> laListaConvertida = (from laActividad in elContexto.actividadFinanciera
                                                                  select new ActividadesFinancierasDto
                                                                  {
@@ -29,7 +28,9 @@ namespace Los_killiancitos_progra.AccesoADatos.ActividadFinanciera.ObtenerLaList
                                                                      NivelDeRiesgo = laActividad.NivelDeRiesgo,
                                                                      DescripcionActividadFinanciera = laActividad.DescripcionActividadFinanciera,
                                                                      FechaDeRegistro = laActividad.FechaDeRegistro,
+                                                                     FechaDeModificacion = laActividad.FechaDeModificacion,
                                                                      Estado = laActividad.Estado
+
                                                                  }).ToList();
             return laListaConvertida;
         }
