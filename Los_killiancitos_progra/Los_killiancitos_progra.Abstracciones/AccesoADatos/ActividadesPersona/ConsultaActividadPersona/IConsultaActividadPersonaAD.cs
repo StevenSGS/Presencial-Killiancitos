@@ -9,8 +9,6 @@ namespace Los_killiancitos_progra.Abstracciones.AccesoADatos.ActividadesPersona.
 {
     public interface IConsultaActividadPersonaAD
     {
-        bool ExisteActividad(int idPersona, int idActividadFinanciera);
-
         ActividadesPersonaDto ObtenerPorPersonaYActividad(int idPersona, int idActividadFinanciera);
     }
 }

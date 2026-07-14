@@ -49,6 +49,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccesoADatos\ActividadesPersona\ExisteActividadPersona\IExisteActividadPersonaAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\EditarActividadFinanciera\IEditarActividadFinancieraAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\IObtenerLaListaDeActividadFinancieraAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\RegistrarActividadFinanciera\IRegistrarActividadFinancieraAD.cs" />
