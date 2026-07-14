@@ -11,7 +11,6 @@ namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.ArchivosAnalisis
     public class ArchivosAnalisisDto
     {
         [Key]
-        [DisplayName("Id de Archivo")]
         public int IdArchivo { get; set; }
 
         [Required]
@@ -20,7 +19,7 @@ namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.ArchivosAnalisis
         public string Nombre { get; set; }
 
         [Required]
-        [DisplayName("Texto del Archivo")]
+        [DisplayName("Texto del archivo")]
         public string TextoDelArchivo { get; set; }
 
         [Required]
@@ -29,7 +28,7 @@ namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.ArchivosAnalisis
         public string Fuente { get; set; }
 
         [Required]
-        [DisplayName("Fecha de Registro")]
+        [DisplayName("Fecha de registro")]
         public DateTime FechaDeRegistro { get; set; }
     }
 }

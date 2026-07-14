@@ -14,21 +14,21 @@ namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesPersona
         [DisplayName("Id")]
         public int IdActividadPersona { get; set; }
 
-        [DisplayName("Actividad Financiera")]
+        [DisplayName("Actividad financiera")]
         public int IdActividadFinanciera { get; set; }
 
         public int IdPersona { get; set; }
 
-        [DisplayName("Actividad Financiera")]
+        [DisplayName("Actividad financiera")]
         public string NombreActividadFinanciera { get; set; }
 
-        [DisplayName("Nivel de Riesgo")]
+        [DisplayName("Nivel de riesgo")]
         public int NivelDeRiesgo { get; set; }
 
-        [DisplayName("Fecha de Registro")]
+        [DisplayName("Fecha de registro")]
         public DateTime FechaDeRegistro { get; set; }
 
-        [DisplayName("Fecha de Modificación")]
+        [DisplayName("Fecha de modificación")]
         public DateTime? FechaDeModificacion { get; set; }
 
         public bool Estado { get; set; }
