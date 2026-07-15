@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
@@ -19,5 +19,7 @@ namespace Los_killiancitos_progra.AccesoADatos.Entidades
         public DbSet<BitacoraEventosEntidad> BitacoraEventos { get; set; }
 
         public DbSet<AnalisisPersonaEntidad> AnalisisPersonas { get; set; }
+
+        public DbSet<PalabraClaveEntidad> PalabrasClave { get; set; }
     }
 }

@@ -70,6 +70,10 @@
     <Compile Include="Personas\ObtenerLaListaDePersonas\ObtenerLaListaDePersonasLN.cs" />
     <Compile Include="Personas\ObtenerPersonaPorId\ObtenerPersonaPorIdLN.cs" />
     <Compile Include="Personas\RegistrarPersona\RegistrarPersonaLN.cs" />
+    <Compile Include="PalabrasClave\ObtenerListaDePalabrasClave\ObtenerListaDePalabrasClaveLN.cs" />
+    <Compile Include="PalabrasClave\RegistrarPalabraClave\RegistrarPalabraClaveLN.cs" />
+    <Compile Include="PalabrasClave\EditarPalabraClave\EditarPalabraClaveLN.cs" />
+    <Compile Include="PalabrasClave\ObtenerPalabraClavePorId\ObtenerPalabraClavePorIdLN.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

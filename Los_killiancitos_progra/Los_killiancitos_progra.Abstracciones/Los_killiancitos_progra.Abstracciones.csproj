@@ -49,6 +49,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccesoADatos\ActividadesPersona\ExisteActividadPersona\IExisteActividadPersonaAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\EditarActividadFinanciera\IEditarActividadFinancieraAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\IObtenerLaListaDeActividadFinancieraAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\RegistrarActividadFinanciera\IRegistrarActividadFinancieraAD.cs" />
@@ -93,6 +94,15 @@
     <Compile Include="ModelosParaUI\BitacoraEventos\BitacoraDto.cs" />
     <Compile Include="ModelosParaUI\HistoricoAnalisis\HistoricoAnalisisDto.cs" />
     <Compile Include="ModelosParaUI\Personas\PersonaDto.cs" />
+    <Compile Include="ModelosParaUI\PalabrasClave\PalabraClaveDto.cs" />
+    <Compile Include="AccesoADatos\PalabrasClave\ObtenerListaDePalabrasClave\IObtenerListaDePalabrasClaveAD.cs" />
+    <Compile Include="AccesoADatos\PalabrasClave\RegistrarPalabraClave\IRegistrarPalabraClaveAD.cs" />
+    <Compile Include="AccesoADatos\PalabrasClave\EditarPalabraClave\IEditarPalabraClaveAD.cs" />
+    <Compile Include="AccesoADatos\PalabrasClave\ObtenerPalabraClavePorId\IObtenerPalabraClavePorIdAD.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClave\ObtenerListaDePalabrasClave\IObtenerListaDePalabrasClaveLN.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClave\RegistrarPalabraClave\IRegistrarPalabraClaveLN.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClave\EditarPalabraClave\IEditarPalabraClaveLN.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClave\ObtenerPalabraClavePorId\IObtenerPalabraClavePorIdLN.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

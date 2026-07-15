@@ -4,7 +4,7 @@ GO
 USE PROYECTO_LOS_KILLIANCITOS;
 GO
 
-CREATE TABLE PERSONAS(
+CREATE TABLE PERSONAS (
     IdPersona int primary key identity(1,1) not null,
     IdentificacionPersona varchar(30) not null,
     TipoIdentificacion int not null,
@@ -17,7 +17,8 @@ CREATE TABLE PERSONAS(
     EstadoDeRiesgo int not null, 
     FechaDeRegistro Datetime not null,
     FechaDeModificacion Datetime null,
-    Estado bit not null);
+    Estado bit not null
+);
 GO
 
 CREATE TABLE ActividadFinanciera (
@@ -43,65 +44,7 @@ CREATE TABLE ActividadesPersona (
 );
 GO
 
-CREATE TABLE Archivo
-(
-    IdArchivo INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-    Nombre VARCHAR(10) NOT NULL,
-    TextoDelArchivo VARCHAR(MAX) NOT NULL,
-    Fuente VARCHAR(2000) NOT NULL,
-    FechaDeRegistro DATETIME NOT NULL
-);
-GO
-
-INSERT INTO Archivo (Nombre,TextoDelArchivo,Fuente,FechaDeRegistro)
-VALUES
-('Archivo1','Este es el contenido del primer archivo de ejemplo.','https://ejemplo.com/documento1',GETDATE()),
-('Archivo2','Segundo texto almacenado en la base de datos para pruebas.','https://ejemplo.com/documento2',GETDATE());
-GO
-
--- Insert 1 - Cédula nacional con ambos apellidos
-INSERT INTO PERSONAS (IdentificacionPersona, TipoIdentificacion, NombrePersona, PrimerApellidoPersona, SegundoApellidoPersona, Telefono, CorreoElectronico, Direccion, EstadoDeRiesgo, FechaDeRegistro, FechaDeModificacion, Estado)
-VALUES ('Banco-U12', 1, 'Carlos', 'Rodríguez', 'García', '+506 8765-4321', 'carlos.rodriguez@email.com', 'Calle Principal 123, San José', 2, GETDATE(), GETDATE(), 1);
-
--- Insert 2 - Pasaporte sin segundo apellido
-INSERT INTO PERSONAS (IdentificacionPersona, TipoIdentificacion, NombrePersona, PrimerApellidoPersona, SegundoApellidoPersona, Telefono, CorreoElectronico, Direccion, EstadoDeRiesgo, FechaDeRegistro, FechaDeModificacion, Estado)
-VALUES ('Ad-34', 2, 'María', 'López', NULL, '+506 8234-5678', 'maria.lopez@email.com', 'Avenida Central 456, Cartago', 1, GETDATE(), GETDATE(), 1);
-
--- Insert 3 - Cédula de extranjería con ambos apellidos
-INSERT INTO PERSONAS (IdentificacionPersona, TipoIdentificacion, NombrePersona, PrimerApellidoPersona, SegundoApellidoPersona, Telefono, CorreoElectronico, Direccion, EstadoDeRiesgo, FechaDeRegistro, FechaDeModificacion, Estado)
-VALUES ('Con-2345', 2, 'Juan', 'Mora', 'Salazar', '+506 8901-2345', 'juan.mora@email.com', 'Paseo Colón 789, Heredia', 3, GETDATE(), GETDATE(), 1);
-GO
-
-Select * from Personas;
-
-Select * from ActividadFinanciera;
-
-INSERT INTO ActividadFinanciera 
-(NombreActividadFinanciera, DescripcionActividadFinanciera, NivelDeRiesgo, Estado)
-VALUES
-('Profesionales en derecho', 'Actividades relacionadas con servicios legales', 2, 1),
-('Profesionales en contaduría', 'Actividades relacionadas con servicios contables', 2, 1),
-('Casinos', 'Actividades de juegos de azar y apuestas', 3, 1),
-('Compra y venta de bienes y muebles', 'Comercio de bienes muebles', 2, 1),
-('Comercio de metales y piedras preciosas', 'Actividades de compraventa de metales y piedras preciosas', 3, 1),
-('Administración de dinero', 'Gestión y administración de fondos', 3, 1),
-('Cuentas bancarias de ahorros', 'Servicios relacionados con cuentas de ahorro', 1, 1);
-GO
-
-INSERT INTO ActividadesPersona (IdPersona, IdActividadFinanciera, FechaDeRegistro, Estado)
-VALUES
-(1, 1, GETDATE(), 1),
-(1, 6, GETDATE(), 1),
-(1, 7, GETDATE(), 1),
-(2, 7, GETDATE(), 1),
-(3, 3, GETDATE(), 1),
-(3, 4, GETDATE(), 1),
-(3, 5, GETDATE(), 1);
-GO
-
-Select * from ActividadesPersona;
-
-CREATE TABLE BITACORA_EVENTOS(
+CREATE TABLE BITACORA_EVENTOS (
     IdEvento INT IDENTITY(1,1) PRIMARY KEY,  
     TablaDeEvento VARCHAR(50) NOT NULL,     
     TipoDeEvento VARCHAR(20) NOT NULL,
@@ -113,3 +56,76 @@ CREATE TABLE BITACORA_EVENTOS(
 );
 GO
 
+CREATE TABLE Archivo (
+    IdArchivo INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    Nombre VARCHAR(10) NOT NULL,
+    TextoDelArchivo VARCHAR(MAX) NOT NULL,
+    Fuente VARCHAR(2000) NOT NULL,
+    FechaDeRegistro DATETIME NOT NULL
+);
+GO
+
+CREATE TABLE Analisis_Persona (
+    IdAnalisis INT IDENTITY(1,1) PRIMARY KEY NOT NULL,
+    IdPersona VARCHAR(30) NOT NULL,
+    NivelDeRiesgoGenerado INT NOT NULL,
+    TotalDePalabrasClaveEncontradas INT NOT NULL,
+    CantidadDeArchivosEmparejados INT NOT NULL,
+    FechaDeAnalisis DATETIME NOT NULL,
+    Comentario VARCHAR(100) NOT NULL
+);
+GO
+
+CREATE TABLE PalabrasClave (
+    IdPalabra INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+    Palabra VARCHAR(30) NOT NULL,
+    Orden INT NOT NULL,
+    FechaDeRegistro DATETIME NOT NULL,
+    FechaDeModificacion DATETIME NOT NULL,
+    Estado INT NOT NULL
+);
+GO
+
+INSERT INTO PERSONAS (IdentificacionPersona, TipoIdentificacion, NombrePersona, PrimerApellidoPersona, SegundoApellidoPersona, Telefono, CorreoElectronico, Direccion, EstadoDeRiesgo, FechaDeRegistro, FechaDeModificacion, Estado)
+VALUES ('Banco-U12', 1, 'Carlos', 'Rodríguez', 'García', '+506 8765-4321', 'carlos.rodriguez@email.com', 'Calle Principal 123, San José', 2, GETDATE(), GETDATE(), 1),
+       ('Ad-34', 2, 'María', 'López', NULL, '+506 8234-5678', 'maria.lopez@email.com', 'Avenida Central 456, Cartago', 1, GETDATE(), GETDATE(), 1),
+       ('Con-2345', 2, 'Juan', 'Mora', 'Salazar', '+506 8901-2345', 'juan.mora@email.com', 'Paseo Colón 789, Heredia', 3, GETDATE(), GETDATE(), 1);
+GO
+
+INSERT INTO ActividadFinanciera (NombreActividadFinanciera, DescripcionActividadFinanciera, NivelDeRiesgo, Estado)
+VALUES ('Profesionales en derecho', 'Actividades relacionadas con servicios legales', 2, 1),
+       ('Profesionales en contaduría', 'Actividades relacionadas con servicios contables', 2, 1),
+       ('Casinos', 'Actividades de juegos de azar y apuestas', 3, 1),
+       ('Compra y venta de bienes y muebles', 'Comercio de bienes muebles', 2, 1),
+       ('Comercio de metales y piedras preciosas', 'Actividades de compraventa de metales y piedras preciosas', 3, 1),
+       ('Administración de dinero', 'Gestión y administración de fondos', 3, 1),
+       ('Cuentas bancarias de ahorros', 'Servicios relacionados con cuentas de ahorro', 1, 1);
+GO
+
+INSERT INTO ActividadesPersona (IdPersona, IdActividadFinanciera, FechaDeRegistro, Estado)
+VALUES (1, 1, GETDATE(), 1),
+       (1, 6, GETDATE(), 1),
+       (1, 7, GETDATE(), 1),
+       (2, 7, GETDATE(), 1),
+       (3, 3, GETDATE(), 1),
+       (3, 4, GETDATE(), 1),
+       (3, 5, GETDATE(), 1);
+GO
+
+INSERT INTO Archivo (Nombre,TextoDelArchivo,Fuente,FechaDeRegistro)
+VALUES ('Archivo1','Este es el contenido del primer archivo de ejemplo.','https://ejemplo.com/documento1',GETDATE()),
+       ('Archivo2','Segundo texto almacenado en la base de datos para pruebas.','https://ejemplo.com/documento2',GETDATE());
+GO
+
+INSERT INTO PalabrasClave (Palabra, Orden, FechaDeRegistro, FechaDeModificacion, Estado)
+VALUES ('Lavado', 1, GETDATE(), GETDATE(), 1),
+       ('Activos', 2, GETDATE(), GETDATE(), 1),
+       ('Terrorismo', 3, GETDATE(), GETDATE(), 1),
+       ('Financiamiento', 4, GETDATE(), GETDATE(), 1),
+       ('Blanqueo', 5, GETDATE(), GETDATE(), 1),
+       ('Corrupción', 6, GETDATE(), GETDATE(), 1),
+       ('Narcotráfico', 7, GETDATE(), GETDATE(), 1),
+       ('Fraude', 8, GETDATE(), GETDATE(), 1),
+       ('Soborno', 9, GETDATE(), GETDATE(), 1),
+       ('Extorsión', 10, GETDATE(), GETDATE(), 1);
+GO

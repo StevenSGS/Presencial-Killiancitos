@@ -57,6 +57,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ActividadesPersona\ExisteActividadPersona\ExisteActividadPersonaAD.cs" />
     <Compile Include="ActividadFinanciera\EditarEntidadFinanciera\EditarEntidadFinancieraAD.cs" />
     <Compile Include="ActividadesPersona\ConsultaActividadPersona\ConsultaActividadPersonaAD.cs" />
     <Compile Include="ActividadesPersona\EditarActividadPersona\EditarActividadPersonaAD.cs" />
@@ -78,6 +79,11 @@
     <Compile Include="Entidades\BitacoraEventosEntidad.cs" />
     <Compile Include="Entidades\Contexto.cs" />
     <Compile Include="Entidades\PersonaEntidad.cs" />
+    <Compile Include="Entidades\PalabraClaveEntidad.cs" />
+    <Compile Include="PalabrasClave\ObtenerListaDePalabrasClave\ObtenerListaDePalabrasClaveAD.cs" />
+    <Compile Include="PalabrasClave\RegistrarPalabraClave\RegistrarPalabraClaveAD.cs" />
+    <Compile Include="PalabrasClave\EditarPalabraClave\EditarPalabraClaveAD.cs" />
+    <Compile Include="PalabrasClave\ObtenerPalabraClavePorId\ObtenerPalabraClavePorIdAD.cs" />
     <Compile Include="Personas\ConsultaPersona\ConsultaPersonaAD.cs" />
     <Compile Include="Personas\EditarPersona\EditarPersonaAD.cs" />
     <Compile Include="Personas\ObtenerLaListaDePersonas\ObtenerLaListaDePersonasAD.cs" />
@@ -95,6 +101,7 @@
       <Name>Los_killiancitos_progra.Abstracciones</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
