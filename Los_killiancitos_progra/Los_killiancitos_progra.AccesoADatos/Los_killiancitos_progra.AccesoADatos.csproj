@@ -79,6 +79,11 @@
     <Compile Include="Entidades\BitacoraEventosEntidad.cs" />
     <Compile Include="Entidades\Contexto.cs" />
     <Compile Include="Entidades\PersonaEntidad.cs" />
+    <Compile Include="Entidades\PalabraClaveEntidad.cs" />
+    <Compile Include="PalabrasClave\ObtenerListaDePalabrasClave\ObtenerListaDePalabrasClaveAD.cs" />
+    <Compile Include="PalabrasClave\RegistrarPalabraClave\RegistrarPalabraClaveAD.cs" />
+    <Compile Include="PalabrasClave\EditarPalabraClave\EditarPalabraClaveAD.cs" />
+    <Compile Include="PalabrasClave\ObtenerPalabraClavePorId\ObtenerPalabraClavePorIdAD.cs" />
     <Compile Include="Personas\ConsultaPersona\ConsultaPersonaAD.cs" />
     <Compile Include="Personas\EditarPersona\EditarPersonaAD.cs" />
     <Compile Include="Personas\ObtenerLaListaDePersonas\ObtenerLaListaDePersonasAD.cs" />
