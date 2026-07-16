@@ -75,8 +75,10 @@
     <Compile Include="LogicaDeNegocio\ActividadesPersona\EliminarActividadPersona\IEliminarActividadPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\ActividadesPersona\ObtenerActividadesPorPersona\IObtenerActividadesPorPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\ActividadesPersona\RegistrarActividadPersona\IRegistrarActividadPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\CalcularNivelRiesgo\ICalcularNivelRiesgoLN.cs" />
     <Compile Include="LogicaDeNegocio\Analisis\ObtenerHistoricoAnalisis\IObtenerHistoricoAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\Analisis\ObtenerArchivosAnalisis\IObtenerArchivosAnalisisLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\ProcesarActividadFinanciera\IProcesarActividadFinancieraLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivoPorId\IObtenerArchivoPorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisLN.cs" />
@@ -87,6 +89,7 @@
     <Compile Include="LogicaDeNegocio\Personas\ObtenerLaListaDePersonas\IObtenerLaListaDePersonasLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\ObtenerPersonaPorId\IObtenerPersonaPorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\RegistrarPersona\IRegistrarPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\ContarPalabrasClaveEncontradas\IContarPalabrasClaveEncontradasLN.cs" />
     <Compile Include="ModelosParaUI\ActividadesFinancieras\ActividadesFinancierasDto.cs" />
     <Compile Include="ModelosParaUI\ActividadesPersona\ActividadesPersonaDto.cs" />
     <Compile Include="ModelosParaUI\AnalisisPersona\AnalisisPersonaDto.cs" />
@@ -103,6 +106,9 @@
     <Compile Include="LogicaDeNegocio\PalabrasClave\RegistrarPalabraClave\IRegistrarPalabraClaveLN.cs" />
     <Compile Include="LogicaDeNegocio\PalabrasClave\EditarPalabraClave\IEditarPalabraClaveLN.cs" />
     <Compile Include="LogicaDeNegocio\PalabrasClave\ObtenerPalabraClavePorId\IObtenerPalabraClavePorIdLN.cs" />
+    <Compile Include="ModelosParaUI\ResultadoAnalisis\ConteoActividadesPorRiesgoDto.cs" />
+    <Compile Include="ModelosParaUI\ResultadoAnalisis\NivelRiesgo.cs" />
+    <Compile Include="ModelosParaUI\ResultadoAnalisis\ResultadoAnalisisDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
