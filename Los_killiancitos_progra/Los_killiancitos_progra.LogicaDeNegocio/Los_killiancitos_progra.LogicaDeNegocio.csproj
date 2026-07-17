@@ -58,10 +58,14 @@
     <Compile Include="ActividadesPersona\RegistrarActividadPersona\RegistrarActividadPersonaLN.cs" />
     <Compile Include="ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\ObtenerLaListaDeActividadFinancieraLN.cs" />
     <Compile Include="ActividadFinanciera\RegistrarActividadFinanciera\RegistrarActividadFinancieraLN.cs" />
+    <Compile Include="Analisis\ActualizarRiesgo\ActualizarRiesgoLN.cs" />
+    <Compile Include="Analisis\AnalizarPersona\AnalizarPersonaLN.cs" />
     <Compile Include="Analisis\CalcularNivelRiesgo\CalcularNivelRiesgoLN.cs" />
     <Compile Include="Analisis\ObtenerArchivosAnalisis\ObtenerArchivosAnalisisLN.cs" />
+    <Compile Include="Analisis\ObtenerComentarioAnalisis\ObtenerComentarioAnalisisLN.cs" />
     <Compile Include="Analisis\ObtenerHistoricoAnalisis\ObtenerHistoricoAnalisisLN.cs" />
     <Compile Include="Analisis\ProcesarActividadFinanciera\ProcesarActividadFinancieraLN.cs" />
+    <Compile Include="Analisis\RealizarAnalisis\RealizarAnalisisLN.cs" />
     <Compile Include="ArchivosAnalisis\ObtenerArchivoPorId\ObtenerArchivoPorIdLN.cs" />
     <Compile Include="ArchivosAnalisis\ObtenerArchivosDeAnalisis\ObtenerArchivosDeAnalisisLN.cs" />
     <Compile Include="ArchivosAnalisis\RegistrarArchivoDeAnalisis\RegistrarArchivoDeAnalisisLN.cs" />

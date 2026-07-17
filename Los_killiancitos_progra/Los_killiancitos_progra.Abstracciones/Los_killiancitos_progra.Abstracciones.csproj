@@ -57,6 +57,7 @@
     <Compile Include="AccesoADatos\ActividadesPersona\EditarActividadPersona\IEditarActividadPersonaAD.cs" />
     <Compile Include="AccesoADatos\ActividadesPersona\ObtenerActividadesPorPersona\IObtenerActividadesPorPersonaAD.cs" />
     <Compile Include="AccesoADatos\ActividadesPersona\RegistrarActividadPersona\IRegistrarActividadPersonaAD.cs" />
+    <Compile Include="AccesoADatos\Analisis\ActualizarRiesgo\IActualizarRiesgoAD.cs" />
     <Compile Include="AccesoADatos\Analisis\ObtenerArchivosAnalisis\IObtenerArchivosAnalisisAD.cs" />
     <Compile Include="AccesoADatos\Analisis\ObtenerHistoricoAnalisis\IObtenerHistoricoAnalisisAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisAD.cs" />
@@ -75,10 +76,14 @@
     <Compile Include="LogicaDeNegocio\ActividadesPersona\EliminarActividadPersona\IEliminarActividadPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\ActividadesPersona\ObtenerActividadesPorPersona\IObtenerActividadesPorPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\ActividadesPersona\RegistrarActividadPersona\IRegistrarActividadPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\ActualizarRiesgo\IActualizarRiesgoLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\AnalizarPersona\IAnalizarPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\Analisis\CalcularNivelRiesgo\ICalcularNivelRiesgoLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\ObtenerComentarioAnalisis\IObtenerComentarioAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\Analisis\ObtenerHistoricoAnalisis\IObtenerHistoricoAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\Analisis\ObtenerArchivosAnalisis\IObtenerArchivosAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\Analisis\ProcesarActividadFinanciera\IProcesarActividadFinancieraLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\RealizarAnalisis\IRealizarAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivoPorId\IObtenerArchivoPorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisLN.cs" />

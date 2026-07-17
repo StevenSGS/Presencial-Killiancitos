@@ -65,6 +65,7 @@
     <Compile Include="ActividadesPersona\RegistrarActividadPersona\RegistrarActividadPersonaAD.cs" />
     <Compile Include="ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\ObtenerLaListaDeActividadFinancieraAD.cs" />
     <Compile Include="ActividadFinanciera\RegistrarActividadFinanciera\RegistrarActividadFinancieraAD.cs" />
+    <Compile Include="Analisis\ActualizarRiesgo\ActualizarRiesgoAD.cs" />
     <Compile Include="Analisis\ObtenerArchivosAnalisis\ObtenerArchivosAnalisisAD.cs" />
     <Compile Include="Analisis\ObtenerHistoricoAnalisis\ObtenerHistoricoAnalisisAD.cs" />
     <Compile Include="ArchivosAnalisis\ObtenerArchivoPorId\ObtenerArchivoPorIdAD.cs" />
