@@ -18,13 +18,6 @@ namespace Los_killiancitos_progra.AccesoADatos.ActividadesPersona.ConsultaActivi
             elContexto = new Contexto();
         }
 
-        public bool ExisteActividad(int idPersona, int idActividadFinanciera)
-        {
-            return elContexto.ActividadesPersona.Any(
-                actividadPersona => actividadPersona.IdPersona == idPersona && actividadPersona.IdActividadFinanciera == idActividadFinanciera
-            );
-        }
-
         public ActividadesPersonaDto ObtenerPorPersonaYActividad(int idPersona, int idActividadFinanciera)
         {
             ActividadesPersonaDto laActividadObtenida = (from actividadPersona in elContexto.ActividadesPersona

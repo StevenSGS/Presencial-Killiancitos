@@ -1,4 +1,4 @@
-﻿using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadesPersona.EliminarActividadPersona;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadesPersona.EliminarActividadPersona;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadesPersona.ObtenerActividadesPorPersona;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadesPersona.RegistrarActividadPersona;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadFinanciera.ObtenerLaListaDeActividadFinanciera;
@@ -52,9 +52,9 @@ namespace Los_killiancitos_progra.UI.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Registrar(int idPersona, int idActividadFinanciera)
+        public ActionResult Registrar(int idPersona, int? idActividadFinanciera)
         {
-            if (idActividadFinanciera <= 0)
+            if (idActividadFinanciera == null || idActividadFinanciera <= 0)
             {
                 return RedirectToAction("Index", new { id = idPersona });
             }
@@ -62,7 +62,7 @@ namespace Los_killiancitos_progra.UI.Controllers
             ActividadesPersonaDto laActividadARegistrar = new ActividadesPersonaDto
             {
                 IdPersona = idPersona,
-                IdActividadFinanciera = idActividadFinanciera
+                IdActividadFinanciera = idActividadFinanciera.Value
             };
 
             try

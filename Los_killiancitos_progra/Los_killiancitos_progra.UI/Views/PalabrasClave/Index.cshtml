@@ -1,0 +1,57 @@
+@model IEnumerable<Los_killiancitos_progra.Abstracciones.ModelosParaUI.PalabrasClave.PalabraClaveDto>
+
+@{
+    ViewBag.Title = "Palabras Clave";
+}
+
+<h2>Palabras Clave</h2>
+
+<p>
+    @Html.ActionLink("Crear nueva palabra", "Create", null, new { @class = "btn btn-primary" })
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Palabra)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Orden)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaDeModificacion)
+        </th>
+        <th>
+            Estado
+        </th>
+        <th>
+            Acciones
+        </th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Palabra)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Orden)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FechaDeModificacion)
+        </td>
+        <td>
+            @(item.Estado == 1 ? "Activo" : "Inactivo")
+        </td>
+        <td>
+            @Html.ActionLink("Editar", "Edit", new { id = item.IdPalabra }, new { @class = "btn btn-sm btn-secondary" })
+        </td>
+    </tr>
+}
+
+</table>

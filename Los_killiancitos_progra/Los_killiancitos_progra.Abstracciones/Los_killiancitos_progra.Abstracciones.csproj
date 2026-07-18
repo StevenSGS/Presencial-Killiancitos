@@ -49,6 +49,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccesoADatos\ActividadesPersona\ExisteActividadPersona\IExisteActividadPersonaAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\EditarActividadFinanciera\IEditarActividadFinancieraAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\IObtenerLaListaDeActividadFinancieraAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\RegistrarActividadFinanciera\IRegistrarActividadFinancieraAD.cs" />
@@ -56,6 +57,9 @@
     <Compile Include="AccesoADatos\ActividadesPersona\EditarActividadPersona\IEditarActividadPersonaAD.cs" />
     <Compile Include="AccesoADatos\ActividadesPersona\ObtenerActividadesPorPersona\IObtenerActividadesPorPersonaAD.cs" />
     <Compile Include="AccesoADatos\ActividadesPersona\RegistrarActividadPersona\IRegistrarActividadPersonaAD.cs" />
+    <Compile Include="AccesoADatos\Analisis\ActualizarRiesgo\IActualizarRiesgoAD.cs" />
+    <Compile Include="AccesoADatos\Analisis\ObtenerArchivosAnalisis\IObtenerArchivosAnalisisAD.cs" />
+    <Compile Include="AccesoADatos\Analisis\ObtenerHistoricoAnalisis\IObtenerHistoricoAnalisisAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerPorId\IObtenerArchivoPorIdAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisAD.cs" />
@@ -72,6 +76,14 @@
     <Compile Include="LogicaDeNegocio\ActividadesPersona\EliminarActividadPersona\IEliminarActividadPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\ActividadesPersona\ObtenerActividadesPorPersona\IObtenerActividadesPorPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\ActividadesPersona\RegistrarActividadPersona\IRegistrarActividadPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\ActualizarRiesgo\IActualizarRiesgoLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\AnalizarPersona\IAnalizarPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\CalcularNivelRiesgo\ICalcularNivelRiesgoLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\ObtenerComentarioAnalisis\IObtenerComentarioAnalisisLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\ObtenerHistoricoAnalisis\IObtenerHistoricoAnalisisLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\ObtenerArchivosAnalisis\IObtenerArchivosAnalisisLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\ProcesarActividadFinanciera\IProcesarActividadFinancieraLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\RealizarAnalisis\IRealizarAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivoPorId\IObtenerArchivoPorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisLN.cs" />
@@ -82,16 +94,32 @@
     <Compile Include="LogicaDeNegocio\Personas\ObtenerLaListaDePersonas\IObtenerLaListaDePersonasLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\ObtenerPersonaPorId\IObtenerPersonaPorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\Personas\RegistrarPersona\IRegistrarPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\ContarPalabrasClaveEncontradas\IContarPalabrasClaveEncontradasLN.cs" />
     <Compile Include="ModelosParaUI\ActividadesFinancieras\ActividadesFinancierasDto.cs" />
     <Compile Include="ModelosParaUI\ActividadesPersona\ActividadesPersonaDto.cs" />
+    <Compile Include="ModelosParaUI\AnalisisPersona\AnalisisPersonaDto.cs" />
     <Compile Include="ModelosParaUI\ArchivosAnalisis\ArchivosAnalisisDto.cs" />
     <Compile Include="ModelosParaUI\BitacoraEventos\BitacoraDto.cs" />
+    <Compile Include="ModelosParaUI\HistoricoAnalisis\HistoricoAnalisisDto.cs" />
     <Compile Include="ModelosParaUI\Personas\PersonaDto.cs" />
+    <Compile Include="ModelosParaUI\PalabrasClave\PalabraClaveDto.cs" />
+    <Compile Include="AccesoADatos\PalabrasClave\ObtenerListaDePalabrasClave\IObtenerListaDePalabrasClaveAD.cs" />
+    <Compile Include="AccesoADatos\PalabrasClave\RegistrarPalabraClave\IRegistrarPalabraClaveAD.cs" />
+    <Compile Include="AccesoADatos\PalabrasClave\EditarPalabraClave\IEditarPalabraClaveAD.cs" />
+    <Compile Include="AccesoADatos\PalabrasClave\ObtenerPalabraClavePorId\IObtenerPalabraClavePorIdAD.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClave\ObtenerListaDePalabrasClave\IObtenerListaDePalabrasClaveLN.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClave\RegistrarPalabraClave\IRegistrarPalabraClaveLN.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClave\EditarPalabraClave\IEditarPalabraClaveLN.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClave\ObtenerPalabraClavePorId\IObtenerPalabraClavePorIdLN.cs" />
+    <Compile Include="ModelosParaUI\ResultadoAnalisis\ConteoActividadesPorRiesgoDto.cs" />
+    <Compile Include="ModelosParaUI\ResultadoAnalisis\NivelRiesgo.cs" />
+    <Compile Include="ModelosParaUI\ResultadoAnalisis\ResultadoAnalisisDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>

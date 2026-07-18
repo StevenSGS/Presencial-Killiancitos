@@ -1,11 +1,11 @@
-﻿using Los_killiancitos_progra.Abstracciones.AccesoADatos.Personas.ObtenerLaListaDePersonasAD;
+﻿using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.AnalizarPersona;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.BitacoraEventos;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.EditarPersona;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.ObtenerLaListaDePersonas;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.RegistrarPersona;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas;
-using Los_killiancitos_progra.AccesoADatos.Personas.ObtenerLaListaDePersonas;
+using Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona;
 using Los_killiancitos_progra.LogicaDeNegocio.BitacoraEventos;
 using Los_killiancitos_progra.LogicaDeNegocio.Personas.EditarPersona;
 using Los_killiancitos_progra.LogicaDeNegocio.Personas.ObtenerLaListaDePersonas;
@@ -13,21 +13,20 @@ using Los_killiancitos_progra.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
 using Los_killiancitos_progra.LogicaDeNegocio.Personas.RegistrarPersona;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System.Diagnostics;
 using System.Web.Mvc;
 
 namespace Los_killiancitos_progra.UI.Controllers
 {
     public class PersonaController : Controller
     {
-        
-   
+
         private readonly IObtenerLaListaDePersonasLN _obtenerLaListaDePersonasLN;
         private readonly IRegistrarPersonaLN _registrarPersona;
         private readonly IEditarPersonaLN _editarPersonaLN;
         private readonly IObtenerPersonaPorIdLN _obtenerPersonaPorId;
         private readonly IRegistrarBitacoraLN _bitacoraLN;
+        private readonly IAnalizarPersonaLN _analizarPersonaLN;
 
         public PersonaController()
         {
@@ -36,11 +35,49 @@ namespace Los_killiancitos_progra.UI.Controllers
             _editarPersonaLN = new EditarPersonaLN();
             _obtenerPersonaPorId = new ObtenerPersonaPorIdLN();
             _bitacoraLN = new RegistrarBitacoraLN();
+            _analizarPersonaLN = new AnalizarPersonaLN();
         }
+
+        // POST: Persona/Analizar
+        [HttpPost]
+        public ActionResult Analizar(int idPersona)
+        {
+            try
+            {
+                bool resultado = _analizarPersonaLN.Analizar(idPersona);
+
+                if (resultado)
+                {
+                    TempData["Mensaje"] = "La persona fue analizada correctamente.";
+
+                    TempData["TipoMensaje"] = "success";
+                }
+                else
+                {
+                    TempData["Mensaje"] = "No fue posible realizar el análisis. Verifique que la persona esté activa.";
+
+                    TempData["TipoMensaje"] = "error";
+                }
+            }
+
+            catch (Exception ex)
+            {
+                Debug.WriteLine("Error en la acción del controller Analizar: " + ex.Message
+                );
+
+                TempData["Mensaje"] = "Ocurrió un error al analizar la persona.";
+
+                TempData["TipoMensaje"] = "error";
+            }
+
+            return RedirectToAction("Index");
+        }
+
+
         // GET: Persona
         public ActionResult Index()
         {
-            List<PersonaDto> laListaDePersonas= _obtenerLaListaDePersonasLN.Obtener();
+            List<PersonaDto> laListaDePersonas = _obtenerLaListaDePersonasLN.Obtener();
             return View(laListaDePersonas);
         }
 
@@ -73,7 +110,10 @@ namespace Los_killiancitos_progra.UI.Controllers
             {
                 {
                     _bitacoraLN.RegistrarAccion("Personas", "Error", null, null, ex);
-                    return View();
+                    ViewBag.MensajeDeError = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+
+
+                    return View(laPersonaAGuardar);
                 }
             }
         }
@@ -92,19 +132,19 @@ namespace Los_killiancitos_progra.UI.Controllers
         {
             try
             {
-                
+
                 PersonaDto personaVieja = _obtenerPersonaPorId.Obtener(id);
 
                 _editarPersonaLN.Editar(laPersonaAEditar);
 
-                
+
                 _bitacoraLN.RegistrarAccion("Personas", "Editar", personaVieja, laPersonaAEditar, null);
 
                 return RedirectToAction("Index");
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
-                
+
                 _bitacoraLN.RegistrarAccion("Personas", "Error", null, null, ex);
 
                 return View(laPersonaAEditar);
