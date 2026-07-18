@@ -1,9 +1,13 @@
-﻿using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis;
+﻿using Los_killiancitos_progra.Abstracciones.AccesoADatos.Analisis.VerTodosLosAnalisis;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.ObtenerArchivosAnalisis;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.VerTodosLosAnalisis;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
+using Los_killiancitos_progra.Abstracciones.ModelosParaUI.AnalisisPersona;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.HistoricoAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ObtenerArchivosAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ObtenerHistoricoAnalisis;
+using Los_killiancitos_progra.LogicaDeNegocio.Analisis.VerTodosLosAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
 using System;
 using System.Collections.Generic;
@@ -16,9 +20,11 @@ namespace Los_killiancitos_progra.UI.Controllers
     public class AnalisisController : Controller
     {
         private readonly IObtenerHistoricoAnalisisLN _obtenerHistoricoAnalisisLN;
+        private readonly IVerTodosLosAnalisisLN _verTodosLosAnalisis;
 
         public AnalisisController() { 
         _obtenerHistoricoAnalisisLN = new ObtenerHistoricoAnalisisLN();
+        _verTodosLosAnalisis = new VerTodosLosAnalisisLN();
         }
         // GET: Analisis
         public ActionResult Index()
@@ -28,9 +34,13 @@ namespace Los_killiancitos_progra.UI.Controllers
         }
 
         // GET: Analisis/Details/5
-        public ActionResult Details(int id)
+        public ActionResult VerTodos(string idPersona)
         {
-            return View();
+            
+            List<AnalisisPersonaDto> historialDeLaPersona = _verTodosLosAnalisis.ObtenerTodosLosAnalisis(idPersona);
+
+            
+            return View(historialDeLaPersona);
         }
 
         // GET: Analisis/Create
