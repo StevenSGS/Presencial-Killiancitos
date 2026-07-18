@@ -3,6 +3,7 @@ using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.ActualizarR
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.AnalizarPersona;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.ObtenerArchivosAnalisis;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.RealizarAnalisis;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.RegistrarAnalisis;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.PalabrasClave.ObtenerListaDePalabrasClave;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesPersona;
@@ -14,6 +15,7 @@ using Los_killiancitos_progra.LogicaDeNegocio.ActividadesPersona.ObtenerActivida
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ActualizarRiesgo;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ObtenerArchivosAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.RealizarAnalisis;
+using Los_killiancitos_progra.LogicaDeNegocio.Analisis.RegistrarAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.PalabrasClave.ObtenerListaDePalabrasClave;
 using Los_killiancitos_progra.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
 using System;
@@ -36,8 +38,7 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona
 
         private readonly IActualizarRiesgoLN _actualizarRiesgoLN;
 
-        // Agregar Interfaz de registro 
-        //-
+        private readonly IRegistrarAnalisisLN _registrarAnalisisLN;
 
         public AnalizarPersonaLN()
         {
@@ -53,7 +54,7 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona
 
             _actualizarRiesgoLN = new ActualizarRiesgoLN();
 
-            //-
+            _registrarAnalisisLN = new RegistrarAnalisisLN();
 
         }
 
@@ -78,7 +79,7 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona
                     return false;
                 }
 
-                IEnumerable<ArchivosAnalisisDto> archivos = _obtenerArchivosPorPersonaLN.Obtener(persona);
+                IEnumerable<ArchivosAnalisisDto> archivos = _obtenerArchivosAnalisisLN.ObtenerPorPersona(persona);
 
                 IEnumerable<PalabraClaveDto> palabrasClave = _obtenerListaDePalabrasClaveLN.Obtener();
 
@@ -92,9 +93,14 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona
                 }
 
 
-                //Agregar registro 
-                //-
+                resultadoAnalisis.FechaDeAnalisis = DateTime.Now;
 
+                bool registrado = _registrarAnalisisLN.Registrar(resultadoAnalisis);
+
+                if (!registrado)
+                {
+                    return false;
+                }
 
                 bool riesgoActualizado = _actualizarRiesgoLN.Actualizar(persona.id, resultadoAnalisis.NivelDeRiesgoGenerado);
                 return riesgoActualizado;
