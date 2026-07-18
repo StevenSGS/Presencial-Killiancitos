@@ -68,6 +68,7 @@
     <Compile Include="Analisis\ActualizarRiesgo\ActualizarRiesgoAD.cs" />
     <Compile Include="Analisis\ObtenerArchivosAnalisis\ObtenerArchivosAnalisisAD.cs" />
     <Compile Include="Analisis\ObtenerHistoricoAnalisis\ObtenerHistoricoAnalisisAD.cs" />
+    <Compile Include="Analisis\RegistrarAnalisis\RegistrarAnalisisAD.cs" />
     <Compile Include="ArchivosAnalisis\ObtenerArchivoPorId\ObtenerArchivoPorIdAD.cs" />
     <Compile Include="ArchivosAnalisis\ObtenerArchivosDeAnalisis\ObtenerArchivosDeAnalisisAD.cs" />
     <Compile Include="ArchivosAnalisis\RegistrarArchivoDeAnalisis\RegistrarArchivoDeAnalisisAD.cs" />
