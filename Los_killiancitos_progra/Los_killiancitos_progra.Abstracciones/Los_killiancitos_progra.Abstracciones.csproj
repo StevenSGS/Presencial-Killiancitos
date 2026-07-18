@@ -64,6 +64,7 @@
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerPorId\IObtenerArchivoPorIdAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisAD.cs" />
+    <Compile Include="AccesoADatos\ArchivosAnalisis\ValidarNombreDeArchivo\IValidarNombreDeArchivoAD.cs" />
     <Compile Include="AccesoADatos\BitacoraEventos\RegistrarBitacora\IRegistrarBitacoraAD.cs" />
     <Compile Include="AccesoADatos\BitacoraEventos\ObtenerLaListaDeBitacora\IObtenerLaListaDeBitacoraAD.cs" />
     <Compile Include="AccesoADatos\Personas\EditarPersona\IEditarPersonaAD.cs" />
@@ -102,6 +103,7 @@
     <Compile Include="ModelosParaUI\AnalisisPersona\AnalisisPersonaDto.cs" />
     <Compile Include="ModelosParaUI\ArchivosAnalisis\ArchivosAnalisisDto.cs" />
     <Compile Include="ModelosParaUI\BitacoraEventos\BitacoraDto.cs" />
+    <Compile Include="ModelosParaUI\Exepciones\ValidacionGeneralDto.cs" />
     <Compile Include="ModelosParaUI\HistoricoAnalisis\HistoricoAnalisisDto.cs" />
     <Compile Include="ModelosParaUI\Personas\PersonaDto.cs" />
     <Compile Include="ModelosParaUI\PalabrasClave\PalabraClaveDto.cs" />

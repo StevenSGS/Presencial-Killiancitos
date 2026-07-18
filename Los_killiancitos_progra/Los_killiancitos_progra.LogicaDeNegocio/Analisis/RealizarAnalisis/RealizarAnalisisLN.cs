@@ -3,6 +3,7 @@ using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.ContarPalab
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.ObtenerComentarioAnalisis;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.ProcesarActividadFinanciera;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.RealizarAnalisis;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.General.ObtenerFecha;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesPersona;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.AnalisisPersona;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ArchivosAnalisis;
@@ -12,6 +13,7 @@ using Los_killiancitos_progra.LogicaDeNegocio.Analisis.CalcularNivelRiesgo;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ContarPalabrasClaveEncontradas;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ObtenerComentarioAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ProcesarActividadFinanciera;
+using Los_killiancitos_progra.LogicaDeNegocio.General.ObtenerFecha;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -29,6 +31,9 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.RealizarAnalisis
 
         private readonly IObtenerComentarioAnalisisLN _obtenerComentarioAnalisisLN;
 
+        private readonly IObtenerFechaLN _obtenerFecha;
+
+
         public RealizarAnalisisLN()
         {
             _contarPalabrasClaveEncontradasLN = new ContarPalabrasClaveEncontradasLN();
@@ -38,6 +43,9 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.RealizarAnalisis
             _calcularNivelRiesgoLN = new CalcularNivelRiesgoLN();
 
             _obtenerComentarioAnalisisLN = new ObtenerComentarioAnalisisLN();
+
+            _obtenerFecha = new ObtenerFechaLN();
+
         }
 
         public AnalisisPersonaDto Realizar(string idPersona, IEnumerable<ArchivosAnalisisDto> archivos, IEnumerable<PalabraClaveDto> palabrasClave,
@@ -72,7 +80,7 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.RealizarAnalisis
                     NivelDeRiesgoGenerado = nivelDeRiesgo,
                     TotalDePalabrasClaveEncontradas = palabrasEncontradas,
                     CantidadDeArchivosEmparejados = cantidadArchivos,
-                    FechaDeAnalisis = DateTime.Now,
+                    FechaDeAnalisis = _obtenerFecha.ObtenerFechaActual(),
                     Comentario = comentario
                 };
 

@@ -4,6 +4,7 @@ using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.AnalizarPer
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.ObtenerArchivosAnalisis;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.RealizarAnalisis;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.RegistrarAnalisis;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.General.ObtenerFecha;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.PalabrasClave.ObtenerListaDePalabrasClave;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesPersona;
@@ -16,6 +17,7 @@ using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ActualizarRiesgo;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ObtenerArchivosAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.RealizarAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.RegistrarAnalisis;
+using Los_killiancitos_progra.LogicaDeNegocio.General.ObtenerFecha;
 using Los_killiancitos_progra.LogicaDeNegocio.PalabrasClave.ObtenerListaDePalabrasClave;
 using Los_killiancitos_progra.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
 using System;
@@ -40,6 +42,9 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona
 
         private readonly IRegistrarAnalisisLN _registrarAnalisisLN;
 
+        private readonly IObtenerFechaLN _obtenerFecha;
+
+
         public AnalizarPersonaLN()
         {
             _obtenerPersonaPorIdLN = new ObtenerPersonaPorIdLN();
@@ -55,6 +60,8 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona
             _actualizarRiesgoLN = new ActualizarRiesgoLN();
 
             _registrarAnalisisLN = new RegistrarAnalisisLN();
+
+            _obtenerFecha = new ObtenerFechaLN();
 
         }
 
@@ -93,7 +100,7 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona
                 }
 
 
-                resultadoAnalisis.FechaDeAnalisis = DateTime.Now;
+                resultadoAnalisis.FechaDeAnalisis = _obtenerFecha.ObtenerFechaActual();
 
                 bool registrado = _registrarAnalisisLN.Registrar(resultadoAnalisis);
 

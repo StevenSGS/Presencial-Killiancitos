@@ -9,8 +9,6 @@ using Los_killiancitos_progra.LogicaDeNegocio.ArchivosAnalisis.RegistrarArchivoD
 using Los_killiancitos_progra.LogicaDeNegocio.BitacoraEventos;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Los_killiancitos_progra.UI.Controllers
@@ -54,8 +52,15 @@ namespace Los_killiancitos_progra.UI.Controllers
         {
             try
             {
-                
-                _registrarArchivoDeAnalisisLN.Registrar(archivo);
+
+                int resultado = _registrarArchivoDeAnalisisLN.Registrar(archivo);
+
+                if (resultado == -1)
+                {
+                    ModelState.AddModelError("Nombre", "Ya existe un archivo registrado con ese nombre.");
+
+                    return View(archivo);
+                }
 
                 _bitacoraLN.RegistrarAccion("ArchivosAnalisis", "Registrar", archivo, null, null);
 
@@ -63,10 +68,10 @@ namespace Los_killiancitos_progra.UI.Controllers
             }
             catch (Exception ex)
             {
-               
+
                 _bitacoraLN.RegistrarAccion("ArchivosAnalisis", "Error", null, null, ex);
 
-                
+
                 return View(archivo);
             }
         }

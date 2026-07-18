@@ -62,8 +62,7 @@ namespace Los_killiancitos_progra.UI.Controllers
 
             catch (Exception ex)
             {
-                Debug.WriteLine("Error en la acción del controller Analizar: " + ex.Message
-                );
+                Debug.WriteLine("Error en la acción del controller Analizar: " + ex.Message);
 
                 TempData["Mensaje"] = "Ocurrió un error al analizar la persona.";
 
