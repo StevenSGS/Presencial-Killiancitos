@@ -43,7 +43,7 @@
                     </td>
                     <td>@item.FechaDelUltimoAnalisis.ToString("dd/MM/yyyy HH:mm")</td>
                     <td style="text-align: center;">
-                        @Html.ActionLink("Ver todos los análisis", "Details", new { id = item.Identificacion }, new { @class = "btn btn-info btn-sm" })
+                        @Html.ActionLink("Ver todos los análisis", "VerTodos", new { idPersona = item.Identificacion }, new { @class = "btn btn-info btn-sm" })
                     </td>
                 </tr>
             }
