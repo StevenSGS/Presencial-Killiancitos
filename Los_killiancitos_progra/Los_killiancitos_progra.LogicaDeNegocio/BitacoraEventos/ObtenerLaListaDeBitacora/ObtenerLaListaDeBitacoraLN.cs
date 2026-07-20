@@ -12,10 +12,9 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.BitacoraEventos.ObtenerLaLista
 {
     public class ObtenerLaListaDeBitacoraLN : IObtenerLaListaDeBitacoraLN
     {
-        List<BitacoraDto> laListaDeBitacora;
         private readonly IObtenerLaListaDeBitacoraAD _obtenerLaListaDeBitacoraAD;
 
-        public ObtenerLaListaDeBitacoraLN() 
+        public ObtenerLaListaDeBitacoraLN()
         {
             _obtenerLaListaDeBitacoraAD = new ObtenerLaListaDeBitacoraAD();
         }
@@ -23,9 +22,10 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.BitacoraEventos.ObtenerLaLista
         public List<BitacoraDto> Obtener()
         {
             var laListaDeBitacora = _obtenerLaListaDeBitacoraAD.Obtener();
+
             return laListaDeBitacora
-                   .OrderByDescending(b => b.FechaDeEvento)
-                   .ToList();
+                .OrderByDescending(b => b.FechaDeEvento)
+                .ToList();
         }
     }
 }

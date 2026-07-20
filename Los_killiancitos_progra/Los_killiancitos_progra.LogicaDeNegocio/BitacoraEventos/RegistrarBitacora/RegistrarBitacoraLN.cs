@@ -17,7 +17,7 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.BitacoraEventos
 
         public RegistrarBitacoraLN()
         {
-           
+
             _registrarBitacoraAD = new RegistrarBitacoraAD();
         }
 
