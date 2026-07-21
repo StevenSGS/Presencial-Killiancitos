@@ -26,7 +26,7 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Personas.RegistrarPersona
         
         }
 
-        public int Registrar(PersonaDto laPersonaARegistrar)
+        public ModeloValidacionAgregarPersonaDto Registrar(PersonaDto laPersonaARegistrar)
         {
             try
             {
@@ -42,12 +42,21 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Personas.RegistrarPersona
                 laPersonaARegistrar.estadoDeRiesgo = 0;
                 laPersonaARegistrar.estado = true;
                 int cantidadDeFilasGuardadas = _registrarPersona.Registrar(laPersonaARegistrar);
-                return cantidadDeFilasGuardadas;
+                return new ModeloValidacionAgregarPersonaDto
+                {
+                    esValido = true,
+                    mensaje = "Persona registrada exitosamente.",
+                    cantidadDeFilasGuardadas = cantidadDeFilasGuardadas
+                };
             }
             catch (Exception ex)
             {
-                // Aquí se puede registrar el error en un log; por simplicidad relanzamos la excepción
-                throw new ApplicationException("Error al registrar la persona.", ex);
+                return new ModeloValidacionAgregarPersonaDto
+                {
+                    esValido = false,
+                    mensaje = "Error al registrar la persona.",
+                    cantidadDeFilasGuardadas = 0
+                };
             }
 
         }

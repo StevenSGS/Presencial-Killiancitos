@@ -85,23 +85,22 @@ namespace Los_killiancitos_progra.UI.Controllers
         [HttpPost]
         public ActionResult Create(PersonaDto laPersonaAGuardar)
         {
-            try
-            {
-                _registrarPersona.Registrar(laPersonaAGuardar);
+            ModeloValidacionAgregarPersonaDto modeloDeValidacion = _registrarPersona.Registrar(laPersonaAGuardar);
 
+            if (modeloDeValidacion.esValido)
+            {
                 _bitacoraLN.RegistrarAccion("Personas", "Registrar", laPersonaAGuardar, null, null);
+
+                TempData["MensajeExito"] = modeloDeValidacion.mensaje;
 
                 return RedirectToAction("Index");
             }
-            catch (Exception ex)
+            else
             {
-                {
-                    _bitacoraLN.RegistrarAccion("Personas", "Error", null, null, ex);
-                    ViewBag.MensajeDeError = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+                ViewBag.MensajeDeError = modeloDeValidacion.mensaje;
+                _bitacoraLN.RegistrarAccion("Personas", "Error", laPersonaAGuardar, null, null);
 
-
-                    return View(laPersonaAGuardar);
-                }
+                return View(laPersonaAGuardar);
             }
         }
 
@@ -119,21 +118,26 @@ namespace Los_killiancitos_progra.UI.Controllers
         {
             try
             {
-
+               
                 PersonaDto personaVieja = _obtenerPersonaPorId.Obtener(id);
+                ModeloDeValidacionEditarPersonaDto modeloDeValidacion = _editarPersonaLN.Editar(laPersonaAEditar);
 
-                _editarPersonaLN.Editar(laPersonaAEditar);
-
-
-                _bitacoraLN.RegistrarAccion("Personas", "Editar", personaVieja, laPersonaAEditar, null);
-
-                return RedirectToAction("Index");
+                if (modeloDeValidacion.esValido)
+                {
+                    _bitacoraLN.RegistrarAccion("Personas", "Editar", personaVieja, laPersonaAEditar, null);
+                    TempData["MensajeExito"] = modeloDeValidacion.mensaje;
+                    return RedirectToAction("Index");
+                }
+                else
+                {
+                    ViewBag.MensajeDeError = modeloDeValidacion.mensaje;
+                    return View(laPersonaAEditar);
+                }
             }
             catch (Exception ex)
             {
-
                 _bitacoraLN.RegistrarAccion("Personas", "Error", null, null, ex);
-
+                ViewBag.MensajeDeError = ex.Message;
                 return View(laPersonaAEditar);
             }
         }

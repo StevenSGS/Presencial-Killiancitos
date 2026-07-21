@@ -108,6 +108,8 @@
     <Compile Include="ModelosParaUI\BitacoraEventos\BitacoraDto.cs" />
     <Compile Include="ModelosParaUI\General\Exepciones\ValidacionGeneralDto.cs" />
     <Compile Include="ModelosParaUI\HistoricoAnalisis\HistoricoAnalisisDto.cs" />
+    <Compile Include="ModelosParaUI\Personas\ModeloDeValidacionEditarPersonaDto.cs" />
+    <Compile Include="ModelosParaUI\Personas\ModeloValidacionAgregarPersonaDto.cs" />
     <Compile Include="ModelosParaUI\Personas\PersonaDto.cs" />
     <Compile Include="ModelosParaUI\PalabrasClave\PalabraClaveDto.cs" />
     <Compile Include="AccesoADatos\PalabrasClave\ObtenerListaDePalabrasClave\IObtenerListaDePalabrasClaveAD.cs" />
