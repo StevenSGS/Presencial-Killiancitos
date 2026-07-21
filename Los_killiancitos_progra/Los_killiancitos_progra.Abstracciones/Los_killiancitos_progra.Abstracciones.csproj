@@ -102,8 +102,9 @@
     <Compile Include="ModelosParaUI\ActividadesPersona\ActividadesPersonaDto.cs" />
     <Compile Include="ModelosParaUI\AnalisisPersona\AnalisisPersonaDto.cs" />
     <Compile Include="ModelosParaUI\ArchivosAnalisis\ArchivosAnalisisDto.cs" />
+    <Compile Include="ModelosParaUI\ArchivosAnalisis\ResultadoRegistrarArchivoDto.cs" />
     <Compile Include="ModelosParaUI\BitacoraEventos\BitacoraDto.cs" />
-    <Compile Include="ModelosParaUI\Exepciones\ValidacionGeneralDto.cs" />
+    <Compile Include="ModelosParaUI\General\Exepciones\ValidacionGeneralDto.cs" />
     <Compile Include="ModelosParaUI\HistoricoAnalisis\HistoricoAnalisisDto.cs" />
     <Compile Include="ModelosParaUI\Personas\PersonaDto.cs" />
     <Compile Include="ModelosParaUI\PalabrasClave\PalabraClaveDto.cs" />
@@ -118,6 +119,8 @@
     <Compile Include="ModelosParaUI\ResultadoAnalisis\ConteoActividadesPorRiesgoDto.cs" />
     <Compile Include="ModelosParaUI\ResultadoAnalisis\NivelRiesgo.cs" />
     <Compile Include="ModelosParaUI\ResultadoAnalisis\ResultadoAnalisisDto.cs" />
+    <Compile Include="ModelosParaUI\ResultadoAnalisis\ResultadoConteoPalabrasDto.cs" />
+    <Compile Include="ModelosParaUI\ResultadoAnalisis\ResultadoRealizarAnalisisDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

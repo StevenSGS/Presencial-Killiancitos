@@ -1,6 +1,7 @@
 ﻿using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.ContarPalabrasClaveEncontradas;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ArchivosAnalisis;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.PalabrasClave;
+using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ResultadoAnalisis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,51 +11,79 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.ContarPalabrasClaveEn
 {
     public class ContarPalabrasClaveEncontradasLN : IContarPalabrasClaveEncontradasLN
     {
-        public int Contar(IEnumerable<ArchivosAnalisisDto> archivos, IEnumerable<PalabraClaveDto> palabrasClave)
+        public ResultadoConteoPalabrasDto Contar(List<ArchivosAnalisisDto> archivos, List<PalabraClaveDto> palabrasClave)
         {
-            int totalPalabrasEncontradas = 0;
-
-            if (archivos == null)
+            try
             {
-                //CAMBIAR EXCEPCION DESPUES
-                throw new ArgumentNullException(nameof(archivos));
-            }
+                int totalPalabrasEncontradas = 0;
 
-            if (palabrasClave == null)
-            {
-                //CAMBIAR EXCEPCION DESPUES
-                throw new ArgumentNullException(nameof(palabrasClave));
-            }
-
-            List<string> palabrasNormalizadas = palabrasClave
-                .Where(palabraClave => palabraClave != null && !string.IsNullOrWhiteSpace(palabraClave.Palabra))
-                .Select(palabraClave => NormalizarTexto(palabraClave.Palabra))
-                .Distinct()
-                .ToList();
-
-
-            foreach (ArchivosAnalisisDto archivo in archivos)
-            {
-                if (archivo == null ||
-                    string.IsNullOrWhiteSpace(archivo.TextoDelArchivo))
+                if (archivos == null)
                 {
-                    continue;
+                    return new ResultadoConteoPalabrasDto
+                    {
+                        esValido = false,
+                        mensaje = "No hay archivo para analisar",
+                        totalPalabrasEncontradas = 0
+                    };
                 }
 
-                string textoNormalizado = NormalizarTexto(archivo.TextoDelArchivo);
-
-                foreach (string palabraClave in palabrasNormalizadas)
+                if (palabrasClave == null)
                 {
-                    bool palabraEncontrada = ContienePalabraClave(textoNormalizado, palabraClave);
-
-                    if (palabraEncontrada)
+                    return new ResultadoConteoPalabrasDto
                     {
-                        totalPalabrasEncontradas++;
+                        esValido = false,
+                        mensaje = "No haya palabras para contar",
+                        totalPalabrasEncontradas = 0
+                    };
+                }
+
+                List<string> palabrasNormalizadas = palabrasClave
+                    .Where(palabraClave => palabraClave != null && !string.IsNullOrWhiteSpace(palabraClave.Palabra))
+                    .Select(palabraClave => NormalizarTexto(palabraClave.Palabra))
+                    .Distinct()
+                    .ToList();
+
+
+                foreach (ArchivosAnalisisDto archivo in archivos)
+                {
+                    if (archivo == null ||
+                        string.IsNullOrWhiteSpace(archivo.TextoDelArchivo))
+                    {
+                        continue;
+                    }
+
+                    string textoNormalizado = NormalizarTexto(archivo.TextoDelArchivo);
+
+                    foreach (string palabraClave in palabrasNormalizadas)
+                    {
+                        bool palabraEncontrada = ContienePalabraClave(textoNormalizado, palabraClave);
+
+                        if (palabraEncontrada)
+                        {
+                            totalPalabrasEncontradas++;
+                        }
                     }
                 }
+
+                return new ResultadoConteoPalabrasDto
+                {
+                    esValido = true,
+                    mensaje = "Se contaron las palabras correctamente",
+                    totalPalabrasEncontradas = totalPalabrasEncontradas
+                };
+
+            }
+            catch (Exception ex)
+            {
+                return new ResultadoConteoPalabrasDto
+                {
+                    esValido = false,
+                    mensaje = "Ocurrio un error al contar las palabras del archivo. Error: " + ex.Message,
+                    totalPalabrasEncontradas = 0
+                };
             }
 
-            return totalPalabrasEncontradas;
+
         }
 
         //VALIDAR FUNCIONAMIENTO 

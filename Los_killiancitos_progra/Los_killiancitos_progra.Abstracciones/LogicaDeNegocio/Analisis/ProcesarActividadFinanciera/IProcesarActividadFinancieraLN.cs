@@ -6,6 +6,6 @@ namespace Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.Procesa
 {
     public interface IProcesarActividadFinancieraLN
     {
-        ConteoActividadesPorRiesgoDto Procesar(IEnumerable<ActividadesPersonaDto> actividadesFinancieras);
+        ConteoActividadesPorRiesgoDto Procesar(List<ActividadesPersonaDto> actividadesFinancieras);
     }
 }

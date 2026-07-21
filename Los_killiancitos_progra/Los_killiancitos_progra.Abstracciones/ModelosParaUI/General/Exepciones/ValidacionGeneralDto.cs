@@ -1,4 +1,4 @@
-﻿namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.Exepciones
+﻿namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.General.Exepciones
 {
     public class ValidacionGeneralDto
     {
