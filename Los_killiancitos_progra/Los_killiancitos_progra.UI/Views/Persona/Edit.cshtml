@@ -3,21 +3,28 @@
 @{
     ViewBag.Title = "Edit";
 }
-
 <h2>Edit</h2>
+
+@if (ViewBag.MensajeDeError != null)
+{ 
+    <div class="alert alert-danger" role="alert">
+        @ViewBag.MensajeDeError
+    </div>
+}
+
 
 
 @using (Html.BeginForm())
 {
     @Html.AntiForgeryToken()
-    
+
     <div class="form-horizontal">
         <h4>PersonaDto</h4>
         <hr />
         @Html.ValidationSummary(true, "", new { @class = "text-danger" })
         @Html.HiddenFor(model => model.id)
 
-        
+
 
         <div class="form-group">
             @Html.LabelFor(model => model.nombrePersona, htmlAttributes: new { @class = "control-label col-md-2" })
@@ -67,9 +74,9 @@
             </div>
         </div>
 
-       
 
-        
+
+
 
         <div class="form-group">
             @Html.LabelFor(model => model.estado, htmlAttributes: new { @class = "control-label col-md-2" })
