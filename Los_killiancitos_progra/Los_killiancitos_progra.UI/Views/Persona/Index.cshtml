@@ -6,6 +6,20 @@
 
 <h2>Personas</h2>
 
+@if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+{
+    string tipoMensaje =
+        string.IsNullOrEmpty(ViewBag.TipoMensaje)? "danger" : ViewBag.TipoMensaje;
+
+    <div class="alert alert-@tipoMensaje alert-dismissible fade show" role="alert">
+
+        @ViewBag.Mensaje
+
+        <button type="button"class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar">
+        </button>
+    </div>
+}
+
 <p>
     @Html.ActionLink("Crear Persona", "Create")
 </p>

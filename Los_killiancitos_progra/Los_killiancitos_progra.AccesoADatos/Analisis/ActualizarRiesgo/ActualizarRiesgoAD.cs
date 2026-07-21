@@ -14,9 +14,11 @@ namespace Los_killiancitos_progra.AccesoADatos.Analisis.ActualizarRiesgo
         public ActualizarRiesgoAD()
         {
             contexto = new Contexto();
+
+
         }
 
-        public bool Actualizar(int idPersona, int nivelRiesgo)
+        public bool Actualizar(int idPersona, int nivelRiesgo, DateTime fecha)
         {
             try
             {
@@ -28,7 +30,7 @@ namespace Los_killiancitos_progra.AccesoADatos.Analisis.ActualizarRiesgo
                 }
 
                 persona.estadoDeRiesgo = nivelRiesgo;
-                persona.fechaDeModificacion = DateTime.Now;
+                persona.fechaDeModificacion = fecha;
 
                 contexto.SaveChanges();
 

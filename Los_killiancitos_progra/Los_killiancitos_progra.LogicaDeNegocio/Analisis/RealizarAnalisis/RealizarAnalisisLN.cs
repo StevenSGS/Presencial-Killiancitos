@@ -3,6 +3,7 @@ using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.ContarPalab
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.ObtenerComentarioAnalisis;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.ProcesarActividadFinanciera;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Analisis.RealizarAnalisis;
+using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.General.ObtenerFecha;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesPersona;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.AnalisisPersona;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ArchivosAnalisis;
@@ -12,10 +13,9 @@ using Los_killiancitos_progra.LogicaDeNegocio.Analisis.CalcularNivelRiesgo;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ContarPalabrasClaveEncontradas;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ObtenerComentarioAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ProcesarActividadFinanciera;
+using Los_killiancitos_progra.LogicaDeNegocio.General.ObtenerFecha;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
 
 namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.RealizarAnalisis
 {
@@ -29,6 +29,9 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.RealizarAnalisis
 
         private readonly IObtenerComentarioAnalisisLN _obtenerComentarioAnalisisLN;
 
+        private readonly IObtenerFechaLN _obtenerFecha;
+
+
         public RealizarAnalisisLN()
         {
             _contarPalabrasClaveEncontradasLN = new ContarPalabrasClaveEncontradasLN();
@@ -38,51 +41,76 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.RealizarAnalisis
             _calcularNivelRiesgoLN = new CalcularNivelRiesgoLN();
 
             _obtenerComentarioAnalisisLN = new ObtenerComentarioAnalisisLN();
+
+            _obtenerFecha = new ObtenerFechaLN();
+
         }
 
-        public AnalisisPersonaDto Realizar(string idPersona, IEnumerable<ArchivosAnalisisDto> archivos, IEnumerable<PalabraClaveDto> palabrasClave,
-            IEnumerable<ActividadesPersonaDto> actividadesFinancieras)
+        public ResultadoRealizarAnalisisDto Realizar(string idPersona, List<ArchivosAnalisisDto> archivos, List<PalabraClaveDto> palabrasClave,
+            List<ActividadesPersonaDto> actividadesFinancieras)
         {
             try
             {
+                AnalisisPersonaDto resultado;
+
                 if (string.IsNullOrWhiteSpace(idPersona))
                 {
-                    return null;
+                    return new ResultadoRealizarAnalisisDto
+                    {
+                        esValido = false,
+                        mensaje = "El id de la persona es nulo o no existe",
+                        resultado = null
+                    };
                 }
 
-                List<ArchivosAnalisisDto> listaArchivos = archivos?.ToList() ?? new List<ArchivosAnalisisDto>();
+                ResultadoConteoPalabrasDto resultadoConteo = _contarPalabrasClaveEncontradasLN.Contar(archivos, palabrasClave);
 
-                List<PalabraClaveDto> listaPalabrasClave = palabrasClave?.ToList() ?? new List<PalabraClaveDto>();
+                if (!resultadoConteo.esValido)
+                {
+                    return new ResultadoRealizarAnalisisDto
+                    {
+                        esValido = false,
+                        mensaje = resultadoConteo.mensaje,
+                        resultado = null
+                    };
+                }
 
-                List<ActividadesPersonaDto> listaActividades = actividadesFinancieras?.ToList() ?? new List<ActividadesPersonaDto>();
+                int palabrasEncontradas = resultadoConteo.totalPalabrasEncontradas;
 
-                int palabrasEncontradas = _contarPalabrasClaveEncontradasLN.Contar(listaArchivos, listaPalabrasClave);
+                ConteoActividadesPorRiesgoDto conteoActividades = _procesarActividadFinancieraLN.Procesar(actividadesFinancieras);
 
-                ConteoActividadesPorRiesgoDto conteoActividades = _procesarActividadFinancieraLN.Procesar(listaActividades);
-
-                int cantidadArchivos = listaArchivos.Count; //VER SI NECESITO LLAMAR OTRO METODO
+                int cantidadArchivos = archivos.Count; //VER SI NECESITO LLAMAR OTRO METODO
 
                 int nivelDeRiesgo = _calcularNivelRiesgoLN.Calcular(conteoActividades, cantidadArchivos, palabrasEncontradas);
 
                 string comentario = _obtenerComentarioAnalisisLN.Obtener(nivelDeRiesgo);
 
-                AnalisisPersonaDto resultado = new AnalisisPersonaDto
+                resultado = new AnalisisPersonaDto
                 {
                     IdPersona = idPersona,
                     NivelDeRiesgoGenerado = nivelDeRiesgo,
                     TotalDePalabrasClaveEncontradas = palabrasEncontradas,
                     CantidadDeArchivosEmparejados = cantidadArchivos,
-                    FechaDeAnalisis = DateTime.Now,
+                    FechaDeAnalisis = _obtenerFecha.ObtenerFechaActual(),
                     Comentario = comentario
                 };
 
-                return resultado;
+                return new ResultadoRealizarAnalisisDto
+                {
+                    esValido = true,
+                    mensaje = "Se hizo el realizar analisis correctamente",
+                    resultado = resultado
+                };
             }
             catch (Exception ex)
             {
-                Debug.WriteLine("Error al realizar el análisis: " + ex.Message);
+                return new ResultadoRealizarAnalisisDto
+                {
+                    esValido = false,
+                    mensaje = "Ocurrio un error al Realizar Analisis. Error:" + ex.Message,
+                    resultado = null
 
-                return null;
+                };
             }
         }
     }
