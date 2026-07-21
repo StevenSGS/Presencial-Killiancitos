@@ -61,6 +61,7 @@
     <Compile Include="AccesoADatos\Analisis\ObtenerArchivosAnalisis\IObtenerArchivosAnalisisAD.cs" />
     <Compile Include="AccesoADatos\Analisis\ObtenerHistoricoAnalisis\IObtenerHistoricoAnalisisAD.cs" />
     <Compile Include="AccesoADatos\Analisis\RegistrarAnalisis\IRegistrarAnalisisAD.cs" />
+    <Compile Include="AccesoADatos\Analisis\VerTodosLosAnalisis\IVerTodosLosAnalisisAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerPorId\IObtenerArchivoPorIdAD.cs" />
     <Compile Include="AccesoADatos\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisAD.cs" />
@@ -87,6 +88,7 @@
     <Compile Include="LogicaDeNegocio\Analisis\ProcesarActividadFinanciera\IProcesarActividadFinancieraLN.cs" />
     <Compile Include="LogicaDeNegocio\Analisis\RealizarAnalisis\IRealizarAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\Analisis\RegistrarAnalisis\IRegistrarAnalisisLN.cs" />
+    <Compile Include="LogicaDeNegocio\Analisis\VerTodosLosAnalisis\IVerTodosLosAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivoPorId\IObtenerArchivoPorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivosDeAnalisis\IObtenerArchivosDeAnalisisLN.cs" />
     <Compile Include="LogicaDeNegocio\ArchivosAnalisis\RegistrarArchivoDeAnalisis\IRegistrarArchivoDeAnalisisLN.cs" />
