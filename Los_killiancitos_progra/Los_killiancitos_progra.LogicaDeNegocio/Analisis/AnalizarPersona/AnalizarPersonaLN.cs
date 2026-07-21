@@ -10,8 +10,10 @@ using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.ObtenerPers
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesPersona;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.AnalisisPersona;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ArchivosAnalisis;
+using Los_killiancitos_progra.Abstracciones.ModelosParaUI.General.Exepciones;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.PalabrasClave;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas;
+using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ResultadoAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.ActividadesPersona.ObtenerActividadesPorPersona;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ActualizarRiesgo;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.ObtenerArchivosAnalisis;
@@ -22,7 +24,6 @@ using Los_killiancitos_progra.LogicaDeNegocio.PalabrasClave.ObtenerListaDePalabr
 using Los_killiancitos_progra.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 
 namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona
 {
@@ -49,80 +50,76 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona
             _registrarBitacoraLN = new RegistrarBitacoraLN();
         }
 
-        public bool Analizar(int idPersona)
+        public ValidacionGeneralDto Analizar(int idPersona)
         {
             try
             {
+                //throw new NotImplementedException("El método Analizar aún no ha sido implementado.");
                 if (idPersona <= 0)
                 {
-                    return false;
+                    return new ValidacionGeneralDto
+                    {
+                        esValido = false,
+                        mensaje = "El id de la persona no es válido."
+                    };
                 }
 
                 PersonaDto persona = _obtenerPersonaPorIdLN.Obtener(idPersona);
 
                 if (persona == null)
                 {
-                    return false;
+                    return new ValidacionGeneralDto
+                    {
+                        esValido = false,
+                        mensaje = "El id de la persona no existe"
+                    };
                 }
 
                 if (!persona.estado)
                 {
-                    return false;
+                    return new ValidacionGeneralDto
+                    {
+                        esValido = false,
+                        mensaje = "La persona se encuentra inactiva por lo que no se puede analizar."
+                    };
                 }
 
-                IEnumerable<ArchivosAnalisisDto> archivos = _obtenerArchivosAnalisisLN.ObtenerPorPersona(persona);
+                List<ArchivosAnalisisDto> archivos = _obtenerArchivosAnalisisLN.ObtenerPorPersona(persona);
 
-                IEnumerable<PalabraClaveDto> palabrasClave = _obtenerListaDePalabrasClaveLN.Obtener();
+                List<PalabraClaveDto> palabrasClave = _obtenerListaDePalabrasClaveLN.Obtener();
 
-                IEnumerable<ActividadesPersonaDto> actividades = _obtenerActividadesPorPersonaLN.Obtener(idPersona);
+                List<ActividadesPersonaDto> actividades = _obtenerActividadesPorPersonaLN.Obtener(idPersona);
 
-                AnalisisPersonaDto resultadoAnalisis = _realizarAnalisisLN.Realizar(
-                    persona.identificacionPersona,
-                    archivos,
-                    palabrasClave,
-                    actividades);
+                ResultadoRealizarAnalisisDto resultadoAnalisis = _realizarAnalisisLN.Realizar(persona.identificacionPersona, archivos, palabrasClave, actividades);
 
-                if (resultadoAnalisis == null)
+                if (!resultadoAnalisis.esValido)
                 {
-                    return false;
+                    return new ValidacionGeneralDto
+                    {
+                        esValido = false,
+                        mensaje = resultadoAnalisis.mensaje
+                    };
                 }
 
-                resultadoAnalisis.FechaDeAnalisis = DateTime.Now;
+                AnalisisPersonaDto analisisPersona = resultadoAnalisis.resultado;
 
-                bool registrado = _registrarAnalisisLN.Registrar(resultadoAnalisis);
+                bool registrado = _registrarAnalisisLN.Registrar(analisisPersona);
 
-                if (!registrado)
+                bool riesgoActualizado = _actualizarRiesgoLN.Actualizar(persona.id, analisisPersona.NivelDeRiesgoGenerado);
+
+                return new ValidacionGeneralDto
                 {
-                    return false;
-                }
-
-                // Registrar en la bitácora
-                _registrarBitacoraLN.RegistrarAccion(
-                    "Analisis_Persona",
-                    "Registrar",
-                    null,
-                    resultadoAnalisis,
-                    null);
-
-                bool riesgoActualizado = _actualizarRiesgoLN.Actualizar(
-                    persona.id,
-                    resultadoAnalisis.NivelDeRiesgoGenerado);
-
-                return riesgoActualizado;
+                    esValido = true,
+                    mensaje = "El analisis se hizo correctamente"
+                };
             }
             catch (Exception ex)
             {
-                // Registrar error en la bitácora
-                _registrarBitacoraLN.RegistrarAccion(
-                    "Analisis_Persona",
-                    "Error",
-                    null,
-                    null,
-                    ex);
-
-                Debug.WriteLine("Error al analizar la persona: " + ex.Message);
-
-                return false;
+                return new ValidacionGeneralDto
+                {
+                    esValido = false,
+                    mensaje = "No se pudo analizar la persona. Error: " + ex.Message
+                };
             }
         }
     }
