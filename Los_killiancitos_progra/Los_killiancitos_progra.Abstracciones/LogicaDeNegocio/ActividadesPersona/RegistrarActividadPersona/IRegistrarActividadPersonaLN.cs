@@ -9,6 +9,6 @@ namespace Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadesPerso
 {
     public interface IRegistrarActividadPersonaLN
     {
-        int Registrar(ActividadesPersonaDto laActividadPersonaARegistrar);
+        ModeloValidacionAgregarActividadPersonaDto Registrar(ActividadesPersonaDto laActividadPersonaARegistrar);
     }
 }

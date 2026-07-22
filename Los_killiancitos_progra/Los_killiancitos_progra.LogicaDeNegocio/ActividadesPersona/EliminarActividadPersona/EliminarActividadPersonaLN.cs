@@ -23,17 +23,34 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.ActividadesPersona.EliminarAct
             _obtenerFecha = new ObtenerFechaLN();
         }
 
-        public int Eliminar(int idActividadPersona)
+        public ModeloValidacionEliminarActividadPersonaDto Eliminar(int idActividadPersona)
         {
-            ActividadesPersonaDto laActividadAEliminar = new ActividadesPersonaDto
+            try
             {
-                IdActividadPersona = idActividadPersona,
-                Estado = false,
-                FechaDeModificacion = _obtenerFecha.ObtenerFechaActual()
-            };
+                ActividadesPersonaDto laActividadAEliminar = new ActividadesPersonaDto
+                {
+                    IdActividadPersona = idActividadPersona,
+                    Estado = false,
+                    FechaDeModificacion = _obtenerFecha.ObtenerFechaActual()
+                };
 
-            int cantidadDeDatosAfectados = _editarActividadPersonaAD.Editar(laActividadAEliminar);
-            return cantidadDeDatosAfectados;
+                int cantidadDeDatosAfectados = _editarActividadPersonaAD.Editar(laActividadAEliminar);
+                return new ModeloValidacionEliminarActividadPersonaDto
+                {
+                    esValido = true,
+                    mensaje = "Actividad financiera eliminada de la persona correctamente.",
+                    cantidadDeDatoAfectados = cantidadDeDatosAfectados
+                };
+            }
+            catch (Exception ex)
+            {
+                return new ModeloValidacionEliminarActividadPersonaDto
+                {
+                    esValido = false,
+                    mensaje = ex.Message,
+                    cantidadDeDatoAfectados = 0
+                };
+            }
         }
     }
 }

@@ -106,6 +106,8 @@
     <Compile Include="ModelosParaUI\ActividadesFinancieras\ModeloValidacionAgregarActividadFinancieraDto.cs" />
     <Compile Include="ModelosParaUI\ActividadesFinancieras\ModeloValidacionEditarActividadFinancieraDto.cs" />
     <Compile Include="ModelosParaUI\ActividadesPersona\ActividadesPersonaDto.cs" />
+    <Compile Include="ModelosParaUI\ActividadesPersona\ModeloValidacionAgregarActividadPersonaDto.cs" />
+    <Compile Include="ModelosParaUI\ActividadesPersona\ModeloValidacionEliminarActividadPersonaDto.cs" />
     <Compile Include="ModelosParaUI\AnalisisPersona\AnalisisPersonaDto.cs" />
     <Compile Include="ModelosParaUI\ArchivosAnalisis\ArchivosAnalisisDto.cs" />
     <Compile Include="ModelosParaUI\ArchivosAnalisis\ResultadoRegistrarArchivoDto.cs" />

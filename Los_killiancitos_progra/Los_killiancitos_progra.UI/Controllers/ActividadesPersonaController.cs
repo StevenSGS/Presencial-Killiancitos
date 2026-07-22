@@ -4,6 +4,7 @@ using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadesPersona.R
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadFinanciera.ObtenerLaListaDeActividadFinanciera;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesPersona;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesFinancieras;
+using Los_killiancitos_progra.Abstracciones.ModelosParaUI.General.Exepciones;
 using Los_killiancitos_progra.LogicaDeNegocio.ActividadesPersona.EliminarActividadPersona;
 using Los_killiancitos_progra.LogicaDeNegocio.ActividadesPersona.ObtenerActividadesPorPersona;
 using Los_killiancitos_progra.LogicaDeNegocio.ActividadesPersona.RegistrarActividadPersona;
@@ -65,19 +66,20 @@ namespace Los_killiancitos_progra.UI.Controllers
                 IdActividadFinanciera = idActividadFinanciera.Value
             };
 
-            try
-            {
-             
-                _registrarActividadPersonaLN.Registrar(laActividadARegistrar);
+            ModeloValidacionAgregarActividadPersonaDto modeloDeValidacion = _registrarActividadPersonaLN.Registrar(laActividadARegistrar);
 
-                
+            if (modeloDeValidacion.esValido)
+            {
                 _bitacoraLN.RegistrarAccion("ActividadesPersona", "Registrar", laActividadARegistrar, null, null);
+
+                TempData["MensajeExito"] = modeloDeValidacion.mensaje;
 
                 return RedirectToAction("Index", new { id = idPersona });
             }
-            catch (Exception ex)
+            else
             {
-                _bitacoraLN.RegistrarAccion("ActividadesPersona", "Error", null, null, ex);
+                ViewBag.MensajeDeError = modeloDeValidacion.mensaje;
+                _bitacoraLN.RegistrarAccion("ActividadesPersona", "Error", laActividadARegistrar, null, null);
                 return RedirectToAction("Index", new { id = idPersona });
             }
         }
@@ -101,24 +103,23 @@ namespace Los_killiancitos_progra.UI.Controllers
 [ValidateAntiForgeryToken]
 public ActionResult Delete(int id, int idPersona)
 {
-    try
+    List<ActividadesPersonaDto> laListaDeActividades = _obtenerActividadesPorPersonaLN.Obtener(idPersona);
+    ActividadesPersonaDto actividadVieja = laListaDeActividades.FirstOrDefault(actividad => actividad.IdActividadPersona == id);
+
+    ModeloValidacionEliminarActividadPersonaDto modeloDeValidacion = _eliminarActividadPersonaLN.Eliminar(id);
+
+    if (modeloDeValidacion.esValido)
     {
-        
-        List<ActividadesPersonaDto> laListaDeActividades = _obtenerActividadesPorPersonaLN.Obtener(idPersona);
-        ActividadesPersonaDto actividadVieja = laListaDeActividades.FirstOrDefault(actividad => actividad.IdActividadPersona == id);
-
-        
-        _eliminarActividadPersonaLN.Eliminar(id);
-
-        
         _bitacoraLN.RegistrarAccion("ActividadesPersona", "Eliminar", actividadVieja, null, null);
+
+        TempData["MensajeExito"] = modeloDeValidacion.mensaje;
 
         return RedirectToAction("Index", new { id = idPersona });
     }
-    catch (Exception ex)
+    else
     {
-        
-        _bitacoraLN.RegistrarAccion("ActividadesPersona", "Error", null, null, ex);
+        ViewBag.MensajeDeError = modeloDeValidacion.mensaje;
+        _bitacoraLN.RegistrarAccion("ActividadesPersona", "Error", actividadVieja, null, null);
         return RedirectToAction("Index", new { id = idPersona });
     }
 }
