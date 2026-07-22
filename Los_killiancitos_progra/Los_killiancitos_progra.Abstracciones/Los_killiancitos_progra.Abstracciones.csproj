@@ -50,6 +50,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AccesoADatos\ActividadesPersona\ExisteActividadPersona\IExisteActividadPersonaAD.cs" />
+    <Compile Include="AccesoADatos\ActividadFinanciera\ConsultaActividadFinanciera\IConsultaActividadFinancieraAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\EditarActividadFinanciera\IEditarActividadFinancieraAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\IObtenerLaListaDeActividadFinancieraAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\RegistrarActividadFinanciera\IRegistrarActividadFinancieraAD.cs" />
@@ -69,7 +70,7 @@
     <Compile Include="AccesoADatos\BitacoraEventos\RegistrarBitacora\IRegistrarBitacoraAD.cs" />
     <Compile Include="AccesoADatos\BitacoraEventos\ObtenerLaListaDeBitacora\IObtenerLaListaDeBitacoraAD.cs" />
     <Compile Include="AccesoADatos\Personas\EditarPersona\IEditarPersonaAD.cs" />
-    <Compile Include="AccesoADatos\Personas\IConsultaPersonaAD.cs" />
+    <Compile Include="AccesoADatos\Personas\ConsultaPersona\IConsultaPersonaAD.cs" />
     <Compile Include="AccesoADatos\Personas\ObtenerLaListaDePersonasAD\IObtenerLaListaDePersonasAD.cs" />
     <Compile Include="AccesoADatos\Personas\ObtenerPersonaPorId\IObtenerPersonaPorIdAD.cs" />
     <Compile Include="AccesoADatos\Personas\RegistrarPersona\IRegistrarPersonaAD.cs" />
@@ -101,6 +102,8 @@
     <Compile Include="LogicaDeNegocio\Personas\RegistrarPersona\IRegistrarPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\Analisis\ContarPalabrasClaveEncontradas\IContarPalabrasClaveEncontradasLN.cs" />
     <Compile Include="ModelosParaUI\ActividadesFinancieras\ActividadesFinancierasDto.cs" />
+    <Compile Include="ModelosParaUI\ActividadesFinancieras\ModeloValidacionAgregarActividadFinancieraDto.cs" />
+    <Compile Include="ModelosParaUI\ActividadesFinancieras\ModeloValidacionEditarActividadFinancieraDto.cs" />
     <Compile Include="ModelosParaUI\ActividadesPersona\ActividadesPersonaDto.cs" />
     <Compile Include="ModelosParaUI\AnalisisPersona\AnalisisPersonaDto.cs" />
     <Compile Include="ModelosParaUI\ArchivosAnalisis\ArchivosAnalisisDto.cs" />

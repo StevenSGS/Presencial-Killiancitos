@@ -9,6 +9,6 @@ namespace Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadFinanci
 {
     public interface IEditarActividadFinancieraLN
     {
-        int Editar(ActividadesFinancierasDto laActividadAEditar);
+        ModeloValidacionEditarActividadFinancieraDto Editar(ActividadesFinancierasDto laActividadAEditar);
     }
 }
