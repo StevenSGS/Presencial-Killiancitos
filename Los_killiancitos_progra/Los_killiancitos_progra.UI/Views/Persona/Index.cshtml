@@ -5,6 +5,27 @@
 }
 
 <h2>Personas</h2>
+@if (TempData["MensajeExito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["MensajeExito"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+{
+    string tipoMensaje =
+        string.IsNullOrEmpty(ViewBag.TipoMensaje) ? "danger" : ViewBag.TipoMensaje;
+
+    <div class="alert alert-@tipoMensaje alert-dismissible fade show" role="alert">
+
+        @ViewBag.Mensaje
+
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar">
+        </button>
+    </div>
+}
 
 <p>
     @Html.ActionLink("Crear Persona", "Create")
@@ -19,46 +40,73 @@
         <th>Estado de riesgo</th>
         <th>Estado</th>
         <th>Acciones</th>
+        <th>Analizar</th>
     </tr>
 
-@foreach (var item in Model) {
-    <tr>
-        <td>@Html.DisplayFor(modelItem => item.identificacionPersona)</td>
-        <td>
-            @(
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.identificacionPersona)</td>
+            <td>
+                @(
                 item.tipoIdentificacion == 1 ? "Física" :
                 item.tipoIdentificacion == 2 ? "Jurídica" : "Desconocido"
             )
-        </td>
-        <td>@Html.DisplayFor(modelItem => item.nombrePersona)</td>
-        <td>
-            @(
+            </td>
+            <td>@Html.DisplayFor(modelItem => item.nombrePersona)</td>
+            <td>
+                @(
                 item.tipoIdentificacion == 2 ? "" : item.primerApellido
             )
-        </td>
-        <td>
-            @(
+            </td>
+            <td>
+                @(
                 item.tipoIdentificacion == 2 ? "" : item.segundoApellido
             )
-        </td>
-        <td>
-            @(
+            </td>
+            <td>
+                @(
                 item.estadoDeRiesgo == 0 ? "Sin análisis" :
                 item.estadoDeRiesgo == 1 ? "Bajo" :
                 item.estadoDeRiesgo == 2 ? "Medio" :
                 item.estadoDeRiesgo == 3 ? "Alto" :
                 item.estadoDeRiesgo == 4 ? "Crítico" : "Desconocido"
             )
-        </td>
-        <td>
-            @(item.estado ? "Activo" : "Inactivo")
-        </td>
-        <td>
-            @Html.ActionLink("Editar", "Edit", new { id = item.id }) |
-            @Html.ActionLink("Detalles", "Details", new { id = item.id }) |
-            @Html.ActionLink("Ver actividades", "Index", "ActividadesPersona", new { id = item.id }, null)
-        </td>
-    </tr>
-}
+            </td>
+            <td>
+                @(item.estado ? "Activo" : "Inactivo")
+            </td>
+            <td>
+                @Html.ActionLink("Editar", "Edit", new { id = item.id }) |
+                @Html.ActionLink("Detalles", "Details", new { id = item.id }) |
+                @Html.ActionLink("Ver actividades", "Index", "ActividadesPersona", new { id = item.id }, null)
+            </td>
+            <td>
+                @if (item.estado)
+                {
+                    using (Html.BeginForm("Analizar", "Persona", FormMethod.Post, new
+                    {
+                        onsubmit = "return confirm('¿Desea analizar esta persona?');"
+                    }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="idPersona" value="@item.id" />
+
+                        <button type="submit" class="btn btn-outline-warning btn-sm">
+                            Analizar
+                        </button>
+                    }
+                }
+
+                else
+                {
+                    <button type="button" class="btn btn-secondary btn-sm" disabled>
+                        Analizar
+                    </button>
+                }
+            </td>
+        </tr>
+    }
 
 </table>

@@ -9,6 +9,6 @@ namespace Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadFinanci
 {
     public interface IRegistrarActividadFinancieraLN
     {
-        int Registrar(ActividadesFinancierasDto laActividadAGuardar);
+        ModeloValidacionAgregarActividadFinancieraDto Registrar(ActividadesFinancierasDto laActividadAGuardar);
     }
 }

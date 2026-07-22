@@ -21,11 +21,11 @@ namespace Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas
         [Required]
         [DisplayName("Nombre")]
         public string nombrePersona { get; set; }
-        [Required]
+        
         [DisplayName("Primer apellido")]
 
         public string primerApellido { get; set; }
-        [Required]
+        
         [DisplayName("Segundo apellido")]
         public string segundoApellido{ get; set; }
         [Required]

@@ -16,16 +16,35 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Personas.EditarPersona
     {
         private readonly IEditarPersonaAD _editarPersona;
         private readonly IObtenerFechaLN _obtenerFecha;
-        public EditarPersonaLN() {
-        _editarPersona = new EditarPersonaAD();
-        _obtenerFecha = new ObtenerFechaLN();
-        
-        }
-        public int Editar(PersonaDto laPersonaAEditar)
+        public EditarPersonaLN()
         {
-            laPersonaAEditar.fechaDeModificacion = _obtenerFecha.ObtenerFechaActual();
-            int cantidadDeDatosAfectados = _editarPersona.Editar(laPersonaAEditar);
-            return cantidadDeDatosAfectados;
+            _editarPersona = new EditarPersonaAD();
+            _obtenerFecha = new ObtenerFechaLN();
+
+        }
+        public ModeloDeValidacionEditarPersonaDto Editar(PersonaDto laPersonaAEditar)
+        {
+            try
+            {
+                laPersonaAEditar.fechaDeModificacion = _obtenerFecha.ObtenerFechaActual();
+                int cantidadDeDatosAfectados = _editarPersona.Editar(laPersonaAEditar);
+                return new ModeloDeValidacionEditarPersonaDto
+                {
+                    esValido = true,
+                    mensaje = "Persona editada correctamente",
+                    cantidadDeDatoAfectados = cantidadDeDatosAfectados
+                };
+            }
+
+            catch (Exception ex)
+            {
+                return new ModeloDeValidacionEditarPersonaDto
+                {
+                    esValido = false,
+                    mensaje = "Error al editar la persona.",
+                    cantidadDeDatoAfectados = 0
+                };
+            }
         }
     }
 }

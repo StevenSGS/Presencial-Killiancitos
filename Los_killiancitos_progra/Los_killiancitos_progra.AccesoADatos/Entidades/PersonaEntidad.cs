@@ -1,16 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Los_killiancitos_progra.AccesoADatos.Entidades
 {
     [Table("Personas")]
     public class PersonaEntidad
     {
+        [Key]
         [Column("IdPersona")]
         public int id { get; set; }
         [Required]

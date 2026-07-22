@@ -1,7 +1,9 @@
-﻿using Los_killiancitos_progra.Abstracciones.AccesoADatos.ActividadFinanciera.RegistrarActividadFinanciera;
+﻿using Los_killiancitos_progra.Abstracciones.AccesoADatos.ActividadFinanciera.ConsultaActividadFinanciera;
+using Los_killiancitos_progra.Abstracciones.AccesoADatos.ActividadFinanciera.RegistrarActividadFinanciera;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadFinanciera.RegistrarActividadFinanciera;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.General.ObtenerFecha;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesFinancieras;
+using Los_killiancitos_progra.AccesoADatos.ActividadFinanciera.ConsultaActividadFinanciera;
 using Los_killiancitos_progra.AccesoADatos.ActividadFinanciera.RegistrarActividadFinanciera;
 using Los_killiancitos_progra.LogicaDeNegocio.General.ObtenerFecha;
 using System;
@@ -16,19 +18,44 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.ActividadFinanciera.RegistrarA
     {
         private readonly IObtenerFechaLN _obtenerFecha;
         private readonly IRegistrarActividadFinancieraAD _registrarActividadFinancieraAD;
-        public  RegistrarActividadFinancieraLN()
+        private readonly IConsultaNombreActividadAD _consultaActividadAD;
+        public RegistrarActividadFinancieraLN()
         {
             _obtenerFecha = new ObtenerFechaLN();
             _registrarActividadFinancieraAD = new RegistrarActividadFinancieraAD();
+            _consultaActividadAD = new ConsultaNombreActividadAD();
         }
 
-        public int Registrar(ActividadesFinancierasDto laActividadAGuardar)
-        {
-            laActividadAGuardar.FechaDeRegistro = _obtenerFecha.ObtenerFechaActual();
-            laActividadAGuardar.FechaDeModificacion = null;
+        public ModeloValidacionAgregarActividadFinancieraDto Registrar(ActividadesFinancierasDto laActividadAGuardar)
+        {   
+            try
+            {
+                if (_consultaActividadAD.ExisteNombreActividad(laActividadAGuardar.NombreActividadFinanciera))
+                {
+                    throw new Exception("Ya existe una actividad financiera registrada con ese nombre.");
+                }
 
-            int cantidadFilasAfectadas = _registrarActividadFinancieraAD.Registrar(laActividadAGuardar);
-            return cantidadFilasAfectadas;
+                laActividadAGuardar.FechaDeRegistro = _obtenerFecha.ObtenerFechaActual();
+                laActividadAGuardar.FechaDeModificacion = null;
+
+                int filas = _registrarActividadFinancieraAD.Registrar(laActividadAGuardar);
+
+                return new ModeloValidacionAgregarActividadFinancieraDto
+                {
+                    esValido = true,
+                    mensaje = "Actividad financiera registrada correctamente.",
+                    cantidadDeFilasGuardadas = filas
+                };
+            }
+            catch (Exception ex)
+            {
+                return new ModeloValidacionAgregarActividadFinancieraDto
+                {
+                    esValido = false,
+                    mensaje = ex.Message,
+                    cantidadDeFilasGuardadas = 0
+                };
+            }
         }
     }
 }

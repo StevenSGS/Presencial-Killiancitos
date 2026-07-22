@@ -9,6 +9,6 @@ namespace Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.EditarP
 {
     public interface IEditarPersonaLN
     {
-        int Editar(PersonaDto laPersonaAEditar);
+        ModeloDeValidacionEditarPersonaDto Editar(PersonaDto laPersonaAEditar);
     }
 }

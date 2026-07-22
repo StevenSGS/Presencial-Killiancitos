@@ -58,21 +58,33 @@ namespace Los_killiancitos_progra.UI.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    
-                    _registrarActividadFinancieraLN.Registrar(nuevaActividad);
+                    ModeloValidacionAgregarActividadFinancieraDto modeloDeValidacion =
+                        _registrarActividadFinancieraLN.Registrar(nuevaActividad);
 
-                    
-                    _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Registrar", nuevaActividad, null, null);
+                    if (modeloDeValidacion.esValido)
+                    {
+                        _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Registrar", nuevaActividad, null, null);
 
-                    return RedirectToAction("Index");
+                        TempData["MensajeExito"] = modeloDeValidacion.mensaje;
+
+                        return RedirectToAction("Index");
+                    }
+                    else
+                    {
+                        ViewBag.MensajeDeError = modeloDeValidacion.mensaje;
+
+                        _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Error", nuevaActividad, null, null);
+
+                        return View(nuevaActividad);
+                    }
                 }
 
                 return View(nuevaActividad);
             }
             catch (Exception ex)
             {
-                
                 _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Error", null, null, ex);
+                ViewBag.MensajeDeError = ex.Message;
                 return View(nuevaActividad);
             }
         }
@@ -99,27 +111,38 @@ namespace Los_killiancitos_progra.UI.Controllers
             {
                 if (ModelState.IsValid)
                 {
-            
                     var actividadVieja = _obtenerLaListaDeActividadFinancieraLN.Obtener()
-                                            .FirstOrDefault(a => a.IdActividadFinanciera == laActividadAEditar.IdActividadFinanciera);
+                        .FirstOrDefault(a => a.IdActividadFinanciera == laActividadAEditar.IdActividadFinanciera);
 
-                    _editarActividadFinancieraLN.Editar(laActividadAEditar);
+                    ModeloValidacionEditarActividadFinancieraDto modeloDeValidacion =
+                        _editarActividadFinancieraLN.Editar(laActividadAEditar);
 
-            
-                    _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Editar", actividadVieja, laActividadAEditar, null);
+                    if (modeloDeValidacion.esValido)
+                    {
+                        _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Editar", actividadVieja, laActividadAEditar, null);
 
-                    return RedirectToAction("Index");
+                        TempData["MensajeExito"] = modeloDeValidacion.mensaje;
+
+                        return RedirectToAction("Index");
+                    }
+                    else
+                    {
+                        ViewBag.MensajeDeError = modeloDeValidacion.mensaje;
+                        return View(laActividadAEditar);
+                    }
                 }
+
                 return View(laActividadAEditar);
             }
             catch (Exception ex)
             {
-        
                 _bitacoraLN.RegistrarAccion("ActividadesFinancieras", "Error", null, null, ex);
+
+                ViewBag.MensajeDeError = ex.Message;
+
                 return View(laActividadAEditar);
             }
         }
-
 
         // GET: ActividadesFinancieras/Delete/5
         public ActionResult Delete(int id)

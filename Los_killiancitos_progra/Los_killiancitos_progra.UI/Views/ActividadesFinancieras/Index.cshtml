@@ -4,6 +4,13 @@
 }
 <h2>Actividades Financieras</h2>
 
+@if (TempData["MensajeExito"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["MensajeExito"]
+    </div>
+}
+
 <p>
     @Html.ActionLink("Crear nueva actividad", "Create")
 </p>
@@ -38,7 +45,7 @@
     @foreach (var item in Model)
     {
         <tr>
-  
+
             <td>
                 @Html.DisplayFor(modelItem => item.NombreActividadFinanciera)
             </td>
