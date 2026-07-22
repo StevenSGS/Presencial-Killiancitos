@@ -6,10 +6,8 @@ using System.Threading.Tasks;
 
 namespace Los_killiancitos_progra.Abstracciones.AccesoADatos.ActividadFinanciera.ConsultaActividadFinanciera
 {
-    public interface IConsultaActividadFinancieraAD
+    public interface IConsultaNombreActividadEditarAD
     {
-        bool ExisteNombreActividad(string nombreActividad);
-
         bool ExisteNombreActividadEditar(int idActividad, string nombreActividad);
     }
 }

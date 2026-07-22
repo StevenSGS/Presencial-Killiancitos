@@ -58,7 +58,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ActividadesPersona\ExisteActividadPersona\ExisteActividadPersonaAD.cs" />
-    <Compile Include="ActividadFinanciera\ConsultaActividadFinanciera\ConsultaActividadFinancieraAD.cs" />
+    <Compile Include="ActividadFinanciera\ConsultaActividadFinanciera\ConsultaNombreActividadAD.cs" />
+    <Compile Include="ActividadFinanciera\ConsultaActividadFinanciera\ConsultaNombreActividadEditarAD.cs" />
     <Compile Include="ActividadFinanciera\EditarEntidadFinanciera\EditarEntidadFinancieraAD.cs" />
     <Compile Include="ActividadesPersona\ConsultaActividadPersona\ConsultaActividadPersonaAD.cs" />
     <Compile Include="ActividadesPersona\EditarActividadPersona\EditarActividadPersonaAD.cs" />
