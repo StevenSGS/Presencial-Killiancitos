@@ -10,7 +10,7 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.ProcesarActividadFina
         //VERIFICAR SI EL METODO QUE OBTIENE LAS ACTIVIDADES FINANCIERAS DE LA PERSONA,
         //YA DEVUELVE LAS ACTIVAS, SINO AGREGAR AQUI O ALLÁ
 
-        public ConteoActividadesPorRiesgoDto Procesar(IEnumerable<ActividadesPersonaDto> actividadesFinancieras)
+        public ConteoActividadesPorRiesgoDto Procesar(List<ActividadesPersonaDto> actividadesFinancieras)
         {
             ConteoActividadesPorRiesgoDto conteo = new ConteoActividadesPorRiesgoDto();
 

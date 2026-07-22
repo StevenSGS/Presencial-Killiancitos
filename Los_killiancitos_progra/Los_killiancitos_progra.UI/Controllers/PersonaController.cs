@@ -4,6 +4,7 @@ using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.EditarPerso
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.ObtenerLaListaDePersonas;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.Personas.RegistrarPersona;
+using Los_killiancitos_progra.Abstracciones.ModelosParaUI.General.Exepciones;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas;
 using Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona;
 using Los_killiancitos_progra.LogicaDeNegocio.BitacoraEventos;
@@ -13,7 +14,6 @@ using Los_killiancitos_progra.LogicaDeNegocio.Personas.ObtenerPersonaPorId;
 using Los_killiancitos_progra.LogicaDeNegocio.Personas.RegistrarPersona;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Web.Mvc;
 
 namespace Los_killiancitos_progra.UI.Controllers
@@ -42,37 +42,24 @@ namespace Los_killiancitos_progra.UI.Controllers
         [HttpPost]
         public ActionResult Analizar(int idPersona)
         {
-            try
+
+            ValidacionGeneralDto resultado = _analizarPersonaLN.Analizar(idPersona);
+
+            if (resultado.esValido)
             {
-                bool resultado = _analizarPersonaLN.Analizar(idPersona);
+                ViewBag.Mensaje = resultado.mensaje;
+                ViewBag.TipoMensaje = "success";
+            }
+            else
+            {
 
-                if (resultado)
-                {
-                    TempData["Mensaje"] = "La persona fue analizada correctamente.";
-
-                    TempData["TipoMensaje"] = "success";
-                }
-                else
-                {
-                    TempData["Mensaje"] = "No fue posible realizar el análisis. Verifique que la persona esté activa.";
-
-                    TempData["TipoMensaje"] = "error";
-                }
+                ViewBag.Mensaje = resultado.mensaje;
+                ViewBag.TipoMensaje = "danger";
             }
 
-            catch (Exception ex)
-            {
-                Debug.WriteLine("Error en la acción del controller Analizar: " + ex.Message
-                );
-
-                TempData["Mensaje"] = "Ocurrió un error al analizar la persona.";
-
-                TempData["TipoMensaje"] = "error";
-            }
-
-            return RedirectToAction("Index");
+            List<PersonaDto> laListaDePersonas = _obtenerLaListaDePersonasLN.Obtener();
+            return View("Index", laListaDePersonas);
         }
-
 
         // GET: Persona
         public ActionResult Index()
@@ -98,23 +85,22 @@ namespace Los_killiancitos_progra.UI.Controllers
         [HttpPost]
         public ActionResult Create(PersonaDto laPersonaAGuardar)
         {
-            try
-            {
-                _registrarPersona.Registrar(laPersonaAGuardar);
+            ModeloValidacionAgregarPersonaDto modeloDeValidacion = _registrarPersona.Registrar(laPersonaAGuardar);
 
+            if (modeloDeValidacion.esValido)
+            {
                 _bitacoraLN.RegistrarAccion("Personas", "Registrar", laPersonaAGuardar, null, null);
+
+                TempData["MensajeExito"] = modeloDeValidacion.mensaje;
 
                 return RedirectToAction("Index");
             }
-            catch (Exception ex)
+            else
             {
-                {
-                    _bitacoraLN.RegistrarAccion("Personas", "Error", null, null, ex);
-                    ViewBag.MensajeDeError = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+                ViewBag.MensajeDeError = modeloDeValidacion.mensaje;
+                _bitacoraLN.RegistrarAccion("Personas", "Error", laPersonaAGuardar, null, null);
 
-
-                    return View(laPersonaAGuardar);
-                }
+                return View(laPersonaAGuardar);
             }
         }
 
@@ -132,21 +118,26 @@ namespace Los_killiancitos_progra.UI.Controllers
         {
             try
             {
-
+               
                 PersonaDto personaVieja = _obtenerPersonaPorId.Obtener(id);
+                ModeloDeValidacionEditarPersonaDto modeloDeValidacion = _editarPersonaLN.Editar(laPersonaAEditar);
 
-                _editarPersonaLN.Editar(laPersonaAEditar);
-
-
-                _bitacoraLN.RegistrarAccion("Personas", "Editar", personaVieja, laPersonaAEditar, null);
-
-                return RedirectToAction("Index");
+                if (modeloDeValidacion.esValido)
+                {
+                    _bitacoraLN.RegistrarAccion("Personas", "Editar", personaVieja, laPersonaAEditar, null);
+                    TempData["MensajeExito"] = modeloDeValidacion.mensaje;
+                    return RedirectToAction("Index");
+                }
+                else
+                {
+                    ViewBag.MensajeDeError = modeloDeValidacion.mensaje;
+                    return View(laPersonaAEditar);
+                }
             }
             catch (Exception ex)
             {
-
                 _bitacoraLN.RegistrarAccion("Personas", "Error", null, null, ex);
-
+                ViewBag.MensajeDeError = ex.Message;
                 return View(laPersonaAEditar);
             }
         }

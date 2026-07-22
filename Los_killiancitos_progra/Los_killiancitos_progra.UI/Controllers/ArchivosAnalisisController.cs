@@ -7,10 +7,7 @@ using Los_killiancitos_progra.LogicaDeNegocio.ArchivosAnalisis.ObtenerArchivoPor
 using Los_killiancitos_progra.LogicaDeNegocio.ArchivosAnalisis.ObtenerArchivosDeAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.ArchivosAnalisis.RegistrarArchivoDeAnalisis;
 using Los_killiancitos_progra.LogicaDeNegocio.BitacoraEventos;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Los_killiancitos_progra.UI.Controllers
@@ -52,24 +49,30 @@ namespace Los_killiancitos_progra.UI.Controllers
         [HttpPost]
         public ActionResult Create(ArchivosAnalisisDto archivo)
         {
-            try
-            {
-                
-                _registrarArchivoDeAnalisisLN.Registrar(archivo);
 
+
+            ResultadoRegistrarArchivoDto resultado = _registrarArchivoDeAnalisisLN.Registrar(archivo);
+
+            if (resultado.esValido)
+            {
+                ViewBag.Mensaje = resultado.mensaje;
+                ViewBag.TipoMensaje = "success";
                 _bitacoraLN.RegistrarAccion("ArchivosAnalisis", "Registrar", archivo, null, null);
-
-                return RedirectToAction("Index");
             }
-            catch (Exception ex)
+            else
             {
-               
-                _bitacoraLN.RegistrarAccion("ArchivosAnalisis", "Error", null, null, ex);
-
-                
-                return View(archivo);
+                ViewBag.Mensaje = resultado.mensaje;
+                ViewBag.TipoMensaje = "danger";
+                _bitacoraLN.RegistrarAccion("ArchivosAnalisis", "Error", null, null, null);
             }
+
+
+            List<ArchivosAnalisisDto> archivos = _obtenerArchivosDeAnalisisLN.ObtenerArchivos();
+
+            return View("Index", archivos);
         }
+
+
 
         // GET: ArchivosAnalisis/Edit/5
         public ActionResult Edit(int id)
