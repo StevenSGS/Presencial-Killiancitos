@@ -3,6 +3,7 @@ using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.PalabrasClave.Regist
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.PalabrasClave.EditarPalabraClave;
 using Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.PalabrasClave.ObtenerPalabraClavePorId;
 using Los_killiancitos_progra.Abstracciones.ModelosParaUI.PalabrasClave;
+using Los_killiancitos_progra.Abstracciones.ModelosParaUI.General.Exepciones;
 using Los_killiancitos_progra.LogicaDeNegocio.PalabrasClave.ObtenerListaDePalabrasClave;
 using Los_killiancitos_progra.LogicaDeNegocio.PalabrasClave.RegistrarPalabraClave;
 using Los_killiancitos_progra.LogicaDeNegocio.PalabrasClave.EditarPalabraClave;
@@ -60,14 +61,31 @@ namespace Los_killiancitos_progra.UI.Controllers
         {
             try
             {
-                _registrarPalabraClaveLN.Registrar(laPalabraClaveAGuardar);
-                _bitacoraLN.RegistrarAccion("PalabrasClave", "Registrar", laPalabraClaveAGuardar, null, null);
-                return RedirectToAction("Index");
+                ModeloValidacionAgregarPalabraClaveDto modeloDeValidacion = _registrarPalabraClaveLN.Registrar(laPalabraClaveAGuardar);
+
+                if (modeloDeValidacion.esValido)
+                {
+                    _bitacoraLN.RegistrarAccion("PalabrasClave", "Registrar", laPalabraClaveAGuardar, null, null);
+
+                    TempData["MensajeExito"] = modeloDeValidacion.mensaje;
+
+                    return RedirectToAction("Index");
+                }
+                else
+                {
+                    ViewBag.MensajeDeError = modeloDeValidacion.mensaje;
+
+                    _bitacoraLN.RegistrarAccion("PalabrasClave", "Error", laPalabraClaveAGuardar, null, null);
+
+                    return View(laPalabraClaveAGuardar);
+                }
             }
             catch (Exception ex)
             {
                 _bitacoraLN.RegistrarAccion("PalabrasClave", "Error", null, null, ex);
-                ViewBag.MensajeDeError = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+
+                ViewBag.MensajeDeError = ex.Message;
+
                 return View(laPalabraClaveAGuardar);
             }
         }
@@ -87,13 +105,30 @@ namespace Los_killiancitos_progra.UI.Controllers
             try
             {
                 PalabraClaveDto palabraVieja = _obtenerPalabraClavePorIdLN.Obtener(id);
-                _editarPalabraClaveLN.Editar(laPalabraClaveAEditar);
-                _bitacoraLN.RegistrarAccion("PalabrasClave", "Editar", palabraVieja, laPalabraClaveAEditar, null);
-                return RedirectToAction("Index");
+
+                ModeloValidacionEditarPalabraClaveDto modeloDeValidacion = _editarPalabraClaveLN.Editar(laPalabraClaveAEditar);
+
+                if (modeloDeValidacion.esValido)
+                {
+                    _bitacoraLN.RegistrarAccion("PalabrasClave", "Editar", palabraVieja, laPalabraClaveAEditar, null);
+
+                    TempData["MensajeExito"] = modeloDeValidacion.mensaje;
+
+                    return RedirectToAction("Index");
+                }
+                else
+                {
+                    ViewBag.MensajeDeError = modeloDeValidacion.mensaje;
+
+                    return View(laPalabraClaveAEditar);
+                }
             }
             catch (Exception ex)
             {
                 _bitacoraLN.RegistrarAccion("PalabrasClave", "Error", null, null, ex);
+
+                ViewBag.MensajeDeError = ex.Message;
+
                 return View(laPalabraClaveAEditar);
             }
         }

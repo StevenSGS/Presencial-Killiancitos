@@ -118,6 +118,10 @@
     <Compile Include="ModelosParaUI\Personas\ModeloValidacionAgregarPersonaDto.cs" />
     <Compile Include="ModelosParaUI\Personas\PersonaDto.cs" />
     <Compile Include="ModelosParaUI\PalabrasClave\PalabraClaveDto.cs" />
+    <Compile Include="ModelosParaUI\PalabrasClave\ModeloValidacionAgregarPalabraClaveDto.cs" />
+    <Compile Include="ModelosParaUI\PalabrasClave\ModeloValidacionEditarPalabraClaveDto.cs" />
+    <Compile Include="AccesoADatos\PalabrasClave\ConsultaPalabraClave\IConsultaPalabraClaveAD.cs" />
+    <Compile Include="AccesoADatos\PalabrasClave\ConsultaPalabraClave\IConsultaPalabraClaveEditarAD.cs" />
     <Compile Include="AccesoADatos\PalabrasClave\ObtenerListaDePalabrasClave\IObtenerListaDePalabrasClaveAD.cs" />
     <Compile Include="AccesoADatos\PalabrasClave\RegistrarPalabraClave\IRegistrarPalabraClaveAD.cs" />
     <Compile Include="AccesoADatos\PalabrasClave\EditarPalabraClave\IEditarPalabraClaveAD.cs" />
