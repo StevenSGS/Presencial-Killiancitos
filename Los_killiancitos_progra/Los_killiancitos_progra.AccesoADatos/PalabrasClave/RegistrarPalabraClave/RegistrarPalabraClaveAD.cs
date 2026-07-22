@@ -20,15 +20,6 @@ namespace Los_killiancitos_progra.AccesoADatos.PalabrasClave.RegistrarPalabraCla
 
         public int Registrar(PalabraClaveDto laPalabraClaveARegistrar)
         {
-            bool existePalabra = elContexto.PalabrasClave.Any(
-                palabraClave => palabraClave.Palabra == laPalabraClaveARegistrar.Palabra
-            );
-
-            if (existePalabra)
-            {
-                throw new ApplicationException("Ya existe una palabra registrada con el mismo nombre.");
-            }
-
             PalabraClaveEntidad entidadAGuardar = ConvertirEntidad(laPalabraClaveARegistrar);
             elContexto.PalabrasClave.Add(entidadAGuardar);
             int cantidadDeDatosGuardados = elContexto.SaveChanges();

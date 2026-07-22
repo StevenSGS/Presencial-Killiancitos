@@ -31,28 +31,56 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.ActividadesPersona.RegistrarAc
             _obtenerFecha = new ObtenerFechaLN();
         }
 
-        public int Registrar(ActividadesPersonaDto laActividadPersonaARegistrar)
+        public ModeloValidacionAgregarActividadPersonaDto Registrar(ActividadesPersonaDto laActividadPersonaARegistrar)
         {
-            ActividadesPersonaDto registroExistente = _consultaActividadPersonaAD
-                .ObtenerPorPersonaYActividad(laActividadPersonaARegistrar.IdPersona, laActividadPersonaARegistrar.IdActividadFinanciera);
-
-            if (registroExistente != null)
+            try
             {
-                if (registroExistente.Estado)
+                ActividadesPersonaDto registroExistente = _consultaActividadPersonaAD
+                    .ObtenerPorPersonaYActividad(laActividadPersonaARegistrar.IdPersona, laActividadPersonaARegistrar.IdActividadFinanciera);
+
+                if (registroExistente != null)
                 {
-                    return 0;
+                    if (registroExistente.Estado)
+                    {
+                        return new ModeloValidacionAgregarActividadPersonaDto
+                        {
+                            esValido = false,
+                            mensaje = "La actividad financiera ya se encuentra registrada para esta persona.",
+                            cantidadDeFilasGuardadas = 0
+                        };
+                    }
+
+                    registroExistente.Estado = true;
+                    registroExistente.FechaDeModificacion = _obtenerFecha.ObtenerFechaActual();
+                    int filas = _editarActividadPersonaAD.Editar(registroExistente);
+                    return new ModeloValidacionAgregarActividadPersonaDto
+                    {
+                        esValido = true,
+                        mensaje = "Actividad financiera registrada para la persona correctamente.",
+                        cantidadDeFilasGuardadas = filas
+                    };
                 }
 
-                registroExistente.Estado = true;
-                registroExistente.FechaDeModificacion = _obtenerFecha.ObtenerFechaActual();
-                return _editarActividadPersonaAD.Editar(registroExistente);
+                laActividadPersonaARegistrar.FechaDeRegistro = _obtenerFecha.ObtenerFechaActual();
+                laActividadPersonaARegistrar.FechaDeModificacion = null;
+                laActividadPersonaARegistrar.Estado = true;
+                int cantidadFilasAfectadas = _registrarActividadPersonaAD.Registrar(laActividadPersonaARegistrar);
+                return new ModeloValidacionAgregarActividadPersonaDto
+                {
+                    esValido = true,
+                    mensaje = "Actividad financiera registrada para la persona correctamente.",
+                    cantidadDeFilasGuardadas = cantidadFilasAfectadas
+                };
             }
-
-            laActividadPersonaARegistrar.FechaDeRegistro = _obtenerFecha.ObtenerFechaActual();
-            laActividadPersonaARegistrar.FechaDeModificacion = null;
-            laActividadPersonaARegistrar.Estado = true;
-            int cantidadFilasAfectadas = _registrarActividadPersonaAD.Registrar(laActividadPersonaARegistrar);
-            return cantidadFilasAfectadas;
+            catch (Exception ex)
+            {
+                return new ModeloValidacionAgregarActividadPersonaDto
+                {
+                    esValido = false,
+                    mensaje = ex.Message,
+                    cantidadDeFilasGuardadas = 0
+                };
+            }
         }
     }
 }

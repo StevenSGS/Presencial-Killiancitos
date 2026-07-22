@@ -86,6 +86,8 @@
     <Compile Include="Entidades\Contexto.cs" />
     <Compile Include="Entidades\PersonaEntidad.cs" />
     <Compile Include="Entidades\PalabraClaveEntidad.cs" />
+    <Compile Include="PalabrasClave\ConsultaPalabraClave\ConsultaPalabraClaveAD.cs" />
+    <Compile Include="PalabrasClave\ConsultaPalabraClave\ConsultaPalabraClaveEditarAD.cs" />
     <Compile Include="PalabrasClave\ObtenerListaDePalabrasClave\ObtenerListaDePalabrasClaveAD.cs" />
     <Compile Include="PalabrasClave\RegistrarPalabraClave\RegistrarPalabraClaveAD.cs" />
     <Compile Include="PalabrasClave\EditarPalabraClave\EditarPalabraClaveAD.cs" />

@@ -9,6 +9,6 @@ namespace Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.ActividadesPerso
 {
     public interface IEliminarActividadPersonaLN
     {
-        int Eliminar(int idActividadPersona);
+        ModeloValidacionEliminarActividadPersonaDto Eliminar(int idActividadPersona);
     }
 }
