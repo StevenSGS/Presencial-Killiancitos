@@ -8,11 +8,11 @@ using System.Threading.Tasks;
 
 namespace Los_killiancitos_progra.AccesoADatos.ActividadFinanciera.ConsultaActividadFinanciera
 {
-    public class ConsultaActividadFinancieraAD : IConsultaActividadFinancieraAD
+    public class ConsultaNombreActividadAD : IConsultaNombreActividadAD
     {
         private readonly Contexto elContexto;
 
-        public ConsultaActividadFinancieraAD()
+        public ConsultaNombreActividadAD()
         {
             elContexto = new Contexto();
         }
@@ -21,13 +21,6 @@ namespace Los_killiancitos_progra.AccesoADatos.ActividadFinanciera.ConsultaActiv
         {
             return elContexto.actividadFinanciera
                 .Any(a => a.NombreActividadFinanciera == nombreActividad);
-        }
-
-        public bool ExisteNombreActividadEditar(int idActividad, string nombreActividad)
-        {
-            return elContexto.actividadFinanciera
-                .Any(a => a.NombreActividadFinanciera == nombreActividad &&
-                          a.IdActividadFinanciera != idActividad);
         }
     }
 }

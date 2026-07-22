@@ -18,17 +18,16 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.ActividadFinanciera.RegistrarA
     {
         private readonly IObtenerFechaLN _obtenerFecha;
         private readonly IRegistrarActividadFinancieraAD _registrarActividadFinancieraAD;
-        private readonly IConsultaActividadFinancieraAD _consultaActividadAD;
-
+        private readonly IConsultaNombreActividadAD _consultaActividadAD;
         public RegistrarActividadFinancieraLN()
         {
             _obtenerFecha = new ObtenerFechaLN();
             _registrarActividadFinancieraAD = new RegistrarActividadFinancieraAD();
-            _consultaActividadAD = new ConsultaActividadFinancieraAD();
+            _consultaActividadAD = new ConsultaNombreActividadAD();
         }
 
         public ModeloValidacionAgregarActividadFinancieraDto Registrar(ActividadesFinancierasDto laActividadAGuardar)
-        {
+        {   
             try
             {
                 if (_consultaActividadAD.ExisteNombreActividad(laActividadAGuardar.NombreActividadFinanciera))

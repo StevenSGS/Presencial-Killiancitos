@@ -50,7 +50,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AccesoADatos\ActividadesPersona\ExisteActividadPersona\IExisteActividadPersonaAD.cs" />
-    <Compile Include="AccesoADatos\ActividadFinanciera\ConsultaActividadFinanciera\IConsultaActividadFinancieraAD.cs" />
+    <Compile Include="AccesoADatos\ActividadFinanciera\ConsultaActividadFinanciera\IConsultaNombreActividadAD.cs" />
+    <Compile Include="AccesoADatos\ActividadFinanciera\ConsultaActividadFinanciera\IConsultaNombreActividadEditarAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\EditarActividadFinanciera\IEditarActividadFinancieraAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\ObtenerLaListaDeActividadFinanciera\IObtenerLaListaDeActividadFinancieraAD.cs" />
     <Compile Include="AccesoADatos\ActividadFinanciera\RegistrarActividadFinanciera\IRegistrarActividadFinancieraAD.cs" />

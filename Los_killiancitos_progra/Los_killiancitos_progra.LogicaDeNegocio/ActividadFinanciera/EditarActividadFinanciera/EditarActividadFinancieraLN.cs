@@ -17,13 +17,13 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.ActividadFinanciera.EditarActi
     public class EditarActividadFinancieraLN : IEditarActividadFinancieraLN
     {
         private readonly IEditarActividadFinancieraAD _editarActividadFinancieraAD;
-        private readonly IConsultaActividadFinancieraAD _consultaActividadAD;
+        private readonly IConsultaNombreActividadEditarAD _consultaActividadAD;
         private readonly IObtenerFechaLN _obtenerFecha;
 
         public EditarActividadFinancieraLN()
         {
             _editarActividadFinancieraAD = new EditarEntidadFinancieraAD();
-            _consultaActividadAD = new ConsultaActividadFinancieraAD();
+            _consultaActividadAD = new ConsultaNombreActividadEditarAD();
             _obtenerFecha = new ObtenerFechaLN();
         }
 
