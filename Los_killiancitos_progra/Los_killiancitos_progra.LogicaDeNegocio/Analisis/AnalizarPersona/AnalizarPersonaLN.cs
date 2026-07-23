@@ -107,6 +107,8 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona
 
                 bool riesgoActualizado = _actualizarRiesgoLN.Actualizar(persona.id, analisisPersona.NivelDeRiesgoGenerado);
 
+                _registrarBitacoraLN.RegistrarAccion("Analisis_Persona", "Registrar", null, resultadoAnalisis, null);
+
                 return new ValidacionGeneralDto
                 {
                     esValido = true,
@@ -115,6 +117,8 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona
             }
             catch (Exception ex)
             {
+                _registrarBitacoraLN.RegistrarAccion("Analisis_Persona", "Error", null, null, ex);
+
                 return new ValidacionGeneralDto
                 {
                     esValido = false,
