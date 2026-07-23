@@ -19,5 +19,12 @@ namespace Los_killiancitos_progra.UI
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
-    }
+        protected void Application_Error(object sender, EventArgs e)
+        {
+            Exception exception = Server.GetLastError();
+            // Log the exception or handle it as needed
+            // For example, you can log it to a file or database
+            // You can also redirect to a custom error page
+           }
+        }
 }

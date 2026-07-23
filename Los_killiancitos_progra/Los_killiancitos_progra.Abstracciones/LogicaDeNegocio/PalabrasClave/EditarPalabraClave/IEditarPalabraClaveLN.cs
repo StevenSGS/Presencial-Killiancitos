@@ -9,6 +9,6 @@ namespace Los_killiancitos_progra.Abstracciones.LogicaDeNegocio.PalabrasClave.Ed
 {
     public interface IEditarPalabraClaveLN
     {
-        int Editar(PalabraClaveDto laPalabraClaveAEditar);
+        ModeloValidacionEditarPalabraClaveDto Editar(PalabraClaveDto laPalabraClaveAEditar);
     }
 }
