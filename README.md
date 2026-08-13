@@ -83,16 +83,14 @@ Estética oscura con acentos cálidos, inspirada principalmente en la aplicació
 
 ### Paleta de colores
 
-<svg width="800" height="100" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="200" height="100" rx="8" fill="#0F172A"></rect>
-  <rect x="200" y="0" width="200" height="100" rx="8" fill="#1E293B"></rect>
-  <rect x="400" y="0" width="200" height="100" rx="8" fill="#F59E0B"></rect>
-  <rect x="600" y="0" width="200" height="100" rx="8" fill="#0EA5E9"></rect>
-  <text x="100" y="55" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="13">#0F172A</text>
-  <text x="300" y="55" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="13">#1E293B</text>
-  <text x="500" y="55" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="13">#F59E0B</text>
-  <text x="700" y="55" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="13">#0EA5E9</text>
-</svg>
+<table>
+  <tr>
+    <td align="center" width="25%" bgcolor="#0F172A"><code>#0F172A</code></td>
+    <td align="center" width="25%" bgcolor="#1E293B"><code>#1E293B</code></td>
+    <td align="center" width="25%" bgcolor="#F59E0B"><code>#F59E0B</code></td>
+    <td align="center" width="25%" bgcolor="#0EA5E9"><code>#0EA5E9</code></td>
+  </tr>
+</table>
 
 ### Recursos externos
 
