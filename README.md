@@ -83,11 +83,11 @@ Estética oscura con acentos cálidos, inspirada principalmente en la aplicació
 
 ### Paleta de colores
 
-<svg width="100%" height="100" viewBox="0 0 800 100" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0"   y="0" width="200" height="100" rx="8" fill="#0F172A"/>
-  <rect x="200" y="0" width="200" height="100" rx="8" fill="#1E293B"/>
-  <rect x="400" y="0" width="200" height="100" rx="8" fill="#F59E0B"/>
-  <rect x="600" y="0" width="200" height="100" rx="8" fill="#0EA5E9"/>
+<svg width="800" height="100" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="200" height="100" rx="8" fill="#0F172A"></rect>
+  <rect x="200" y="0" width="200" height="100" rx="8" fill="#1E293B"></rect>
+  <rect x="400" y="0" width="200" height="100" rx="8" fill="#F59E0B"></rect>
+  <rect x="600" y="0" width="200" height="100" rx="8" fill="#0EA5E9"></rect>
   <text x="100" y="55" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="13">#0F172A</text>
   <text x="300" y="55" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="13">#1E293B</text>
   <text x="500" y="55" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="13">#F59E0B</text>
