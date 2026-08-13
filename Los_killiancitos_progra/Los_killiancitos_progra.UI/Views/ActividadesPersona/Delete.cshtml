@@ -1,38 +1,66 @@
 ﻿@model Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesPersona.ActividadesPersonaDto
 
 @{
-    ViewBag.Title = "Eliminar Actividad";
+    ViewBag.Title = "Eliminar actividad";
 }
 
-<h2>Eliminar Actividad</h2>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card-c">
+            <div class="card-head">
+                <h3>Eliminar actividad</h3>
+                <a href="@Url.Action("Index", new { id = ViewBag.IdPersona })" class="btn-outline-c">Cancelar</a>
+            </div>
+            <div class="card-body">
+                <div class="alert-c warn">
+                    <i class="bi bi-exclamation-triangle"></i> ¿Está seguro que desea eliminar esta actividad?
+                </div>
 
-<h3>¿Está seguro que desea eliminar esta actividad?</h3>
-<div>
-    <h4>Actividad de la Persona</h4>
-    <hr />
-    <dl class="dl-horizontal">
-        <dt>Actividad Financiera</dt>
-        <dd>@Html.DisplayFor(model => model.NombreActividadFinanciera)</dd>
+                <div class="details-grid">
+                    <div class="d-item">
+                        <div class="label">Actividad financiera</div>
+                        <div class="value">@Html.DisplayFor(model => model.NombreActividadFinanciera)</div>
+                    </div>
 
-        <dt>Nivel de Riesgo</dt>
-        <dd>
-            @(Model.NivelDeRiesgo == 1 ? "Bajo" :
-              Model.NivelDeRiesgo == 2 ? "Medio" :
-              Model.NivelDeRiesgo == 3 ? "Alto" : "Desconocido")
-        </dd>
+                    <div class="d-item">
+                        <div class="label">Nivel de riesgo</div>
+                        <div class="value">
+                            @if (Model.NivelDeRiesgo == 1)
+                            {
+                                <span class="b-riesgo bajo">Bajo</span>
+                            }
+                            else if (Model.NivelDeRiesgo == 2)
+                            {
+                                <span class="b-riesgo medio">Medio</span>
+                            }
+                            else if (Model.NivelDeRiesgo == 3)
+                            {
+                                <span class="b-riesgo alto">Alto</span>
+                            }
+                            else
+                            {
+                                <span class="b-riesgo bajo">Desconocido</span>
+                            }
+                        </div>
+                    </div>
 
-        <dt>Fecha de Registro</dt>
-        <dd>@Html.DisplayFor(model => model.FechaDeRegistro)</dd>
-    </dl>
+                    <div class="d-item">
+                        <div class="label">Fecha de registro</div>
+                        <div class="value">@Html.DisplayFor(model => model.FechaDeRegistro)</div>
+                    </div>
+                </div>
 
-    @using (Html.BeginForm())
-    {
-        @Html.AntiForgeryToken()
-        @Html.Hidden("idPersona", (int)ViewBag.IdPersona)
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("idPersona", (int)ViewBag.IdPersona)
 
-        <div class="form-actions no-color">
-            <input type="submit" value="Eliminar" class="btn btn-default" /> |
-            @Html.ActionLink("Volver", "Index", new { id = ViewBag.IdPersona })
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a href="@Url.Action("Index", new { id = ViewBag.IdPersona })" class="btn-outline-c">Volver</a>
+                        <button type="submit" class="btn-danger-c">Eliminar</button>
+                    </div>
+                }
+            </div>
         </div>
-    }
+    </div>
 </div>

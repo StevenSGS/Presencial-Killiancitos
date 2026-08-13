@@ -76,3 +76,33 @@ Operaciones: Login, Registrar, Gestionar cuenta.
 ---
 
 El sistema maneja errores y excepciones de forma controlada en cada operación, evitando que fallos inesperados interrumpan el funcionamiento de la aplicación.
+
+## Diseño de Interfaz
+
+Estética oscura con acentos cálidos, inspirada principalmente en la aplicación móvil del BCR y en la tendencia de interfaces fintech modernas.
+
+### Paleta de colores
+
+<svg width="100%" height="100" viewBox="0 0 800 100" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0"   y="0" width="200" height="100" rx="8" fill="#0F172A"/>
+  <rect x="200" y="0" width="200" height="100" rx="8" fill="#1E293B"/>
+  <rect x="400" y="0" width="200" height="100" rx="8" fill="#F59E0B"/>
+  <rect x="600" y="0" width="200" height="100" rx="8" fill="#0EA5E9"/>
+  <text x="100" y="55" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="13">#0F172A</text>
+  <text x="300" y="55" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="13">#1E293B</text>
+  <text x="500" y="55" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="13">#F59E0B</text>
+  <text x="700" y="55" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="13">#0EA5E9</text>
+</svg>
+
+### Recursos externos
+
+- [Bootstrap 5.2.3](https://getbootstrap.com/) — framework CSS
+- [Bootstrap Icons 1.11.3](https://icons.getbootstrap.com/) — librería de iconos
+- [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans) — tipografía
+
+### Referencias
+
+- [Mercury](https://mercury.com) — banca para startups, dark mode premium
+- [Revolut](https://revolut.com) — neobank, interfaz limpia y moderna
+- [BCR Costa Rica](https://bcr.fi.cr) — app móvil con tema oscuro
+- [G2 Bank Dashboard](https://www.raghav4web.in/2025/08/g2-bank-dashboard-redefining-modern.html) — dashboard bancario dark

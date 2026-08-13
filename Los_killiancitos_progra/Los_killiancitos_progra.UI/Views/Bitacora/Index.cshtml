@@ -1,41 +1,62 @@
 ﻿@model IEnumerable<Los_killiancitos_progra.Abstracciones.ModelosParaUI.BitacoraEventos.BitacoraDto>
 
 @{
-    ViewBag.Title = "Bitácora de Eventos";
+    ViewBag.Title = "Bitácora";
 }
 
-<h2 class="text-center mb-4">Lista de Eventos</h2>
-
-<div class="d-flex justify-content-center">
-    <div style="width:110%;">
-        <table class="table table-bordered table-striped text-center">
-            <thead>
-                <tr>
-                    <th>@Html.DisplayNameFor(model => model.IdEvento)</th>
-                    <th>@Html.DisplayNameFor(model => model.TablaDeEvento)</th>
-                    <th>@Html.DisplayNameFor(model => model.TipoDeEvento)</th>
-                    <th>@Html.DisplayNameFor(model => model.FechaDeEvento)</th>
-                    <th>@Html.DisplayNameFor(model => model.DescripcionDeEvento)</th>
-                    <th>@Html.DisplayNameFor(model => model.StackTrace)</th>
-                    <th>@Html.DisplayNameFor(model => model.DatosAnteriores)</th>
-                    <th>@Html.DisplayNameFor(model => model.DatosPosteriores)</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.OrderByDescending(e => e.FechaDeEvento))
-                {
+<div class="card-c">
+    <div class="card-body" style="padding:0;">
+        <div style="overflow-x: auto;">
+            <table class="tbl">
+                <thead>
                     <tr>
-                        <td>@item.IdEvento</td>
-                        <td>@item.TablaDeEvento</td>
-                        <td>@item.TipoDeEvento</td>
-                        <td>@item.FechaDeEvento</td>
-                        <td>@item.DescripcionDeEvento</td>
-                        <td>@item.StackTrace</td>
-                        <td>@item.DatosAnteriores</td>
-                        <td>@item.DatosPosteriores</td>
+                        <th>Id Evento</th>
+                        <th>Tabla de evento</th>
+                        <th>Tipo de evento</th>
+                        <th>Fecha de evento</th>
+                        <th>Descripción de evento</th>
+                        <th>StackTrace</th>
+                        <th>Datos anteriores</th>
+                        <th>Datos posteriores</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderByDescending(e => e.FechaDeEvento))
+                    {
+                        <tr>
+                            <td>@item.IdEvento</td>
+                            <td>@item.TablaDeEvento</td>
+                            <td>
+                                @if (item.TipoDeEvento == "Registrar")
+                                {
+                                    <span class="b-tipo registrar">Registrar</span>
+                                }
+                                else if (item.TipoDeEvento == "Editar")
+                                {
+                                    <span class="b-tipo editar">Editar</span>
+                                }
+                                else if (item.TipoDeEvento == "Eliminar")
+                                {
+                                    <span class="b-tipo eliminar">Eliminar</span>
+                                }
+                                else if (item.TipoDeEvento == "Error")
+                                {
+                                    <span class="b-tipo error">Error</span>
+                                }
+                                else
+                                {
+                                    <span class="b-tipo editar">@item.TipoDeEvento</span>
+                                }
+                            </td>
+                            <td>@item.FechaDeEvento</td>
+                            <td class="trunc" style="max-width:200px;">@item.DescripcionDeEvento</td>
+                            <td class="trunc" style="max-width:150px; font-size:10px; color:var(--text-muted);">@item.StackTrace</td>
+                            <td class="trunc" style="max-width:150px; font-size:10px; color:var(--text-muted);">@item.DatosAnteriores</td>
+                            <td class="trunc" style="max-width:150px; font-size:10px; color:var(--text-muted);">@item.DatosPosteriores</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>

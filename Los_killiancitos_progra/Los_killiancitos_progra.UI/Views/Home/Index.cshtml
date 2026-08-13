@@ -1,33 +1,60 @@
 ﻿@{
-    ViewBag.Title = "Home Page";
+    ViewBag.Title = "Inicio";
 }
 
-<main>
-    <section class="row" aria-labelledby="aspnetTitle">
-        <h1 id="title">ASP.NET</h1>
-        <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
-        <p><a href="https://asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
-    </section>
-
-    <div class="row">
-        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-            <h2 id="gettingStartedTitle">Getting started</h2>
-            <p>
-                ASP.NET MVC gives you a powerful, patterns-based way to build dynamic websites that
-                enables a clean separation of concerns and gives you full control over markup
-                for enjoyable, agile development.
-            </p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301865">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="librariesTitle">
-            <h2 id="librariesTitle">Get more libraries</h2>
-            <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301866">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="hostingTitle">
-            <h2 id="hostingTitle">Web Hosting</h2>
-            <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
-        </section>
+<div class="card-c" style="margin-bottom:20px;">
+    <div class="card-body">
+        <h2 style="font-size:18px; font-weight:600; margin:0 0 8px;">Sistema de Análisis de Riesgo LAFT</h2>
+        <p style="font-size:13px; color:var(--text-sec); margin:0;">Banco Los Patitos - Ahorro y Crédito. Seleccione un módulo para comenzar.</p>
     </div>
-</main>
+</div>
+
+<div class="welcome-grid">
+    <a href="@Url.Action("Index", "Persona")" class="welcome-card">
+        <div class="icon"><i class="bi bi-people"></i></div>
+        <div class="info">
+            <h3>Personas</h3>
+            <p>Registrar, editar y consultar personas registradas en el sistema.</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action("Index", "ActividadesFinancieras")" class="welcome-card">
+        <div class="icon"><i class="bi bi-briefcase"></i></div>
+        <div class="info">
+            <h3>Actividades financieras</h3>
+            <p>Gestionar el catálogo de actividades financieras y sus niveles de riesgo.</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action("Index", "PalabrasClave")" class="welcome-card">
+        <div class="icon"><i class="bi bi-key"></i></div>
+        <div class="info">
+            <h3>Palabras clave</h3>
+            <p>Administrar las palabras clave utilizadas en el análisis de riesgo.</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action("Index", "ArchivosAnalisis")" class="welcome-card">
+        <div class="icon"><i class="bi bi-file-earmark-text"></i></div>
+        <div class="info">
+            <h3>Archivos de análisis</h3>
+            <p>Consultar y registrar archivos utilizados para el análisis de riesgo.</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action("Index", "Analisis")" class="welcome-card">
+        <div class="icon"><i class="bi bi-search"></i></div>
+        <div class="info">
+            <h3>Análisis de riesgo</h3>
+            <p>Consultar el histórico de análisis realizados y sus resultados.</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action("Index", "Bitacora")" class="welcome-card">
+        <div class="icon"><i class="bi bi-journal-text"></i></div>
+        <div class="info">
+            <h3>Bitácora</h3>
+            <p>Revisar el registro de eventos y acciones del sistema.</p>
+        </div>
+    </a>
+</div>

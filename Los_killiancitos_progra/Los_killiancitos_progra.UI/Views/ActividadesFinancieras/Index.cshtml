@@ -1,85 +1,80 @@
 ﻿@model IEnumerable<Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesFinancieras.ActividadesFinancierasDto>
 
 @{
+    ViewBag.Title = "Actividades financieras";
 }
-<h2>Actividades Financieras</h2>
 
 @if (TempData["MensajeExito"] != null)
 {
-    <div class="alert alert-success" role="alert">
-        @TempData["MensajeExito"]
+    <div class="alert-c ok">
+        <i class="bi bi-check-circle"></i> @TempData["MensajeExito"]
     </div>
 }
 
-<p>
-    @Html.ActionLink("Crear nueva actividad", "Create")
-</p>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="search" style="width:280px;">
+        <i class="bi bi-search"></i>
+        <input type="text" class="form-control" placeholder="Buscar actividad...">
+    </div>
+    <a href="@Url.Action("Create")" class="btn-primary-c"><i class="bi bi-plus-lg"></i> Registrar actividad</a>
+</div>
 
-<p>
-</p>
-<table class="table">
-    <tr>
-
-        <th>
-            @Html.DisplayNameFor(model => model.NombreActividadFinanciera)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.DescripcionActividadFinanciera)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.NivelDeRiesgo)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.FechaDeRegistro)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.FechaDeModificacion)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Estado)
-        </th>
-        <th>Acciones</th>
-        <th></th>
-    </tr>
-
-    @foreach (var item in Model)
-    {
-        <tr>
-
-            <td>
-                @Html.DisplayFor(modelItem => item.NombreActividadFinanciera)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DescripcionActividadFinanciera)
-            </td>
-            <td>
-                @{
-                    string riesgo = item.NivelDeRiesgo == 1 ? "Bajo" :
-                                    item.NivelDeRiesgo == 2 ? "Medio" :
-                                    item.NivelDeRiesgo == 3 ? "Alto" :
-                                    "Desconocido";
+<div class="card-c">
+    <div class="card-body" style="padding:0;">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.NombreActividadFinanciera)</th>
+                    <th>@Html.DisplayNameFor(model => model.DescripcionActividadFinanciera)</th>
+                    <th>@Html.DisplayNameFor(model => model.NivelDeRiesgo)</th>
+                    <th>@Html.DisplayNameFor(model => model.FechaDeRegistro)</th>
+                    <th>@Html.DisplayNameFor(model => model.FechaDeModificacion)</th>
+                    <th>@Html.DisplayNameFor(model => model.Estado)</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.NombreActividadFinanciera)</td>
+                        <td class="trunc">@Html.DisplayFor(modelItem => item.DescripcionActividadFinanciera)</td>
+                        <td>
+                            @if (item.NivelDeRiesgo == 1)
+                            {
+                                <span class="b-riesgo bajo">Bajo</span>
+                            }
+                            else if (item.NivelDeRiesgo == 2)
+                            {
+                                <span class="b-riesgo medio">Medio</span>
+                            }
+                            else if (item.NivelDeRiesgo == 3)
+                            {
+                                <span class="b-riesgo alto">Alto</span>
+                            }
+                            else
+                            {
+                                <span class="b-riesgo bajo">Desconocido</span>
+                            }
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.FechaDeRegistro)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FechaDeModificacion)</td>
+                        <td>
+                            @if (item.Estado)
+                            {
+                                <span class="b-status activo">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="b-status inactivo">Inactivo</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Edit", new { id = item.IdActividadFinanciera })" class="act-btn" title="Editar"><i class="bi bi-pencil"></i></a>
+                        </td>
+                    </tr>
                 }
-                @riesgo
-            </td>
-
-            <td>
-                @Html.DisplayFor(modelItem => item.FechaDeRegistro)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.FechaDeModificacion)
-            </td>
-
-            <td>
-                @(item.Estado ? "Activo" : "Inactivo")
-            </td>
-
-
-            <td>
-                @Html.ActionLink("Editar", "Edit", new { id = item.IdActividadFinanciera })
-            </td>
-
-
-        </tr>
-    }
-
-</table>
+            </tbody>
+        </table>
+    </div>
+</div>
