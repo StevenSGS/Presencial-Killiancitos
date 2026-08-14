@@ -1,22 +1,25 @@
 ﻿@using Microsoft.AspNet.Identity
 @if (Request.IsAuthenticated)
 {
-    using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
+    using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
     {
-    @Html.AntiForgeryToken()
-
-    <ul class="navbar-nav navbar-right">
-        <li>
-            @Html.ActionLink("Hola " + User.Identity.GetUserName() + "!", "Index", "Manage", routeValues: null, htmlAttributes: new { title = "Manage", @class="nav-link" })
-        </li>
-        <li><a class="nav-link" href="javascript:document.getElementById('logoutForm').submit()">Cerrar sesión</a></li>
-    </ul>
+        @Html.AntiForgeryToken()
+        <div class="sidebar-user">
+            <div class="avatar">@(User.Identity.GetUserName().Substring(0, 1).ToUpper())</div>
+            <div class="details">
+                <div class="name">@User.Identity.GetUserName()</div>
+                <div class="role">@(User.IsInRole("Administrador") ? "Administrador" : "Analista")</div>
+            </div>
+            <button type="submit" class="act-btn" title="Cerrar sesión" style="flex-shrink:0;"><i class="bi bi-box-arrow-left"></i></button>
+        </div>
     }
 }
 else
 {
-    <ul class="navbar-nav navbar-right">
-        <li>@Html.ActionLink("Registrarse", "Register", "Account", routeValues: null, htmlAttributes: new { id = "registerLink", @class="nav-link" })</li>
-        <li>@Html.ActionLink("Iniciar sesión", "Login", "Account", routeValues: null, htmlAttributes: new { id = "loginLink", @class="nav-link" })</li>
-    </ul>
+    <div class="sidebar-user">
+        <div class="details">
+            <div class="name">@Html.ActionLink("Iniciar sesión", "Login", "Account", routeValues: null, htmlAttributes: new { @class = "btn-link-c" })</div>
+            <div class="role">@Html.ActionLink("Registrarse", "Register", "Account", routeValues: null, htmlAttributes: new { @class = "btn-link-c" })</div>
+        </div>
+    </div>
 }

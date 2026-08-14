@@ -12,6 +12,7 @@ using System.Web.Mvc;
 
 namespace Los_killiancitos_progra.UI.Controllers
 {
+    [Authorize(Roles = "Administrador,Analista")]
     public class ArchivosAnalisisController : Controller
     {
         private readonly IObtenerArchivosDeAnalisisLN _obtenerArchivosDeAnalisisLN;

@@ -1,70 +1,61 @@
 ﻿@model Los_killiancitos_progra.Abstracciones.ModelosParaUI.ActividadesFinancieras.ActividadesFinancierasDto
 
 @{
-    ViewBag.Title = "Crear Actividad";
+    ViewBag.Title = "Crear actividad financiera";
 }
 
-<h2>Crear Actividad</h2>
-
-@if (ViewBag.MensajeDeError != null)
-{
-    <div class="alert alert-danger" role="alert">
-        @ViewBag.MensajeDeError
-    </div>
-}
-
-@using (Html.BeginForm())
-{
-    @Html.AntiForgeryToken()
-
-    <div class="form-horizontal">
-        <h4>ActividadesFinancierasDto</h4>
-        <hr />
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.NombreActividadFinanciera, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.NombreActividadFinanciera, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.NombreActividadFinanciera, "", new { @class = "text-danger" })
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card-c">
+            <div class="card-head">
+                <h3>Crear actividad financiera</h3>
             </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.DescripcionActividadFinanciera, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.DescripcionActividadFinanciera, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.DescripcionActividadFinanciera, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.NivelDeRiesgo, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.DropDownListFor(model => model.NivelDeRiesgo, new List<SelectListItem>
+            <div class="card-body">
+                @if (ViewBag.MensajeDeError != null)
                 {
-                    new SelectListItem { Text = "Bajo", Value = "1" },
-                    new SelectListItem { Text = "Medio", Value = "2" },
-                    new SelectListItem { Text = "Alto", Value = "3" },
-                }, "Seleccione el nivel de riesgo", new { @class = "form-control" })
+                    <div class="alert-c err">
+                        <i class="bi bi-exclamation-triangle"></i> @ViewBag.MensajeDeError
+                    </div>
+                }
 
-                @Html.ValidationMessageFor(model => model.NivelDeRiesgo, "", new { @class = "text-danger" })
-            </div>
-        </div>
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            @Html.LabelFor(model => model.NombreActividadFinanciera, htmlAttributes: new { @class = "form-label" })
+                            @Html.EditorFor(model => model.NombreActividadFinanciera, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.NombreActividadFinanciera, "", new { @class = "text-danger" })
+                        </div>
 
+                        <div class="col-md-6">
+                            @Html.LabelFor(model => model.NivelDeRiesgo, htmlAttributes: new { @class = "form-label" })
+                            @Html.DropDownListFor(model => model.NivelDeRiesgo, new List<SelectListItem>
+                            {
+                                new SelectListItem { Text = "Bajo", Value = "1" },
+                                new SelectListItem { Text = "Medio", Value = "2" },
+                                new SelectListItem { Text = "Alto", Value = "3" },
+                            }, "Seleccione el nivel de riesgo", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(model => model.NivelDeRiesgo, "", new { @class = "text-danger" })
+                        </div>
 
-        <div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Create" class="btn btn-default" />
+                        <div class="col-12">
+                            @Html.LabelFor(model => model.DescripcionActividadFinanciera, htmlAttributes: new { @class = "form-label" })
+                            @Html.EditorFor(model => model.DescripcionActividadFinanciera, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.DescripcionActividadFinanciera, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a href="@Url.Action("Index")" class="btn-outline-c">Cancelar</a>
+                        <button type="submit" class="btn-primary-c">Crear</button>
+                    </div>
+                }
             </div>
         </div>
     </div>
-}
-
-<div>
-    @Html.ActionLink("Back to List", "Index")
 </div>
 
 @section Scripts {
