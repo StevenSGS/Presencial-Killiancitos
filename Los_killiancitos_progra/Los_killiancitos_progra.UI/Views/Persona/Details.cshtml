@@ -1,65 +1,122 @@
 ﻿@model Los_killiancitos_progra.Abstracciones.ModelosParaUI.Personas.PersonaDto
+
 @{
-    ViewBag.Title = "Details";
+    ViewBag.Title = "Detalles de persona";
 }
 
-<h2>Detalles de la Persona</h2>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card-c">
+            <div class="card-head">
+                <h3>Detalles de persona</h3>
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("Index")" class="btn-outline-c">Volver</a>
+                    <a href="@Url.Action("Edit", new { id = Model.id })" class="btn-primary-c">Editar</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="details-grid">
+                    <div class="d-item">
+                        <div class="label">Identificación</div>
+                        <div class="value">@Html.DisplayFor(model => model.identificacionPersona)</div>
+                    </div>
 
-<div>
-    <h4>Persona</h4>
-    <hr />
-    <dl class="dl-horizontal">
-        <dt>Identificación</dt>
-        <dd>@Html.DisplayFor(model => model.identificacionPersona)</dd>
+                    <div class="d-item">
+                        <div class="label">Tipo de identificación</div>
+                        <div class="value">
+                            @(Model.tipoIdentificacion == 1 ? "Física" :
+                              Model.tipoIdentificacion == 2 ? "Jurídica" : "Desconocido")
+                        </div>
+                    </div>
 
-        <dt>Tipo de identificación</dt>
-        <dd>
-            @(Model.tipoIdentificacion == 1 ? "Física" :
-              Model.tipoIdentificacion == 2 ? "Jurídica" : "Desconocido")
-        </dd>
+                    <div class="d-item">
+                        <div class="label">Nombre</div>
+                        <div class="value">@Html.DisplayFor(model => model.nombrePersona)</div>
+                    </div>
 
-        <dt>Nombre</dt>
-        <dd>@Html.DisplayFor(model => model.nombrePersona)</dd>
+                    @if (Model.tipoIdentificacion != 2)
+                    {
+                        <div class="d-item">
+                            <div class="label">Primer apellido</div>
+                            <div class="value">@Html.DisplayFor(model => model.primerApellido)</div>
+                        </div>
 
-        @if (Model.tipoIdentificacion != 2)
-        {
-            <dt>Primer apellido</dt>
-            <dd>@Html.DisplayFor(model => model.primerApellido)</dd>
+                        <div class="d-item">
+                            <div class="label">Segundo apellido</div>
+                            <div class="value">@Html.DisplayFor(model => model.segundoApellido)</div>
+                        </div>
+                    }
 
-            <dt>Segundo apellido</dt>
-            <dd>@Html.DisplayFor(model => model.segundoApellido)</dd>
-        }
+                    <div class="d-item">
+                        <div class="label">Teléfono</div>
+                        <div class="value">@Html.DisplayFor(model => model.telefono)</div>
+                    </div>
 
-        <dt>Teléfono</dt>
-        <dd>@Html.DisplayFor(model => model.telefono)</dd>
+                    <div class="d-item">
+                        <div class="label">Correo electrónico</div>
+                        <div class="value">@Html.DisplayFor(model => model.correElectronico)</div>
+                    </div>
 
-        <dt>Correo electrónico</dt>
-        <dd>@Html.DisplayFor(model => model.correElectronico)</dd>
+                    <div class="d-item">
+                        <div class="label">Dirección</div>
+                        <div class="value">@Html.DisplayFor(model => model.direccion)</div>
+                    </div>
 
-        <dt>Dirección</dt>
-        <dd>@Html.DisplayFor(model => model.direccion)</dd>
+                    <div class="d-item">
+                        <div class="label">Estado de riesgo</div>
+                        <div class="value">
+                            @if (Model.estadoDeRiesgo == 0)
+                            {
+                                <span class="b-risk sin-analisis"><span class="dot"></span> Sin análisis</span>
+                            }
+                            else if (Model.estadoDeRiesgo == 1)
+                            {
+                                <span class="b-risk bajo"><span class="dot"></span> Bajo</span>
+                            }
+                            else if (Model.estadoDeRiesgo == 2)
+                            {
+                                <span class="b-risk medio"><span class="dot"></span> Medio</span>
+                            }
+                            else if (Model.estadoDeRiesgo == 3)
+                            {
+                                <span class="b-risk alto"><span class="dot"></span> Alto</span>
+                            }
+                            else if (Model.estadoDeRiesgo == 4)
+                            {
+                                <span class="b-risk critico"><span class="dot"></span> Crítico</span>
+                            }
+                            else
+                            {
+                                <span class="b-risk sin-analisis"><span class="dot"></span> Desconocido</span>
+                            }
+                        </div>
+                    </div>
 
-        <dt>Estado de riesgo</dt>
-        <dd>
-            @(Model.estadoDeRiesgo == 0 ? "Sin análisis" :
-              Model.estadoDeRiesgo == 1 ? "Bajo" :
-              Model.estadoDeRiesgo == 2 ? "Medio" :
-              Model.estadoDeRiesgo == 3 ? "Alto" :
-              Model.estadoDeRiesgo == 4 ? "Crítico" : "Desconocido")
-        </dd>
+                    <div class="d-item">
+                        <div class="label">Estado</div>
+                        <div class="value">
+                            @if (Model.estado)
+                            {
+                                <span class="b-status activo">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="b-status inactivo">Inactivo</span>
+                            }
+                        </div>
+                    </div>
 
-        <dt>Fecha de registro</dt>
-        <dd>@Html.DisplayFor(model => model.fechaDeRegistro)</dd>
+                    <div class="d-item">
+                        <div class="label">Fecha de registro</div>
+                        <div class="value">@Html.DisplayFor(model => model.fechaDeRegistro)</div>
+                    </div>
 
-        <dt>Fecha de modificación</dt>
-        <dd>@(Model.fechaDeModificacion?.ToString() ?? "No modificada")</dd>
-
-        <dt>Estado</dt>
-        <dd>@(Model.estado ? "Activo" : "Inactivo")</dd>
-    </dl>
+                    <div class="d-item">
+                        <div class="label">Fecha de modificación</div>
+                        <div class="value">@(Model.fechaDeModificacion?.ToString() ?? "No modificada")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-
-<p>
-    @Html.ActionLink("Editar", "Edit", new { id = Model.id }) |
-    @Html.ActionLink("Volver a la lista", "Index")
-</p>

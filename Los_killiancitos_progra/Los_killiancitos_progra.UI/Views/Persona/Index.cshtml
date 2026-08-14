@@ -4,109 +4,127 @@
     ViewBag.Title = "Personas";
 }
 
-<h2>Personas</h2>
 @if (TempData["MensajeExito"] != null)
 {
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        @TempData["MensajeExito"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <div class="alert-c ok">
+        <i class="bi bi-check-circle"></i> @TempData["MensajeExito"]
     </div>
 }
 
 @if (!string.IsNullOrEmpty(ViewBag.Mensaje))
 {
     string tipoMensaje =
-        string.IsNullOrEmpty(ViewBag.TipoMensaje) ? "danger" : ViewBag.TipoMensaje;
+        string.IsNullOrEmpty(ViewBag.TipoMensaje) ? "err" : ViewBag.TipoMensaje == "success" ? "ok" : "err";
 
-    <div class="alert alert-@tipoMensaje alert-dismissible fade show" role="alert">
-
-        @ViewBag.Mensaje
-
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar">
-        </button>
+    <div class="alert-c @tipoMensaje">
+        <i class="bi bi-exclamation-triangle"></i> @ViewBag.Mensaje
     </div>
 }
 
-<p>
-    @Html.ActionLink("Crear Persona", "Create")
-</p>
-<table class="table">
-    <tr>
-        <th>Identificación</th>
-        <th>Tipo de identificación</th>
-        <th>Nombre</th>
-        <th>Primer apellido</th>
-        <th>Segundo apellido</th>
-        <th>Estado de riesgo</th>
-        <th>Estado</th>
-        <th>Acciones</th>
-        <th>Analizar</th>
-    </tr>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="search" style="width:280px;">
+        <i class="bi bi-search"></i>
+        <input type="text" class="form-control" placeholder="Buscar persona...">
+    </div>
+    @Html.ActionLink(" Registrar persona", "Create", null, new { @class = "btn-primary-c" })
+</div>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>@Html.DisplayFor(modelItem => item.identificacionPersona)</td>
-            <td>
-                @(
-                item.tipoIdentificacion == 1 ? "Física" :
-                item.tipoIdentificacion == 2 ? "Jurídica" : "Desconocido"
-            )
-            </td>
-            <td>@Html.DisplayFor(modelItem => item.nombrePersona)</td>
-            <td>
-                @(
-                item.tipoIdentificacion == 2 ? "" : item.primerApellido
-            )
-            </td>
-            <td>
-                @(
-                item.tipoIdentificacion == 2 ? "" : item.segundoApellido
-            )
-            </td>
-            <td>
-                @(
-                item.estadoDeRiesgo == 0 ? "Sin análisis" :
-                item.estadoDeRiesgo == 1 ? "Bajo" :
-                item.estadoDeRiesgo == 2 ? "Medio" :
-                item.estadoDeRiesgo == 3 ? "Alto" :
-                item.estadoDeRiesgo == 4 ? "Crítico" : "Desconocido"
-            )
-            </td>
-            <td>
-                @(item.estado ? "Activo" : "Inactivo")
-            </td>
-            <td>
-                @Html.ActionLink("Editar", "Edit", new { id = item.id }) |
-                @Html.ActionLink("Detalles", "Details", new { id = item.id }) |
-                @Html.ActionLink("Ver actividades", "Index", "ActividadesPersona", new { id = item.id }, null)
-            </td>
-            <td>
-                @if (item.estado)
+<div class="card-c">
+    <div class="card-body" style="padding:0;">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th>Identificación</th>
+                    <th>Tipo de identificación</th>
+                    <th>Nombre</th>
+                    <th>Primer apellido</th>
+                    <th>Segundo apellido</th>
+                    <th>Estado de riesgo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
                 {
-                    using (Html.BeginForm("Analizar", "Persona", FormMethod.Post, new
-                    {
-                        onsubmit = "return confirm('¿Desea analizar esta persona?');"
-                    }))
-                    {
-                        @Html.AntiForgeryToken()
-
-                        <input type="hidden" name="idPersona" value="@item.id" />
-
-                        <button type="submit" class="btn btn-outline-warning btn-sm">
-                            Analizar
-                        </button>
-                    }
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.identificacionPersona)</td>
+                        <td>
+                            @(
+                                item.tipoIdentificacion == 1 ? "Física" :
+                                item.tipoIdentificacion == 2 ? "Jurídica" : "Desconocido"
+                            )
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.nombrePersona)</td>
+                        <td>
+                            @(
+                                item.tipoIdentificacion == 2 ? "" : item.primerApellido
+                            )
+                        </td>
+                        <td>
+                            @(
+                                item.tipoIdentificacion == 2 ? "" : item.segundoApellido
+                            )
+                        </td>
+                        <td>
+                            @if (item.estadoDeRiesgo == 0)
+                            {
+                                <span class="b-risk sin-analisis"><span class="dot"></span> Sin análisis</span>
+                            }
+                            else if (item.estadoDeRiesgo == 1)
+                            {
+                                <span class="b-risk bajo"><span class="dot"></span> Bajo</span>
+                            }
+                            else if (item.estadoDeRiesgo == 2)
+                            {
+                                <span class="b-risk medio"><span class="dot"></span> Medio</span>
+                            }
+                            else if (item.estadoDeRiesgo == 3)
+                            {
+                                <span class="b-risk alto"><span class="dot"></span> Alto</span>
+                            }
+                            else if (item.estadoDeRiesgo == 4)
+                            {
+                                <span class="b-risk critico"><span class="dot"></span> Crítico</span>
+                            }
+                            else
+                            {
+                                <span class="b-risk sin-analisis"><span class="dot"></span> Desconocido</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item.estado)
+                            {
+                                <span class="b-status activo">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="b-status inactivo">Inactivo</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <a href="@Url.Action("Edit", new { id = item.id })" class="act-btn" title="Editar"><i class="bi bi-pencil"></i></a>
+                                <a href="@Url.Action("Details", new { id = item.id })" class="act-btn" title="Detalles"><i class="bi bi-eye"></i></a>
+                                <a href="@Url.Action("Index", "ActividadesPersona", new { id = item.id })" class="act-btn" title="Ver actividades"><i class="bi bi-link-45deg"></i></a>
+                                @if (item.estado)
+                                {
+                                    using (Html.BeginForm("Analizar", "Persona", FormMethod.Post, new { onsubmit = "return confirm('¿Desea analizar esta persona?');" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="idPersona" value="@item.id" />
+                                        <button type="submit" class="act-btn" title="Analizar" style="color:var(--accent); border-color:var(--accent);"><i class="bi bi-search"></i></button>
+                                    }
+                                }
+                                else
+                                {
+                                    <button type="button" class="act-btn" title="Analizar" disabled style="opacity:0.4;"><i class="bi bi-search"></i></button>
+                                }
+                            </div>
+                        </td>
+                    </tr>
                 }
-
-                else
-                {
-                    <button type="button" class="btn btn-secondary btn-sm" disabled>
-                        Analizar
-                    </button>
-                }
-            </td>
-        </tr>
-    }
-
-</table>
+            </tbody>
+        </table>
+    </div>
+</div>
