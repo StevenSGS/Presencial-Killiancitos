@@ -72,14 +72,6 @@
                     </a>
                 }
 
-                @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
-                {
-                    <a href="@Url.Action("Index", "ActividadesPersona")"
-                       class="@isActive("Actividades personas")">
-                        <i class="bi bi-person-lines-fill"></i>
-                        Actividades personas
-                    </a>
-                }
 
                 @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
                 {

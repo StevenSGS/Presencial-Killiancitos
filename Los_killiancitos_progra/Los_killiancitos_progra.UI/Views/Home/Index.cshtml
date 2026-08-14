@@ -44,19 +44,6 @@
         </a>
     }
 
-    @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
-    {
-        <a href="@Url.Action("Index", "ActividadesPersona")" class="welcome-card">
-            <div class="icon">
-                <i class="bi bi-person-lines-fill"></i>
-            </div>
-
-            <div class="info">
-                <h3>Actividades personas</h3>
-                <p>Consultar y gestionar las actividades asociadas a las personas.</p>
-            </div>
-        </a>
-    }
 
     @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
     {
