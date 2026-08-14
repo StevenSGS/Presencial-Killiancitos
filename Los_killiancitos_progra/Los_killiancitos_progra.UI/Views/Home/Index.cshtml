@@ -4,57 +4,114 @@
 
 <div class="card-c" style="margin-bottom:20px;">
     <div class="card-body">
-        <h2 style="font-size:18px; font-weight:600; margin:0 0 8px;">Sistema de Análisis de Riesgo LAFT</h2>
-        <p style="font-size:13px; color:var(--text-sec); margin:0;">Banco Los Patitos - Ahorro y Crédito. Seleccione un módulo para comenzar.</p>
+        <h2 style="font-size:18px; font-weight:600; margin:0 0 8px;">
+            Sistema de Análisis de Riesgo LAFT
+        </h2>
+
+        <p style="font-size:13px; color:var(--text-sec); margin:0;">
+            Banco Los Patitos - Ahorro y Crédito. Seleccione un módulo para comenzar.
+        </p>
     </div>
 </div>
 
 <div class="welcome-grid">
-    <a href="@Url.Action("Index", "Persona")" class="welcome-card">
-        <div class="icon"><i class="bi bi-people"></i></div>
-        <div class="info">
-            <h3>Personas</h3>
-            <p>Registrar, editar y consultar personas registradas en el sistema.</p>
-        </div>
-    </a>
 
-    <a href="@Url.Action("Index", "ActividadesFinancieras")" class="welcome-card">
-        <div class="icon"><i class="bi bi-briefcase"></i></div>
-        <div class="info">
-            <h3>Actividades financieras</h3>
-            <p>Gestionar el catálogo de actividades financieras y sus niveles de riesgo.</p>
-        </div>
-    </a>
+    @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
+    {
+        <a href="@Url.Action("Index", "Persona")" class="welcome-card">
+            <div class="icon">
+                <i class="bi bi-people"></i>
+            </div>
 
-    <a href="@Url.Action("Index", "PalabrasClave")" class="welcome-card">
-        <div class="icon"><i class="bi bi-key"></i></div>
-        <div class="info">
-            <h3>Palabras clave</h3>
-            <p>Administrar las palabras clave utilizadas en el análisis de riesgo.</p>
-        </div>
-    </a>
+            <div class="info">
+                <h3>Personas</h3>
+                <p>Registrar, editar y consultar personas registradas en el sistema.</p>
+            </div>
+        </a>
+    }
 
-    <a href="@Url.Action("Index", "ArchivosAnalisis")" class="welcome-card">
-        <div class="icon"><i class="bi bi-file-earmark-text"></i></div>
-        <div class="info">
-            <h3>Archivos de análisis</h3>
-            <p>Consultar y registrar archivos utilizados para el análisis de riesgo.</p>
-        </div>
-    </a>
+    @if (User.IsInRole("Administrador"))
+    {
+        <a href="@Url.Action("Index", "ActividadesFinancieras")" class="welcome-card">
+            <div class="icon">
+                <i class="bi bi-briefcase"></i>
+            </div>
 
-    <a href="@Url.Action("Index", "Analisis")" class="welcome-card">
-        <div class="icon"><i class="bi bi-search"></i></div>
-        <div class="info">
-            <h3>Análisis de riesgo</h3>
-            <p>Consultar el histórico de análisis realizados y sus resultados.</p>
-        </div>
-    </a>
+            <div class="info">
+                <h3>Actividades financieras</h3>
+                <p>Gestionar el catálogo de actividades financieras y sus niveles de riesgo.</p>
+            </div>
+        </a>
+    }
 
-    <a href="@Url.Action("Index", "Bitacora")" class="welcome-card">
-        <div class="icon"><i class="bi bi-journal-text"></i></div>
-        <div class="info">
-            <h3>Bitácora</h3>
-            <p>Revisar el registro de eventos y acciones del sistema.</p>
-        </div>
-    </a>
+    @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
+    {
+        <a href="@Url.Action("Index", "ActividadesPersona")" class="welcome-card">
+            <div class="icon">
+                <i class="bi bi-person-lines-fill"></i>
+            </div>
+
+            <div class="info">
+                <h3>Actividades personas</h3>
+                <p>Consultar y gestionar las actividades asociadas a las personas.</p>
+            </div>
+        </a>
+    }
+
+    @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
+    {
+        <a href="@Url.Action("Index", "PalabrasClave")" class="welcome-card">
+            <div class="icon">
+                <i class="bi bi-key"></i>
+            </div>
+
+            <div class="info">
+                <h3>Palabras clave</h3>
+                <p>Administrar las palabras clave utilizadas en el análisis de riesgo.</p>
+            </div>
+        </a>
+    }
+
+    @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
+    {
+        <a href="@Url.Action("Index", "ArchivosAnalisis")" class="welcome-card">
+            <div class="icon">
+                <i class="bi bi-file-earmark-text"></i>
+            </div>
+
+            <div class="info">
+                <h3>Archivos de análisis</h3>
+                <p>Consultar y registrar archivos utilizados para el análisis de riesgo.</p>
+            </div>
+        </a>
+    }
+
+    @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
+    {
+        <a href="@Url.Action("Index", "Analisis")" class="welcome-card">
+            <div class="icon">
+                <i class="bi bi-search"></i>
+            </div>
+
+            <div class="info">
+                <h3>Análisis de riesgo</h3>
+                <p>Consultar el histórico de análisis realizados y sus resultados.</p>
+            </div>
+        </a>
+    }
+
+    @if (User.IsInRole("Administrador"))
+    {
+        <a href="@Url.Action("Index", "Bitacora")" class="welcome-card">
+            <div class="icon">
+                <i class="bi bi-journal-text"></i>
+            </div>
+
+            <div class="info">
+                <h3>Bitácora</h3>
+                <p>Revisar el registro de eventos y acciones del sistema.</p>
+            </div>
+        </a>
+    }
+
 </div>

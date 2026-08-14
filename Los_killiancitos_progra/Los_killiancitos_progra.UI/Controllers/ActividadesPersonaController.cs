@@ -19,6 +19,7 @@ using Los_killiancitos_progra.LogicaDeNegocio.BitacoraEventos;
 
 namespace Los_killiancitos_progra.UI.Controllers
 {
+    [Authorize(Roles = "Administrador,Analista")]
     public class ActividadesPersonaController : Controller
     {
         private readonly IObtenerActividadesPorPersonaLN _obtenerActividadesPorPersonaLN;

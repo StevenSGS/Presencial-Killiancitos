@@ -15,6 +15,7 @@ using System.Web.Mvc;
 
 namespace Los_killiancitos_progra.UI.Controllers
 {
+    [Authorize(Roles = "Administrador")]
     public class ActividadesFinancierasController : Controller
     {
         private readonly IObtenerLaListaDeActividadFinancieraLN _obtenerLaListaDeActividadFinancieraLN;
