@@ -1,57 +1,54 @@
 @model IEnumerable<Los_killiancitos_progra.Abstracciones.ModelosParaUI.PalabrasClave.PalabraClaveDto>
 
 @{
-    ViewBag.Title = "Palabras Clave";
+    ViewBag.Title = "Palabras clave";
 }
 
-<h2>Palabras Clave</h2>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="search" style="width:280px;">
+        <i class="bi bi-search"></i>
+        <input type="text" class="form-control" placeholder="Buscar palabra clave...">
+    </div>
+    <a href="@Url.Action("Create")" class="btn-primary-c"><i class="bi bi-plus-lg"></i> Registrar palabra</a>
+</div>
 
-<p>
-    @Html.ActionLink("Crear nueva palabra", "Create", null, new { @class = "btn btn-primary" })
-</p>
-<table class="table">
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.Palabra)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Orden)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.FechaDeRegistro)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.FechaDeModificacion)
-        </th>
-        <th>
-            Estado
-        </th>
-        <th>
-            Acciones
-        </th>
-    </tr>
-
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.Palabra)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Orden)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.FechaDeRegistro)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.FechaDeModificacion)
-        </td>
-        <td>
-            @(item.Estado == 1 ? "Activo" : "Inactivo")
-        </td>
-        <td>
-            @Html.ActionLink("Editar", "Edit", new { id = item.IdPalabra }, new { @class = "btn btn-sm btn-secondary" })
-        </td>
-    </tr>
-}
-
-</table>
+<div class="card-c">
+    <div class="card-body" style="padding:0;">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Palabra)</th>
+                    <th>@Html.DisplayNameFor(model => model.Orden)</th>
+                    <th>@Html.DisplayNameFor(model => model.FechaDeRegistro)</th>
+                    <th>@Html.DisplayNameFor(model => model.FechaDeModificacion)</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.Palabra)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Orden)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FechaDeRegistro)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FechaDeModificacion)</td>
+                        <td>
+                            @if (item.Estado == 1)
+                            {
+                                <span class="b-status activo">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="b-status inactivo">Inactivo</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Edit", new { id = item.IdPalabra })" class="act-btn" title="Editar"><i class="bi bi-pencil"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

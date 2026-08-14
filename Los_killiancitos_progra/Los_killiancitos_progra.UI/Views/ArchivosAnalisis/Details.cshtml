@@ -1,48 +1,43 @@
 ﻿@model Los_killiancitos_progra.Abstracciones.ModelosParaUI.ArchivosAnalisis.ArchivosAnalisisDto
 
 @{
-    ViewBag.Title = "Detalles";
+    ViewBag.Title = "Detalles de archivo";
 }
 
-<h2>Detalles del Archivo Seleccionado</h2>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card-c">
+            <div class="card-head">
+                <h3>Detalles de archivo</h3>
+                <a href="@Url.Action("Index")" class="btn-outline-c">Volver</a>
+            </div>
+            <div class="card-body">
+                <div class="details-grid">
+                    <div class="d-item">
+                        <div class="label">@Html.DisplayNameFor(model => model.Nombre)</div>
+                        <div class="value">@Html.DisplayFor(model => model.Nombre)</div>
+                    </div>
 
-<div>
-    <hr />
-    <dl class="dl-horizontal">
-        <dt>
-            @Html.DisplayNameFor(model => model.Nombre)
-        </dt>
+                    <div class="d-item">
+                        <div class="label">@Html.DisplayNameFor(model => model.Fuente)</div>
+                        <div class="value">@Html.DisplayFor(model => model.Fuente)</div>
+                    </div>
 
-        <dd>
-            @Html.DisplayFor(model => model.Nombre)
-        </dd>
+                    <div class="d-item">
+                        <div class="label">@Html.DisplayNameFor(model => model.FechaDeRegistro)</div>
+                        <div class="value">@Html.DisplayFor(model => model.FechaDeRegistro)</div>
+                    </div>
+                </div>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.TextoDelArchivo)
-        </dt>
-
-        <dd>
-            <textarea class="form-control" rows="4" style="resize:both" readonly>@Model.TextoDelArchivo</textarea>
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.Fuente)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.Fuente)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.FechaDeRegistro)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.FechaDeRegistro)
-        </dd>
-
-    </dl>
+                <div class="mt-3">
+                    <div class="d-item">
+                        <div class="label">@Html.DisplayNameFor(model => model.TextoDelArchivo)</div>
+                        <div class="value">
+                            <textarea class="form-control" rows="4" style="resize:none; width:100%; max-height:300px; overflow:auto;" readonly>@Model.TextoDelArchivo</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-<p>
-    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary", style = "text-decoration:none;" })
-</p>
