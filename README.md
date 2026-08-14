@@ -79,19 +79,31 @@ El sistema maneja errores y excepciones de forma controlada en cada operación, 
 
 ## Diseño de Interfaz
 
-Estética oscura con acentos cálidos, inspirada principalmente en la aplicación móvil del BCR y en la tendencia de interfaces fintech modernas.
+Estética clara con acentos azules, inspirada principalmente en aplicaciones bancarias modernas y en la tendencia de interfaces fintech limpias, profesionales y fáciles de visualizar.
 
 ### Paleta de colores
 
 <table>
   <tr>
-    <td align="center" width="25%" bgcolor="#0F172A"><code>#0F172A</code></td>
-    <td align="center" width="25%" bgcolor="#1E293B"><code>#1E293B</code></td>
-    <td align="center" width="25%" bgcolor="#F59E0B"><code>#F59E0B</code></td>
-    <td align="center" width="25%" bgcolor="#0EA5E9"><code>#0EA5E9</code></td>
+    <td align="center" width="25%" bgcolor="#F8FAFC"><code>#F8FAFC</code></td>
+    <td align="center" width="25%" bgcolor="#FFFFFF"><code>#FFFFFF</code></td>
+    <td align="center" width="25%" bgcolor="#60A5FA"><code>#60A5FA</code></td>
+    <td align="center" width="25%" bgcolor="#38BDF8"><code>#38BDF8</code></td>
   </tr>
 </table>
 
+### Recursos externos
+
+- [Bootstrap 5.2.3](https://getbootstrap.com/) — framework CSS
+- [Bootstrap Icons 1.11.3](https://icons.getbootstrap.com/) — librería de iconos
+- [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans) — tipografía
+
+### Referencias
+
+- [Mercury](https://mercury.com) — banca para startups, interfaz moderna y limpia
+- [Revolut](https://revolut.com) — neobank, interfaz limpia y moderna
+- [BCR Costa Rica](https://bcr.fi.cr) — referencia de diseño bancario
+- [G2 Bank Dashboard](https://www.raghav4web.in/2025/08/g2-bank-dashboard-redefining-modern.html) — dashboard bancario moderno
 ### Recursos externos
 
 - [Bootstrap 5.2.3](https://getbootstrap.com/) — framework CSS
