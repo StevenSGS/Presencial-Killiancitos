@@ -4,64 +4,147 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>@ViewBag.Title - Banco Los Patitos</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
 </head>
+
 <body>
+
     @{
         DateTime fechaLocal = DateTime.UtcNow.AddHours(-6);
         string currentTitle = ViewBag.Title as string ?? "";
-        Func<string, string> isActive = (title) => currentTitle == title ? "nav-link-s active" : "nav-link-s";
+
+        Func<string, string> isActive = (title) =>
+            currentTitle == title
+                ? "nav-link-s active"
+                : "nav-link-s";
     }
+
     <aside class="sidebar">
+
         <div class="sidebar-brand">
-            <div class="icon"><i class="bi bi-shield-lock"></i></div>
+            <div class="icon">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+
             <div class="info">
                 <h2>Banco Los Patitos</h2>
                 <span>Ahorro y Crédito</span>
             </div>
         </div>
+
         <nav class="sidebar-nav">
+
             <div class="nav-section">
                 <div class="nav-section-label">Principal</div>
-                <a href="@Url.Action("Index", "Home")" class="@isActive("Inicio")"><i class="bi bi-house"></i> Inicio</a>
+
+                <a href="@Url.Action("Index", "Home")"
+                   class="@isActive("Inicio")">
+                    <i class="bi bi-house"></i>
+                    Inicio
+                </a>
             </div>
+
             <div class="nav-section">
                 <div class="nav-section-label">Gestión</div>
-                <a href="@Url.Action("Index", "Persona")" class="@isActive("Personas")"><i class="bi bi-people"></i> Personas</a>
-                <a href="@Url.Action("Index", "ActividadesFinancieras")" class="@isActive("Actividades financieras")"><i class="bi bi-briefcase"></i> Actividades financieras</a>
-                <a href="@Url.Action("Index", "PalabrasClave")" class="@isActive("Palabras clave")"><i class="bi bi-key"></i> Palabras clave</a>
-                <a href="@Url.Action("Index", "ArchivosAnalisis")" class="@isActive("Archivos de análisis")"><i class="bi bi-file-earmark-text"></i> Archivos de análisis</a>
-            </div>
-            <div class="nav-section">
-                <div class="nav-section-label">Análisis</div>
-                <a href="@Url.Action("Index", "Analisis")" class="@isActive("Histórico de análisis")"><i class="bi bi-search"></i> Análisis</a>
-            </div>
-            <div class="nav-section">
-                <div class="nav-section-label">Sistema</div>
-                <a href="@Url.Action("Index", "Bitacora")" class="@isActive("Bitácora")"><i class="bi bi-journal-text"></i> Bitácora</a>
-            </div>
+
+                @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
+                {
+                    <a href="@Url.Action("Index", "Persona")"
+                       class="@isActive("Personas")">
+                        <i class="bi bi-people"></i>
+                        Personas
+                    </a>
+                }
+
+                @if (User.IsInRole("Administrador"))
+                {
+                    <a href="@Url.Action("Index", "ActividadesFinancieras")"
+                       class="@isActive("Actividades financieras")">
+                        <i class="bi bi-briefcase"></i>
+                        Actividades financieras
+                    </a>
+                }
+
+
+                @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
+                {
+                    <a href="@Url.Action("Index", "ArchivosAnalisis")"
+                       class="@isActive("Archivos de análisis")">
+                        <i class="bi bi-file-earmark-text"></i>
+                        Archivos
+                    </a>
+                }
+
+                @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
+                {
+                    <a href="@Url.Action("Index", "PalabrasClave")"
+                       class="@isActive("Palabras clave")">
+                        <i class="bi bi-key"></i>
+                        Palabras clave
+                    </a>
+                }
+
+                @if (User.IsInRole("Administrador") || User.IsInRole("Analista"))
+                {
+                    <div class="nav-section">
+                        <div class="nav-section-label">Análisis</div>
+
+                        <a href="@Url.Action("Index", "Analisis")"
+                           class="@isActive("Histórico de análisis")">
+                            <i class="bi bi-search"></i>
+                            Análisis
+                        </a>
+                    </div>
+                }
+
+                @if (User.IsInRole("Administrador"))
+                {
+                    <div class="nav-section">
+                        <div class="nav-section-label">Sistema</div>
+
+                        <a href="@Url.Action("Index", "Bitacora")"
+                           class="@isActive("Bitácora")">
+                            <i class="bi bi-journal-text"></i>
+                            Bitácora
+                        </a>
+                    </div>
+                }
+
         </nav>
+
         <div class="sidebar-footer">
             @Html.Partial("_LoginPartial")
         </div>
+
     </aside>
 
     <main class="main">
+
         <header class="topbar">
             <h1>@ViewBag.Title</h1>
-            <span style="font-size:11px; color:var(--text-muted);"><i class="bi bi-calendar3"></i> @fechaLocal.ToString("dd MMM yyyy")</span>
+
+            <span style="font-size:11px; color:var(--text-muted);">
+                <i class="bi bi-calendar3"></i>
+                @fechaLocal.ToString("dd MMM yyyy")
+            </span>
         </header>
+
         <div class="content">
             @RenderBody()
         </div>
+
     </main>
 
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
     @RenderSection("scripts", required: false)
+
 </body>
 </html>

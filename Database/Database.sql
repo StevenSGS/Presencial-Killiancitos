@@ -192,6 +192,15 @@ GO
 ALTER TABLE [dbo].[AspNetUserRoles] CHECK CONSTRAINT [FK_dbo.AspNetUserRoles_dbo.AspNetUsers_UserId]
 GO
 
+INSERT INTO AspNetRoles (Id, Name)
+VALUES (NEWID(), 'Analista');
+GO
+
+INSERT INTO AspNetRoles (Id, Name)
+VALUES (NEWID(), 'Administrador');
+GO
+
+
 INSERT INTO PERSONAS (IdentificacionPersona, TipoIdentificacion, NombrePersona, PrimerApellidoPersona, SegundoApellidoPersona, Telefono, CorreoElectronico, Direccion, EstadoDeRiesgo, FechaDeRegistro, FechaDeModificacion, Estado)
 VALUES ('Banco-U12', 1, 'Carlos', 'Rodríguez', 'García', '+506 8765-4321', 'carlos.rodriguez@email.com', 'Calle Principal 123, San José', 2, GETDATE(), GETDATE(), 1),
        ('Ad-34', 2, 'María', 'López', NULL, '+506 8234-5678', 'maria.lopez@email.com', 'Avenida Central 456, Cartago', 1, GETDATE(), GETDATE(), 1),

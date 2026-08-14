@@ -79,6 +79,10 @@ namespace Los_killiancitos_progra.UI.Models
         [Display(Name = "Confirmar contraseña")]
         [Compare("Password", ErrorMessage = "La contraseña y la contraseña de confirmación no coinciden.")]
         public string ConfirmPassword { get; set; }
+
+        [Required]
+        [Display(Name = "Rol")]
+        public string Rol { get; set; }
     }
 
     public class ResetPasswordViewModel

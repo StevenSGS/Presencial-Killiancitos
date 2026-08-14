@@ -110,3 +110,11 @@ ON DELETE CASCADE
 GO
 ALTER TABLE [dbo].[AspNetUserRoles] CHECK CONSTRAINT [FK_dbo.AspNetUserRoles_dbo.AspNetUsers_UserId]
 GO
+INSERT INTO AspNetRoles (Id, Name)
+VALUES (NEWID(), 'Analista');
+GO
+
+INSERT INTO AspNetRoles (Id, Name)
+VALUES (NEWID(), 'Administrador');
+GO
+
