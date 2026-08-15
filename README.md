@@ -104,15 +104,9 @@ Estética clara con acentos azules, inspirada principalmente en aplicaciones ban
 - [Revolut](https://revolut.com) — neobank, interfaz limpia y moderna
 - [BCR Costa Rica](https://bcr.fi.cr) — referencia de diseño bancario
 - [G2 Bank Dashboard](https://www.raghav4web.in/2025/08/g2-bank-dashboard-redefining-modern.html) — dashboard bancario moderno
+
 ### Recursos externos
 
 - [Bootstrap 5.2.3](https://getbootstrap.com/) — framework CSS
 - [Bootstrap Icons 1.11.3](https://icons.getbootstrap.com/) — librería de iconos
 - [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans) — tipografía
-
-### Referencias
-
-- [Mercury](https://mercury.com) — banca para startups, dark mode premium
-- [Revolut](https://revolut.com) — neobank, interfaz limpia y moderna
-- [BCR Costa Rica](https://bcr.fi.cr) — app móvil con tema oscuro
-- [G2 Bank Dashboard](https://www.raghav4web.in/2025/08/g2-bank-dashboard-redefining-modern.html) — dashboard bancario dark
