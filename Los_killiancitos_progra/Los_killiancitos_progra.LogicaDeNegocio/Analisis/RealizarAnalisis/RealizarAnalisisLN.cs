@@ -63,6 +63,16 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.RealizarAnalisis
                     };
                 }
 
+                if (archivos == null)
+                {
+                    return new ResultadoRealizarAnalisisDto
+                    {
+                        esValido = false,
+                        mensaje = "No se encontraron archivos para realizar el análisis.",
+                        resultado = null
+                    };
+                }
+
                 ResultadoConteoPalabrasDto resultadoConteo = _contarPalabrasClaveEncontradasLN.Contar(archivos, palabrasClave);
 
                 if (!resultadoConteo.esValido)

@@ -322,7 +322,7 @@ body {
     color: var(--text-sec);
     font-size: 10px;
     font-weight: 600;
-    text-transform: uppercase;
+    /*text-transform: uppercase;*/
     letter-spacing: 0.5px;
     padding: 8px 12px;
     border-bottom: 1px solid var(--border);

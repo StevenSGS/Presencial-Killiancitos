@@ -10,7 +10,6 @@ using Los_killiancitos_progra.LogicaDeNegocio.BitacoraEventos;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Los_killiancitos_progra.UI.Controllers
@@ -92,7 +91,7 @@ namespace Los_killiancitos_progra.UI.Controllers
         // GET: ActividadesFinancieras/Edit/5
         public ActionResult Edit(int id)
         {
-            var actividad = _obtenerLaListaDeActividadFinancieraLN.Obtener()
+            List<ActividadesFinancierasDto> actividad = _obtenerLaListaDeActividadFinancieraLN.Obtener()
                                 .FirstOrDefault(a => a.IdActividadFinanciera == id);
 
             if (actividad == null)

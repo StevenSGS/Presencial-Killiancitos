@@ -31,7 +31,13 @@
 
                         <div class="col-12">
                             @Html.LabelFor(model => model.TextoDelArchivo, htmlAttributes: new { @class = "form-label" })
-                            @Html.TextAreaFor(model => model.TextoDelArchivo, new { @class = "form-control", rows = "5" })
+
+                            @Html.TextAreaFor(model => model.TextoDelArchivo, new
+                            {
+                                @class = "form-control",
+                                rows = "8"
+                            })
+
                             @Html.ValidationMessageFor(model => model.TextoDelArchivo, "", new { @class = "text-danger" })
                         </div>
                     </div>

@@ -105,9 +105,28 @@ namespace Los_killiancitos_progra.LogicaDeNegocio.Analisis.AnalizarPersona
 
                 bool registrado = _registrarAnalisisLN.Registrar(analisisPersona);
 
+                if (!registrado)
+                {
+                    return new ValidacionGeneralDto
+                    {
+                        esValido = false,
+                        mensaje = "No se pudo registrar el análisis."
+                    };
+                }
+
                 bool riesgoActualizado = _actualizarRiesgoLN.Actualizar(persona.id, analisisPersona.NivelDeRiesgoGenerado);
 
+                if (!riesgoActualizado)
+                {
+                    return new ValidacionGeneralDto
+                    {
+                        esValido = false,
+                        mensaje = "El análisis se registró, pero no se pudo actualizar el nivel de riesgo de la persona."
+                    };
+                }
+
                 _registrarBitacoraLN.RegistrarAccion("Analisis_Persona", "Registrar", null, resultadoAnalisis, null);
+
                 return new ValidacionGeneralDto
                 {
                     esValido = true,
