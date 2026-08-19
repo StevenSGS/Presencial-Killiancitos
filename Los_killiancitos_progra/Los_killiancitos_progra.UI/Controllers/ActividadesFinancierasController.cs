@@ -112,7 +112,7 @@ namespace Los_killiancitos_progra.UI.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    var actividadVieja = _obtenerLaListaDeActividadFinancieraLN.Obtener()
+                    ActividadesFinancierasDto actividadVieja = _obtenerLaListaDeActividadFinancieraLN.Obtener()
                         .FirstOrDefault(a => a.IdActividadFinanciera == laActividadAEditar.IdActividadFinanciera);
 
                     ModeloValidacionEditarActividadFinancieraDto modeloDeValidacion =
