@@ -105,8 +105,32 @@ Estética clara con acentos azules, inspirada principalmente en aplicaciones ban
 - [BCR Costa Rica](https://bcr.fi.cr) — referencia de diseño bancario
 - [G2 Bank Dashboard](https://www.raghav4web.in/2025/08/g2-bank-dashboard-redefining-modern.html) — dashboard bancario moderno
 
-### Recursos externos
+## Requisitos
 
-- [Bootstrap 5.2.3](https://getbootstrap.com/) — framework CSS
-- [Bootstrap Icons 1.11.3](https://icons.getbootstrap.com/) — librería de iconos
-- [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans) — tipografía
+El proyecto está construido sobre ASP.NET MVC clásico (.NET Framework), por lo que **solo compila en Windows**.
+
+| Componente | Versión |
+|---|---|
+| Sistema operativo | Windows 10/11 |
+| SDK | .NET Framework 4.8 o 4.8.1 (incluido en Visual Studio 2022) |
+| IDE | Visual Studio 2022 con la carga de trabajo "Desarrollo web y ASP.NET" |
+| Base de datos | SQL Server 2019+ (Express es suficiente) |
+
+### Puesta en marcha
+
+1. Ejecutar los scripts de `Database/` en SQL Server para crear el esquema y los catálogos iniciales. `Database.sql` crea las tablas y `query identity.sql` prepara las tablas de ASP.NET Identity.
+2. Abrir `Los_killiancitos_progra/Los_killiancitos_progra.slnx` en Visual Studio.
+3. Ajustar la cadena de conexión `Contexto` en `Los_killiancitos_progra.UI/Web.config`. Por defecto apunta a `Server=(local);Database=PROYECTO_LOS_KILLIANCITOS` con autenticación integrada.
+4. Restaurar paquetes NuGet y ejecutar el proyecto `Los_killiancitos_progra.UI`.
+
+## Arquitectura
+
+Solución en cuatro capas, sin dependencias cruzadas hacia arriba:
+
+```
+Los_killiancitos_progra.Abstracciones    Contratos, DTOs y modelos de UI
+Los_killiancitos_progra.AccesoADatos    Entidades, contexto de EF y repositorios
+Los_killiancitos_progra.LogicaDeNegocio Reglas de negocio y cálculo de riesgo
+Los_killiancitos_progra.UI              Controladores MVC y vistas Razor
+Los_killiancitos_progra.UI.Identity     Autenticación y autorización por roles
+```
